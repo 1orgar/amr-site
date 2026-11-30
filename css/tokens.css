@@ -2,15 +2,6 @@
    AMR — Audio & Music Remote — Pure OLED Black (#000000) Monochrome Tokens
    ========================================================================== */
 
-@font-face {
-  font-family: "Encode Sans SC";
-  src: url("../assets/fonts/EncodeSansSC-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --bg-pure: #000000;
   --surface-0: #09090b;
@@ -44,7 +35,6 @@
   --amr-cyan-soft: rgba(112, 215, 255, 0.12);
   --amr-cyan-border: rgba(112, 215, 255, 0.38);
 
-  --font-display: "Encode Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
