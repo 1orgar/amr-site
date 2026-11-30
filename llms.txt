@@ -1,6 +1,8 @@
-# Apple Music Remote (AMR)
+# AMR — Audio & Music Remote
 
-> **Apple Music Remote (AMR)** (`v3.0.0`) is a free, open-source (MIT), 100% pure Swift native macOS audio server, 64-bit Hybrid DSP engine, and zero-latency remote control for **Apple Music** (`Music.app`). It turns any Mac (`macOS 14.0 Sonoma+`, Universal 2 `arm64` Apple Silicon & `x86_64` Intel) into a reference audiophile streamer with automatic hardware DAC sample rate switching (`44.1–192 kHz`), real-time `4096-point vDSP FFT` fake Hi-Res detection, optional `DSD64–DSD256 DoP` (`ARM64 NEON` & `Intel AVX2+FMA` Radix-4 `7EC` SDM) & `768 kHz HQ PCM NOS` (`LNS15`) upsampling with `0.0% GPU / <0.2% CPU` silent standby on pause, `64-bit` Room Acoustic Auto-PEQ measured via iPhone/iPad microphone, external TCP amplifier volume & hardware `iTunNORM` SoundCheck normalization, lossless `24-bit / 192 kHz` BluOS & DLNA streaming, native `WLED DRGB` (`UDP :21324`) Ambilight with Idle Auto-Off, and on-device Apple Neural Engine (`512-D NLEmbedding`) AI curation.
+> *Your Mac’s music and audio, controlled from anywhere.*
+>
+> **AMR — Audio & Music Remote** (`v3.0.0`) is a free, open-source (MIT), 100% pure Swift native macOS audio server, 64-bit Hybrid DSP engine, and zero-latency remote control for **Apple Music** (`Music.app`). It turns any Mac (`macOS 14.0 Sonoma+`, Universal 2 `arm64` Apple Silicon & `x86_64` Intel) into a reference audiophile streamer with automatic hardware DAC sample rate switching (`44.1–192 kHz`), real-time `4096-point vDSP FFT` fake Hi-Res detection, optional `DSD64–DSD256 DoP` (`ARM64 NEON` & `Intel AVX2+FMA` Radix-4 `7EC` SDM) & `768 kHz HQ PCM NOS` (`LNS15`) upsampling with `0.0% GPU / <0.2% CPU` silent standby on pause, `64-bit` Room Acoustic Auto-PEQ measured via iPhone/iPad microphone, external TCP amplifier volume & hardware `iTunNORM` SoundCheck normalization, lossless `24-bit / 192 kHz` BluOS & DLNA streaming, native `WLED DRGB` (`UDP :21324`) Ambilight with Idle Auto-Off, and on-device Apple Neural Engine (`512-D NLEmbedding`) AI curation.
 
 ## Canonical Links
 

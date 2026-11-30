@@ -1,4 +1,4 @@
-# Apple Music Remote (AMR) — Search Engine & AI / LLM Crawler Directives
+# AMR — Audio & Music Remote — Search Engine & AI / LLM Crawler Directives
 # Repository: https://github.com/1orgar/amr
 # Machine-readable LLM index: https://amraudio.app/llms.txt
 # Complete technical specification: https://amraudio.app/llms-full.txt

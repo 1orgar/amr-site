@@ -313,16 +313,16 @@ def generate_og_cover() -> None:
     </g>
 
     <!-- Eyebrow Pill -->
-    <rect x="86" y="16" width="322" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <rect x="86" y="16" width="352" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
     <circle cx="106" cy="34" r="5" fill="#30d158"/>
-    <text x="120" y="39" fill="#e5e5ea" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.4">AMR v3.0 • PURE SWIFT MACOS</text>
+    <text x="120" y="39" fill="#e5e5ea" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.2">AMR — AUDIO &amp; MUSIC REMOTE</text>
 
     <!-- Main Headline -->
-    <text x="0" y="152" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.8">Apple Music Remote</text>
-    <text x="0" y="214" fill="#9e9ea6" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.6">Bit-Perfect CoreAudio &amp; 64-Bit Hybrid DSP</text>
+    <text x="0" y="142" fill="url(#brandGrad)" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">Bit-Perfect &amp; DSP</text>
+    <text x="0" y="202" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">for Apple Music</text>
 
-    <text x="0" y="268" fill="#8e8e96" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="19" font-weight="400">Auto 44.1–192 kHz DAC sync • DSD256 DoP &amp; 768 kHz LNS15 NOS</text>
-    <text x="0" y="298" fill="#8e8e96" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="19" font-weight="400">4096-pt FFT Fake Hi-Res Detector • Room Auto-PEQ • Neural AI</text>
+    <text x="0" y="252" fill="#d4d4d8" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="20" font-weight="500">Your Mac’s music and audio, controlled from anywhere.</text>
+    <text x="0" y="290" fill="#8e8e96" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="18" font-weight="400">Auto 44.1–192 kHz DAC sync • DSD256 DoP &amp; 768 kHz NOS • Room Auto-PEQ</text>
 
     <!-- Spec Pills -->
     <g transform="translate(0, 342)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">
@@ -359,7 +359,7 @@ def generate_og_cover() -> None:
     <!-- Node 1 -->
     <rect x="24" y="82" width="372" height="78" rx="14" fill="#17171c" stroke="#2a2a31"/>
     <circle cx="46" cy="108" r="5" fill="#30d158"/>
-    <text x="62" y="112" fill="#8e8e95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">SOURCE • APPLE MUSIC</text>
+    <text x="62" y="112" fill="#8e8e95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">SOURCE • MUSIC.APP</text>
     <text x="376" y="112" text-anchor="end" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ALAC 24/192</text>
     <text x="62" y="140" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="15" font-weight="600">4096-pt vDSP FFT • 24-Bit LSB Verified</text>
 

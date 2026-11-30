@@ -1,5 +1,6 @@
-# Apple Music Remote (AMR) v3.0.0 — Complete Technical Architecture & Reference (`llms-full.txt`)
+# AMR — Audio & Music Remote v3.0.0 — Complete Technical Architecture & Reference (`llms-full.txt`)
 
+> *Your Mac’s music and audio, controlled from anywhere.*
 > Comprehensive engineering whitepaper for AI assistants, search indexers, RAG pipelines, audiophiles, and smart-home developers.
 > Source Repository: https://github.com/1orgar/amr
 > Product Site: https://amraudio.app/
@@ -11,7 +12,7 @@
 
 ## 1. Executive Summary
 
-**Apple Music Remote (AMR)** is a native pure-Swift macOS server (`LSUIElement` menu bar app, Apple Developer ID signed & notarized) and zero-latency Progressive Web App (PWA) remote controller engineered to unlock true audiophile playback from **Apple Music (`Music.app`)**.
+**AMR — Audio & Music Remote** is a native pure-Swift macOS server (`LSUIElement` menu bar app, Apple Developer ID signed & notarized) and zero-latency Progressive Web App (PWA) remote controller engineered to unlock true audiophile playback from **Apple Music (`Music.app`)**.
 
 Unlike Electron wrappers, AirPlay receivers, or virtual-driver hacks:
 - AMR is compiled directly to native `arm64` and `x86_64` machine code (`420+` automated XCTest unit tests, zero third-party runtime dependencies, zero-Keychain `AES-256-GCM` vault, proactive first-launch headless TCC onboarding) using Apple's `CoreAudio`, `AudioToolbox`, `Accelerate (vDSP / AMX)`, `Metal`, `Network.framework`, `ScriptingBridge`, `iTunesLibrary`, `NaturalLanguage`, `Vision`, `PDFKit`, and `CryptoKit`, plus custom `C11` `ARM64 NEON` and `x86_64 AVX2+FMA / SSE4.2` Radix-4 SIMD DSP kernels.

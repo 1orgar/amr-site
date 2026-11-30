@@ -1,6 +1,8 @@
-# Apple Music Remote (AMR) — Official Product Site (`amr-site`)
+# AMR — Audio & Music Remote — Official Product Site (`amr-site`)
 
-Interactive, zero-dependency static landing page for **[Apple Music Remote (AMR)](https://github.com/1orgar/amr)** built in AMR's signature **Pure OLED Monochrome + Signal-Path Telemetry** design system and ready for zero-config **GitHub Pages** deployment.
+> *Your Mac’s music and audio, controlled from anywhere.*
+
+Interactive, zero-dependency static landing page for **[AMR — Audio & Music Remote](https://github.com/1orgar/amr)** built in AMR's signature **Pure OLED Monochrome + Signal-Path Telemetry** design system and ready for zero-config **GitHub Pages** deployment.
 
 ## Highlights
 
