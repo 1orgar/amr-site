@@ -102,18 +102,30 @@ section {
   color: var(--text-secondary);
 }
 
+.brand-am-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--amr-crimson-soft);
+  border: 1px solid var(--amr-crimson-border);
+  color: #ff6076;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-links a {
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 560;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -172,6 +184,33 @@ section {
 .hero-lead strong {
   color: #ffffff;
   font-weight: 640;
+}
+
+.hero-am-badges {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hero-am-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #0b0b0f;
+  border: 1px solid #202028;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 650;
+  color: #dadae2;
+}
+
+.hero-am-badge.crimson {
+  background: rgba(250, 45, 72, 0.1);
+  border-color: rgba(250, 45, 72, 0.36);
+  color: #ff7084;
 }
 
 .hero-cta-row {
@@ -577,6 +616,12 @@ section {
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
 }
 
+@media (max-width: 1140px) {
+  .nav-links {
+    display: none;
+  }
+}
+
 @media (max-width: 1040px) {
   .hero-grid,
   .download-grid {
@@ -584,9 +629,6 @@ section {
   }
   .telemetry-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .nav-links {
-    display: none;
   }
 }
 

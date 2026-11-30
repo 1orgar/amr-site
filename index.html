@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AMR — Audio &amp; Music Remote | Bit-Perfect &amp; DSP for Apple Music</title>
+  <title>AMR — Audio &amp; Music Remote | Bit-Perfect Server, 64-Bit DSP &amp; OLED Remote for Apple Music on macOS</title>
 
   <!-- Primary Search Engine Meta -->
-  <meta name="description" content="AMR — Audio &amp; Music Remote: Your Mac’s music and audio, controlled from anywhere. Pure Swift macOS server &amp; OLED remote for Apple Music with auto 44.1–192 kHz DAC sync, 7EC DSD256 &amp; 768 kHz R2R NOS DSP, Fake Hi-Res FFT verifier, and Room Auto-PEQ.">
-  <meta name="keywords" content="AMR, Audio and Music Remote, bit-perfect for Apple Music macOS, automatic sample rate switching Mac, Sigma-Delta Modulator DSD256 DoP, 7EC Trellis SDM, HQ PCM NOS LNS15 R2R DAC, Fake Hi-Res FFT detector, Room Auto-PEQ iPhone mic, BluOS lossless, TCP amplifier SoundCheck">
+  <meta name="description" content="AMR — Audio &amp; Music Remote: Audiophile Bit-Perfect server, 64-bit Studio DSP, and pure OLED remote built for Apple Music on macOS. Unlocks native 24-bit / 192 kHz Hi-Res ALAC DAC clock sync, 0.5s zero-pollution 100M+ catalog streaming, Personal Mixes &amp; Stations, 7EC DSD256 &amp; 768 kHz R2R NOS, Room Auto-PEQ, and Apple Neural Engine AI.">
+  <meta name="keywords" content="AMR, Audio and Music Remote, for Apple Music macOS, Apple Music bit-perfect Mac, Apple Music headless remote Mac mini, automatic sample rate switching Apple Music, Music.app Hi-Res ALAC 192 kHz, Sigma-Delta Modulator DSD256 DoP, HQ PCM NOS LNS15 R2R DAC, Fake Hi-Res FFT detector, Room Auto-PEQ iPhone mic, BluOS Apple Music lossless, TCP amplifier SoundCheck">
   <meta name="author" content="Kirill Sholokhov (1orgar)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#000000">
@@ -77,7 +77,19 @@
         "screenshot": [
           "https://amraudio.app/assets/screens/tablet-signal-path.png",
           "https://amraudio.app/assets/screens/phone-now-playing.png",
-          "https://amraudio.app/assets/screens/tablet-library.png"
+          "https://amraudio.app/assets/screens/tablet-library.png",
+          "https://amraudio.app/assets/screens/tablet-booklet.png"
+        ],
+        "featureList": [
+          "Automatic 44.1–192 kHz Bit-Perfect CoreAudio DAC sample-rate sync for Apple Music (Music.app)",
+          "Sub-second (0.5–0.9s) 100M+ Apple Music Hi-Res ALAC catalog playback with zero user library pollution",
+          "Personalized Apple Music Listen Now, Mixes, Personal & Discovery Stations, and HLS Motion Artwork",
+          "64-Bit Hybrid Studio DSP: 7EC Trellis DSD64–DSD256 DoP and 768 kHz HQ PCM NOS (LNS15) for R2R DACs",
+          "Real-time 4096-pt vDSP FFT Fake Hi-Res Verifier, TT Dynamic Range (DR), and EBU R128 LUFS / 4x dBTP",
+          "iPhone/iPad Microphone 64-Bit Room Acoustic Auto-PEQ calibrated to Harman In-Room Target",
+          "100% On-Device Apple Neural Engine AI Curator, Infinite AI Wave, and 512-D Geodesic SLERP Sonic Bridge",
+          "External TCP Amplifier Volume & Hardware iTunNORM + Crest SoundCheck (Rotel, Denon/Marantz, Hegel, NAD, Lyngdorf)",
+          "Lossless 24-bit / 192 kHz WAV relay to Bluesound / BluOS and UPnP/DLNA streamers + Home Assistant TTS ducking"
         ],
         "offers": {
           "@type": "Offer",
@@ -93,7 +105,15 @@
             "name": "Why use AMR instead of AirPlay 2 or Apple's iOS iTunes Remote?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "macOS locks CoreAudio to a static sample rate in Audio MIDI Setup, while AirPlay 2 often transcodes Apple Music to 256 kbps AAC or caps resolution at 48 kHz. AMR plays Apple Music directly on your Mac wired to your DAC (up to 24-bit/192 kHz native or DSD256/768 kHz via 64-bit DSP) while turning any phone, tablet, or TV into a sub-15ms OLED remote."
+              "text": "macOS locks CoreAudio to a static sample rate in Audio MIDI Setup, AirPlay 2 often transcodes Apple Music to 256 kbps AAC or caps output at 48 kHz, and Apple's legacy iTunes Remote cannot browse the 100M+ Apple Music streaming catalog. AMR plays Apple Music directly on your Mac wired to your DAC (up to 24-bit/192 kHz native or DSD256/768 kHz via 64-bit DSP) while turning any phone, tablet, or 4K TV into a sub-15ms full-catalog OLED remote."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will playing Apple Music catalog songs or AI Waves clutter my Library or Recently Added?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AMR starts 100M+ Apple Music catalog tracks in 0.5–0.9 seconds in native ALAC Lossless / Hi-Res using a single reusable staging slot (play once=true) with automatic orphan cleanup—leaving your personal Apple Music Library and Recently Added 100% untouched."
             }
           },
           {
@@ -106,18 +126,18 @@
           },
           {
             "@type": "Question",
-            "name": "Does AMR require virtual audio drivers like BlackHole?",
+            "name": "Does AMR require virtual audio drivers like BlackHole or trigger macOS Keychain popups on a headless Mac mini?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. AMR uses macOS native AudioHardwareCreateProcessTap with lock-free C11 SPSC ring buffers—zero kernel extensions or virtual audio cables required."
+              "text": "Neither. AMR captures Music.app via macOS native AudioHardwareCreateProcessTap with lock-free C11 SPSC ring buffers (zero virtual drivers) and stores secrets in a local CryptoKit AES-256-GCM Zero-Keychain vault—so a headless Mac mini runs 24/7 with zero password prompts."
             }
           },
           {
             "@type": "Question",
-            "name": "How does AMR normalize volume across tracks while staying 100% Bit-Perfect?",
+            "name": "How does AMR normalize volume across Apple Music tracks while staying 100% Bit-Perfect?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ExternalAmpTCPController keeps Mac CoreAudio locked at 0.0 dBFS and adjusts Rotel, Denon/Marantz, Hegel, NAD, or Lyngdorf amplifiers directly over TCP using studio iTunNORM tags, live ITU-R BS.1770 LUFS, and Crest Factor Compensation."
+              "text": "ExternalAmpTCPController keeps Mac CoreAudio locked at 0.0 dBFS and adjusts Rotel, Denon/Marantz, Hegel, NAD, or Lyngdorf amplifiers directly over TCP using studio iTunNORM tags (read from local files or cloud .m4a HTTP byte-ranges), live ITU-R BS.1770 LUFS, and psychoacoustic Crest Factor Compensation."
             }
           }
         ]
@@ -133,16 +153,21 @@
     <div class="nav-inner">
       <a href="#top" class="brand-link" aria-label="AMR — Audio &amp; Music Remote Home">
         <img src="./assets/icon-pwa.svg" alt="AMR Logo" class="brand-icon" width="30" height="30">
-        <span class="brand-name">AMR <span class="brand-ver-chip">Audio &amp; Music Remote</span></span>
+        <span class="brand-name">
+          AMR
+          <span class="brand-ver-chip">Audio &amp; Music Remote</span>
+          <span class="brand-am-chip">for Apple Music</span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Sections">
+        <a href="#apple-music">Apple Music</a>
         <a href="#devices">Screens</a>
+        <a href="#intelligence">AI &amp; Booklets</a>
         <a href="#sdm">7EC SDM</a>
         <a href="#lab">Signal Lab</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#compare">Compare</a>
-        <a href="#download">Download</a>
+        <a href="#ecosystem">Hardware &amp; API</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -156,36 +181,46 @@
 
   <main id="top">
     <!-- ======================================================================
-         1. LACONIC PURE-BLACK HERO
+         1. PURE-BLACK HERO — UNMISTAKABLY BUILT FOR APPLE MUSIC ON MACOS
          ====================================================================== -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-grid">
           <div>
             <div class="eyebrow-pill">
-              <span class="eyebrow-dot"></span>
-              <span>AMR — Audio &amp; Music Remote • Pure Swift macOS • Apple Notarized</span>
+              <span class="eyebrow-dot crimson"></span>
+              <span>Built for Apple Music on macOS • 24-Bit / 192 kHz Hi-Res ALAC • Pure Swift</span>
             </div>
 
             <h1 id="hero-heading" class="hero-title">
               Bit-Perfect for Apple Music.<br>
-              <span class="hero-muted-span">Controlled from Any Screen.</span>
+              <span class="hero-muted-span">Unleashed on Mac. Controlled Anywhere.</span>
             </h1>
 
             <p class="hero-lead">
-              <strong>Your Mac’s music and audio, controlled from anywhere.</strong> Native macOS server with automatic <strong>44.1–192 kHz</strong> DAC clock switching, <strong>7EC Sigma-Delta DSD256 &amp; 768 kHz R2R NOS</strong> modulation, real-time <strong>Fake Hi-Res FFT</strong> verification, and iPhone-mic <strong>Room Auto-PEQ</strong>.
+              <strong>Apple Music streams 100M+ tracks in Lossless and 24-bit / 192 kHz Hi-Res ALAC — yet macOS locks your DAC to a fixed sample rate and gives you no lossless remote.</strong> AMR turns native <code>Music.app</code> + <code>MusicKit</code> into a reference headless Hi-Fi server with automatic <strong>44.1–192 kHz</strong> hardware DAC sync, <strong>0.5s</strong> zero-pollution catalog playback, <strong>7EC DSD256 &amp; 768 kHz R2R NOS</strong> DSP, and a sub-15ms OLED remote on iPhone, iPad, Android &amp; 4K TV.
             </p>
+
+            <div class="hero-am-badges" aria-label="Apple Music Capabilities">
+              <span class="hero-am-badge crimson">♪ Native Music.app + MusicKit</span>
+              <span class="hero-am-badge">100M+ Catalog • Zero Library Pollution</span>
+              <span class="hero-am-badge">Personal Mixes, Stations &amp; Motion Art</span>
+              <span class="hero-am-badge">Headless Mac mini Ready</span>
+            </div>
 
             <div class="hero-cta-row">
               <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary">
                 <span>↓ Download Universal .dmg</span>
                 <span class="mono" style="font-size:11.5px;opacity:0.65;">macOS 14+</span>
               </a>
+              <a href="#apple-music" class="btn btn-secondary">
+                <span>Why Apple Music Needs AMR ↓</span>
+              </a>
               <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <span>Source on GitHub</span>
+                <span>GitHub</span>
               </a>
               <button type="button" class="btn btn-secondary" data-open-qr-modal>
-                <span>▣ Scan QR</span>
+                <span>▣ QR</span>
               </button>
             </div>
 
@@ -197,26 +232,26 @@
             <div class="hero-meta-line">
               <span>Apple Signed &amp; Notarized</span>
               <span>•</span>
-              <span>NEON + AVX2 SIMD</span>
+              <span>Zero Virtual Drivers</span>
               <span>•</span>
-              <span>0% Idle GPU</span>
+              <span>Zero-Keychain Vault</span>
               <span>•</span>
-              <span>420+ XCTests</span>
+              <span>0% Idle GPU • MIT Free</span>
             </div>
           </div>
 
           <aside class="hero-qr-dock" aria-label="Quick Download QR">
             <div class="hero-qr-top">
               <span class="status-pill green">AMR v3.0.0 "WAGNER"</span>
-              <span class="mono" style="font-size:11px;color:var(--text-muted);">NOTARIZED • MIT</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">FOR APPLE MUSIC</span>
             </div>
             <div class="hero-qr-body">
               <a href="https://github.com/1orgar/amr/releases/latest" target="_blank" rel="noopener noreferrer" class="qr-frame-mini">
                 <img src="./assets/qr-download.svg" alt="QR code for AMR latest macOS release" width="100" height="100">
               </a>
               <div class="hero-qr-copy">
-                <h2>Get AMR for macOS</h2>
-                <p>Scan to open the latest Universal 2 release or bookmark for your Mac Mini / Studio.</p>
+                <h2>Turn Your Mac into a Hi-Fi Streamer</h2>
+                <p>Install <code>Audio &amp; Music Remote.app</code> alongside <code>Music.app</code> on your Mac mini, Studio, or MacBook.</p>
               </div>
             </div>
           </aside>
@@ -224,21 +259,146 @@
 
         <div class="telemetry-strip" aria-label="Key Specifications">
           <div class="telemetry-cell">
+            <div class="telemetry-val">100M+ ALAC</div>
+            <div class="telemetry-label">0.5–0.9s Zero-Pollution Cloud</div>
+          </div>
+          <div class="telemetry-cell">
             <div class="telemetry-val">44.1 – 192 kHz</div>
-            <div class="telemetry-label">Auto 0.0 dBFS DAC Sync</div>
+            <div class="telemetry-label">Auto 0.0 dBFS Music.app Sync</div>
           </div>
           <div class="telemetry-cell">
             <div class="telemetry-val">DSD256 / 768k</div>
             <div class="telemetry-label">7EC SDM &amp; LNS15 R2R NOS</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-val">4096-pt FFT</div>
-            <div class="telemetry-label">Live Fake Hi-Res Detector</div>
-          </div>
-          <div class="telemetry-cell">
             <div class="telemetry-val">&lt; 15 ms IPC</div>
-            <div class="telemetry-label">OLED Phone, Tablet &amp; 4K TV</div>
+            <div class="telemetry-label">OLED Phone, iPad &amp; 4K StandBy TV</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         2. WHY APPLE MUSIC ON MACOS NEEDS AMR (SIGNAL CHAIN + DEEP FEATURES)
+         ====================================================================== -->
+    <section id="apple-music" aria-labelledby="am-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot crimson"></span>
+            <span>Deep Apple Music Integration • Music.app + MusicKit REST</span>
+          </div>
+          <h2 id="am-heading" class="section-title">Everything Apple Music Streams. Zero macOS Bottlenecks.</h2>
+          <p class="section-desc">
+            Apple Music includes Lossless (<code>16/44.1</code> to <code>24/48</code>) and Hi-Res Lossless (<code>24-bit / 88.2–192 kHz ALAC</code>) at no extra cost—yet stock macOS resamples every track to a static clock, AirPlay 2 caps or re-encodes wireless streams, and Apple's old <em>iTunes Remote</em> app only sees local files. Click a stream rate below to compare the exact signal path.
+          </p>
+        </div>
+
+        <div class="am-sim-shell">
+          <div class="am-sim-toolbar">
+            <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">SELECT APPLE MUSIC ALAC STREAM FORMAT:</span>
+            <div class="lab-segmented" role="tablist" aria-label="Apple Music Sample Rates">
+              <button type="button" class="lab-seg-btn" data-am-rate="44_1">16 / 44.1k Red Book</button>
+              <button type="button" class="lab-seg-btn" data-am-rate="88_2">24 / 88.2k Studio</button>
+              <button type="button" class="lab-seg-btn" data-am-rate="96_0">24 / 96.0k Master</button>
+              <button type="button" class="lab-seg-btn active" data-am-rate="192_0">24 / 192.0k Hi-Res ALAC</button>
+            </div>
+          </div>
+
+          <div class="am-compare-cols">
+            <!-- Stock macOS / AirPlay 2 Path -->
+            <article class="am-chain-card stock">
+              <div class="am-chain-head">
+                <h3>Stock macOS <code>Music.app</code> &amp; AirPlay 2</h3>
+                <span id="am-sim-badge-stock" class="status-pill amber">75% SAMPLES DISCARDED</span>
+              </div>
+              <div class="am-chain-steps">
+                <div class="am-chain-row">
+                  <span>01 • Apple Music Stream</span>
+                  <strong id="am-sim-stream-stock">24-bit / 192.0 kHz ALAC Studio Master</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>02 • macOS CoreAudio (Fixed MIDI Setup)</span>
+                  <strong id="am-sim-mac-stock" style="color:var(--amr-amber);">4:1 Downsampled 192.0k → 48.0 kHz + macOS notification chimes mixed</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>03 • Wireless AirPlay 2 Cast from iPhone</span>
+                  <strong id="am-sim-airplay-stock">75% sample discard (48 kHz ceiling / lossy AAC)</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>04 • Headless Control</span>
+                  <strong style="color:var(--text-secondary);">Legacy iTunes Remote cannot search 100M+ catalog, Mixes, or Stations</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- AMR Direct CoreAudio + MusicKit Path -->
+            <article class="am-chain-card amr">
+              <div class="am-chain-head">
+                <h3><code>Music.app</code> + AMR Direct Engine</h3>
+                <span class="status-pill green">100% BIT-PERFECT VERIFIED</span>
+              </div>
+              <div class="am-chain-steps">
+                <div class="am-chain-row">
+                  <span>01 • Direct ALAC Cloud Stage / Local Library</span>
+                  <strong id="am-sim-stream-amr">24-bit / 192.0 kHz ALAC Studio Master</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>02 • Hardware USB / I²S DAC Clock</span>
+                  <strong id="am-sim-clock-amr" style="color:var(--amr-green);">192,000 Hz Exclusive Hog Mode + Signed Int 0x4c</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>03 • Optional 64-Bit Studio DSP / Multi-Room</span>
+                  <strong id="am-sim-dsp-amr" style="color:var(--amr-cyan);">Optional 4× → 768.0 kHz LNS15 NOS or BluOS 24/192 WAV</strong>
+                </div>
+                <div class="am-chain-row">
+                  <span>04 • Protection &amp; Telemetry</span>
+                  <strong id="am-sim-guard-amr">4096-pt FFT &gt;65 kHz Confirmed • 100% Bit-Perfect</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 6-Card Deep Apple Music Feature Matrix -->
+        <div class="am-feature-grid">
+          <article class="bento-card">
+            <span class="status-pill crimson" style="align-self:flex-start;">0.5–0.9s CLOUD STAGING</span>
+            <h3>100M+ Catalog with Zero Library Pollution</h3>
+            <p>Starts any Apple Music catalog track or album in native Hi-Res ALAC up to <code>24-bit / 192 kHz</code> via a single reusable staging buffer (<code>play once=true</code>) with automatic orphan cleanup—your personal Library and <em>Recently Added</em> stay spotless.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill crimson" style="align-self:flex-start;">MUSICKIT PERSONALIZATION</span>
+            <h3>Listen Now, Personal Mixes &amp; Radio</h3>
+            <p>One-time interactive Apple ID sign-in (<code>Music-User-Token</code> + auto storefront detection) unlocks your <strong>Personal Station</strong>, <strong>Discovery Station</strong>, <em>Favorites / Chill / Get Up! / New Music</em> Mixes, Top Charts, and Genre Radio.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill cyan" style="align-self:flex-start;">SMART LIBRARY ENGINE</span>
+            <h3>Playlists vs. 4-Tab Library &amp; Completeness</h3>
+            <p>Cleanly separates <strong>Playlists</strong> (including 1-tap <em>Save AI Queue as Playlist</em>) from a 4-tab <strong>Library</strong> (<code>Recent / Artists / Albums / Songs</code>), plus an <strong>Album Completeness Detector</strong> that expands partial 1-song saves into full studio releases.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill green" style="align-self:flex-start;">STREAM PRE-INSPECTOR</span>
+            <h3>AAC vs. ALAC Guard &amp; Cloud <code>iTunNORM</code></h3>
+            <p>Distinguishes lossy <code>256 kbps AAC</code> from <code>16/44.1 Lossless</code> and <code>24/192 Hi-Res ALAC</code>, while inspecting <code>.m4a</code> HTTP byte-range headers (<code>bytes=0-98303</code>) to extract official Apple studio <code>iTunNORM</code> loudness in milliseconds.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill crimson" style="align-self:flex-start;">HLS MOTION ARTWORK</span>
+            <h3>Animated Covers &amp; Editorial Essays</h3>
+            <p>Streams official Apple Music animated HLS video covers at 60 fps in <strong>4K StandBy TV Mode</strong>, paired with Apple Music editorial album essays, <code>EN/RU</code> Wikipedia history, and multi-page <code>PDFKit</code> digital booklets.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill neutral" style="align-self:flex-start;">24/7 HEADLESS WATCHDOG</span>
+            <h3>Mac mini Autonomy &amp; Zero-Keychain Vault</h3>
+            <p><code>MusicAppLifecycleManager</code> supervises <code>Music.app</code> without brittle Accessibility UI scripts, auto-recovers stalled IPC, and stores tokens in a local <code>AES-256-GCM</code> vault—zero macOS Keychain password dialogs on headless servers.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -323,7 +483,143 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         3. HOW 1-BIT SIGMA-DELTA MODULATION (7EC SDM) WORKS + SIMPLE DIAGRAM
+         4. INTERACTIVE MASTERING PASSPORT, DIGITAL BOOKLETS & ON-DEVICE AI
+         ====================================================================== -->
+    <section id="intelligence" aria-labelledby="intel-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot cyan"></span>
+            <span>Mastering Telemetry • PDFKit Booklets • Apple Neural Engine</span>
+          </div>
+          <h2 id="intel-heading" class="section-title">Liner Notes, Live DR Telemetry &amp; 512-D AI Curation.</h2>
+          <p class="section-desc">
+            Streaming shouldn't feel like an opaque black box. AMR inspects every Apple Music stream for <code>TT Dynamic Range</code>, <code>EBU R128 LUFS</code>, <code>4× True Peak</code>, and fake upsampling—while rendering multi-page digital booklets and 100% private on-device Neural Engine musical journeys.
+          </p>
+        </div>
+
+        <div class="intel-grid">
+          <!-- Left: Interactive Track Mastering Passport + Digital Booklet -->
+          <article class="passport-card">
+            <div class="lab-card-head">
+              <div>
+                <h3 class="lab-card-title">Live Mastering Passport &amp; Digital Booklet</h3>
+                <p class="lab-card-sub">Switch real playback scenarios to inspect telemetry, studio liner notes &amp; credits.</p>
+              </div>
+              <span id="passport-verdict" class="status-pill green">TRUE HI-RES</span>
+            </div>
+
+            <div class="lab-segmented" role="tablist" aria-label="Mastering Showcase Tracks">
+              <button type="button" class="lab-seg-btn active" data-passport-idx="0">24/88.2 Studio DR14</button>
+              <button type="button" class="lab-seg-btn" data-passport-idx="1">DSD256 1959 Tape</button>
+              <button type="button" class="lab-seg-btn" data-passport-idx="2">Fake 96k • DR5 De-Clip</button>
+              <button type="button" class="lab-seg-btn" data-passport-idx="3">DR18 Night Orchestra</button>
+              <button type="button" class="lab-seg-btn" data-passport-idx="4">705.6k R2R LNS15</button>
+            </div>
+
+            <div class="passport-header">
+              <img id="passport-cover" src="./assets/covers/giorgio-hires.svg" alt="Album Cover" class="passport-cover" width="76" height="76">
+              <div>
+                <div class="passport-meta-top">
+                  <span id="passport-codec" class="mono" style="font-size:11px;color:var(--amr-cyan);font-weight:700;">ALAC Hi-Res Lossless</span>
+                  <span id="passport-dac" class="mono" style="font-size:11px;color:var(--amr-green);">88.2 kHz</span>
+                </div>
+                <div id="passport-title" class="passport-title">Giorgio by Moroder (Studio Master)</div>
+                <div id="passport-artist" class="passport-artist">Analog Odyssey Ensemble — Random Access Sessions • Columbia</div>
+                <div id="passport-am-source" class="passport-am-source">Apple Music Hi-Res Catalog • 0.58s Direct Stage</div>
+              </div>
+            </div>
+
+            <div class="passport-telemetry-grid">
+              <div class="lab-metric-box"><div class="lab-metric-k">TT Dynamic Range</div><div id="passport-dr" class="lab-metric-v" style="color:var(--amr-green);">DR14</div></div>
+              <div class="lab-metric-box"><div class="lab-metric-k">EBU R128 Loudness</div><div id="passport-lufs" class="lab-metric-v">-13.8 LUFS</div></div>
+              <div class="lab-metric-box"><div class="lab-metric-k">True Peak (ISP)</div><div id="passport-tp" class="lab-metric-v">-0.9 dBTP (4×)</div></div>
+              <div class="lab-metric-box"><div class="lab-metric-k">Stereo Phase</div><div id="passport-phase" class="lab-metric-v">+0.86 Stereo</div></div>
+              <div class="lab-metric-box"><div class="lab-metric-k">FFT HF Cutoff</div><div id="passport-cutoff" class="lab-metric-v">41.8 kHz (-39.4 dBFS)</div></div>
+              <div class="lab-metric-box"><div class="lab-metric-k">Bitwise LSB</div><div id="passport-lsb" class="lab-metric-v">24 / 24 Active</div></div>
+              <div class="lab-metric-box" style="grid-column: span 2;">
+                <div class="lab-metric-k">Vision Saliency → 16-Zone WLED Palette</div>
+                <div id="passport-wled-dots" class="wled-dots-row"></div>
+              </div>
+            </div>
+
+            <div class="passport-amp-strip">
+              <span style="color:var(--text-muted);">HARDWARE TCP ATTENUATOR:</span>
+              <strong id="passport-amp" style="color:var(--amr-green);">Rotel TCP :9590 • Vol 54% • iTunNORM -1.8 dB (Crest +0.0 dB)</strong>
+            </div>
+
+            <div class="booklet-preview-box">
+              <div class="booklet-eyebrow">
+                <span>📖 DigitalBookletService • Apple Editorial + Wikipedia + PDFKit</span>
+                <span style="color:var(--text-muted);">MULTI-PAGE READER</span>
+              </div>
+              <h4 id="booklet-essay-title" class="booklet-essay-title">Recording Analog Multi-Track &amp; Custom Modular Consoles</h4>
+              <p id="booklet-essay-body" class="booklet-essay-body"></p>
+              <div class="booklet-bottom-cols">
+                <div>
+                  <div class="lab-metric-k" style="margin-bottom:6px;">DISC TRACKLIST &amp; DR TELEMETRY</div>
+                  <ul id="booklet-tracks-list" class="booklet-tracks-list"></ul>
+                </div>
+                <div>
+                  <div class="lab-metric-k" style="margin-bottom:6px;">STUDIO SESSION CREDITS</div>
+                  <div id="booklet-credits-grid" class="booklet-credits-grid"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Interactive 512-D Geodesic SLERP Sonic Bridge & ANE Suite -->
+          <article class="bridge-card">
+            <div class="lab-card-head">
+              <div>
+                <h3 class="lab-card-title">512-D Geodesic <code>SLERP</code> Sonic Bridge</h3>
+                <p class="lab-card-sub">100% on-device Apple Neural Engine trajectory router across Apple Music.</p>
+              </div>
+              <span class="status-pill cyan">ANE • ZERO CLOUD KEYS</span>
+            </div>
+
+            <div class="lab-segmented" role="tablist" aria-label="Sonic Bridge Presets">
+              <button type="button" class="lab-seg-btn active" data-bridge-idx="0">🎷 Miles → 🤖 Daft Punk</button>
+              <button type="button" class="lab-seg-btn" data-bridge-idx="1">🎹 Frahm → 🔊 Massive Attack</button>
+              <button type="button" class="lab-seg-btn" data-bridge-idx="2">🎸 Pink Floyd → 🌧️ Burial</button>
+              <button type="button" class="lab-seg-btn" data-bridge-idx="3">🎼 Sakamoto → ⚡ Aphex</button>
+            </div>
+
+            <div class="bridge-endpoints">
+              <span><strong style="color:#ff6076;">A:</strong> <span id="bridge-origin-label">Miles Davis — Blue in Green</span></span>
+              <span>→</span>
+              <span><strong style="color:var(--amr-green);">B:</strong> <span id="bridge-target-label">Daft Punk — Veridis Quo</span></span>
+            </div>
+
+            <div class="bridge-arc-box">
+              <svg id="bridge-arc-svg" class="bridge-arc-svg" viewBox="0 0 520 116" preserveAspectRatio="xMidYMid meet" role="img" aria-label="512-D Spherical Linear Interpolation Arc"></svg>
+            </div>
+
+            <div id="bridge-steps-list" class="bridge-steps-list"></div>
+
+            <div class="ane-mini-grid">
+              <div class="ane-mini-box">
+                <h4>✨ Prompt Curator</h4>
+                <p>Natural-language Hi-Res sessions, pinned <code>★ Favorite Vibes</code>, and 1-tap <em>AI Mix from Track</em>.</p>
+              </div>
+              <div class="ane-mini-box">
+                <h4>♾️ Infinite AI Wave</h4>
+                <p>Auto-appends 18–20 fresh catalog tracks 3 songs before queue end with zero artist collisions.</p>
+              </div>
+              <div class="ane-mini-box">
+                <h4>🔒 100% Local ANE</h4>
+                <p><code>FoundationModels</code> + <code>NLEmbedding</code> on Apple Silicon—no OpenAI keys; auto-hidden on Intel.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         5. HOW 1-BIT SIGMA-DELTA MODULATION (7EC SDM) WORKS + SIMPLE DIAGRAM
          ====================================================================== -->
     <section id="sdm" aria-labelledby="sdm-heading">
       <div class="container">
@@ -760,7 +1056,105 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         6. COMPACT COMPARISON MATRIX
+         8. HI-FI HARDWARE ECOSYSTEM, HEADLESS RACK & LIVE API PLAYGROUND
+         ====================================================================== -->
+    <section id="ecosystem" aria-labelledby="eco-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>Hardware Matrix • Headless Rack • Open WebSocket &amp; REST API</span>
+          </div>
+          <h2 id="eco-heading" class="section-title">Wired to Serious Hi-Fi. Open to Your Smart Home.</h2>
+          <p class="section-desc">
+            AMR speaks native USB Audio Class 2, raw amplifier TCP sockets, uncompressed <code>24/192</code> WAV streaming, WLED lighting UDP, and open JSON WebSockets on port <code>8080</code>—with two-way iCloud Drive sync across all your Macs.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <!-- Supported Hardware 2x2 Matrix -->
+          <div class="hw-matrix-grid">
+            <article class="hw-card">
+              <span class="status-pill green" style="align-self:flex-start;">3-STAGE USB VERIFIER</span>
+              <h3>USB DACs, R2R Ladders &amp; I²S DDCs</h3>
+              <p>Inspects hardware transport, integer word depth (<code>≥24-bit</code>), and clock families—automatically blocking DSD/NOS on AirPlay, Bluetooth, HDMI, or built-in Mac speakers.</p>
+              <div class="hw-tags-wrap">
+                <span class="hw-tag">Holo Audio R2R</span>
+                <span class="hw-tag">Denafrips</span>
+                <span class="hw-tag">Topping / SMSL</span>
+                <span class="hw-tag">Singxer SU-2</span>
+                <span class="hw-tag">Chord / Matrix</span>
+                <span class="hw-tag">RME ADI-2</span>
+              </div>
+            </article>
+
+            <article class="hw-card">
+              <span class="status-pill green" style="align-self:flex-start;">0.0 dBFS HARDWARE VOLUME</span>
+              <h3>Direct TCP Integrated Amplifiers</h3>
+              <p>Persistent socket control with bidirectional IR remote polling, configurable <code>Max Volume Cap</code>, <code>Zero-Jump Guard</code>, studio <code>iTunNORM</code> + Crest Compensation, and <code>[Music.app SC Guard]</code>.</p>
+              <div class="hw-tags-wrap">
+                <span class="hw-tag">Rotel :9590</span>
+                <span class="hw-tag">Denon / Marantz :23</span>
+                <span class="hw-tag">Hegel :50001</span>
+                <span class="hw-tag">NAD :30000</span>
+                <span class="hw-tag">Lyngdorf :84</span>
+              </div>
+            </article>
+
+            <article class="hw-card">
+              <span class="status-pill cyan" style="align-self:flex-start;">UNCOMPRESSED LPCM WAV</span>
+              <h3>BluOS &amp; UPnP / DLNA 24/192 Relay</h3>
+              <p>Relays bit-accurate <code>16/24-bit</code>, <code>44.1–192 kHz</code> WAV (<code>/stream/live.wav</code>) with TPDF dither and <code>&lt;50 ms</code> volume/transport sync—auto-suspending local USB Hog Mode while active.</p>
+              <div class="hw-tags-wrap">
+                <span class="hw-tag">Bluesound NODE</span>
+                <span class="hw-tag">POWERNODE</span>
+                <span class="hw-tag">Eversolo DMP</span>
+                <span class="hw-tag">WiiM Pro / Ultra</span>
+                <span class="hw-tag">Volumio</span>
+              </div>
+            </article>
+
+            <article class="hw-card">
+              <span class="status-pill crimson" style="align-self:flex-start;">ICLOUD + SMART HOME</span>
+              <h3>iCloud Sync, Home Assistant &amp; WLED</h3>
+              <p>Two-way <strong>iCloud Drive</strong> syncs DSP presets, Harman Room PEQ, and FFT/DR caches across Macs; exposes UPnP MediaRenderer (<code>:8090</code>) and 16-zone WLED Ambilight with Idle Auto-Off.</p>
+              <div class="hw-tags-wrap">
+                <span class="hw-tag">iCloud Drive Sync</span>
+                <span class="hw-tag">WLED :21324 / :4048</span>
+                <span class="hw-tag">UPnP SSDP :8090</span>
+                <span class="hw-tag">POST /api/duck</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive API Playground -->
+          <div class="api-playground-shell">
+            <div class="lab-card-head">
+              <div>
+                <h3 class="lab-card-title">Live WebSocket &amp; REST API Explorer</h3>
+                <p class="lab-card-sub">Automate Apple Music Hi-Res playback from Shortcuts, Raycast, StreamDeck, or Home Assistant.</p>
+              </div>
+              <button type="button" id="api-copy-btn" class="copy-chip-btn" data-copy-text="">Copy JSON</button>
+            </div>
+
+            <div class="lab-segmented" role="tablist" aria-label="API Endpoints">
+              <button type="button" class="lab-seg-btn active" data-api-tab="status">GET /api/status</button>
+              <button type="button" class="lab-seg-btn" data-api-tab="ws_catalog">WS Catalog Play</button>
+              <button type="button" class="lab-seg-btn" data-api-tab="ws_bridge">WS Sonic Bridge</button>
+              <button type="button" class="lab-seg-btn" data-api-tab="ws_dsp">WS Studio DSP</button>
+              <button type="button" class="lab-seg-btn" data-api-tab="ha_duck">HA TTS Duck</button>
+            </div>
+
+            <pre id="api-code-output" class="api-code-pre" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         9. COMPACT COMPARISON MATRIX
          ====================================================================== -->
     <section id="compare" aria-labelledby="compare-heading">
       <div class="container">
@@ -785,18 +1179,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Full Apple Music Catalog &amp; Mixes</strong></td>
-                <td class="col-amr cmp-yes">✓ Native</td>
+                <td><strong>100M+ Apple Music Catalog, Mixes &amp; Radio</strong></td>
+                <td class="col-amr cmp-yes">✓ Native MusicKit + IPC</td>
                 <td class="cmp-yes">✓ Yes</td>
-                <td class="cmp-no">✕ Local Only</td>
+                <td class="cmp-no">✕ Local Files Only</td>
                 <td class="cmp-no">✕ Unsupported</td>
               </tr>
               <tr>
+                <td><strong>0.5s Zero-Pollution Direct Cloud Playback</strong></td>
+                <td class="col-amr cmp-yes">✓ Clean Staging Slot</td>
+                <td class="cmp-yes">✓ Direct Cast</td>
+                <td class="cmp-no">✕ None</td>
+                <td class="cmp-no">✕ No Apple Music</td>
+              </tr>
+              <tr>
                 <td><strong>Auto 44.1–192 kHz Hardware DAC Sync</strong></td>
-                <td class="col-amr cmp-yes">✓ 0.0 dBFS + Guard</td>
-                <td class="cmp-no">✕ 48k Cap / AAC</td>
+                <td class="col-amr cmp-yes">✓ 0.0 dBFS + Relay Guard</td>
+                <td class="cmp-no">✕ 48k Cap / 256k AAC</td>
                 <td class="cmp-no">✕ Fixed MIDI Rate</td>
-                <td class="cmp-yes">✓ Local / Qobuz</td>
+                <td class="cmp-yes">✓ Local / Qobuz / Tidal</td>
               </tr>
               <tr>
                 <td><strong>7EC DSD256 DoP &amp; 768k LNS15 NOS</strong></td>
@@ -806,25 +1207,32 @@
                 <td class="cmp-yes">✓ Paid Engine</td>
               </tr>
               <tr>
-                <td><strong>4096-pt FFT Fake Hi-Res Verifier</strong></td>
-                <td class="col-amr cmp-yes">✓ 5 Verdicts + LSB</td>
+                <td><strong>4096-pt FFT Fake Hi-Res &amp; Live TT DR / LUFS</strong></td>
+                <td class="col-amr cmp-yes">✓ 5 Verdicts + LSB + DR</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-no">✕ None</td>
-                <td class="cmp-no">✕ None</td>
+                <td class="cmp-partial">Static File R128 Only</td>
               </tr>
               <tr>
-                <td><strong>iPhone Mic 64-Bit Room Auto-PEQ</strong></td>
-                <td class="col-amr cmp-yes">✓ Harman Target</td>
+                <td><strong>iPhone Mic 64-Bit Harman Room Auto-PEQ</strong></td>
+                <td class="col-amr cmp-yes">✓ Built-In Calibration</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-no">✕ None</td>
-                <td class="cmp-partial">Manual Import</td>
+                <td class="cmp-partial">Manual REW Import</td>
               </tr>
               <tr>
-                <td><strong>External Amp TCP + SoundCheck</strong></td>
-                <td class="col-amr cmp-yes">✓ 5 Amp Brands</td>
+                <td><strong>On-Device Neural AI, Sonic Bridge &amp; Booklets</strong></td>
+                <td class="col-amr cmp-yes">✓ Private Apple ANE + PDF</td>
+                <td class="cmp-no">✕ None</td>
+                <td class="cmp-no">✕ None</td>
+                <td class="cmp-partial">Cloud Valence + PDF</td>
+              </tr>
+              <tr>
+                <td><strong>External Amp TCP + <code>iTunNORM</code> Crest SoundCheck</strong></td>
+                <td class="col-amr cmp-yes">✓ 5 Hi-Fi Amp Brands</td>
                 <td class="cmp-no">✕ Software Gain</td>
                 <td class="cmp-no">✕ Software Gain</td>
-                <td class="cmp-partial">Select Hardware</td>
+                <td class="cmp-partial">Select Partner Amps</td>
               </tr>
               <tr>
                 <td><strong>BluOS / DLNA 24-Bit / 192 kHz Stream</strong></td>
@@ -837,11 +1245,111 @@
                 <td><strong>License &amp; Cost</strong></td>
                 <td class="col-amr cmp-yes"><strong>$0 • MIT Open Source</strong></td>
                 <td>Built-In</td>
-                <td>Free</td>
-                <td>$14.99/mo</td>
+                <td>Free (Legacy)</td>
+                <td>$14.99/mo ($830 Life)</td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         10. COMPOSER-CODENAMED ENGINEERING ROADMAP (v3.0 -> v4.0)
+         ====================================================================== -->
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot cyan"></span>
+            <span>Open Engineering Roadmap • v3.0 "Wagner" → v4.0 "Rachmaninoff"</span>
+          </div>
+          <h2 id="roadmap-heading" class="section-title">Relentless Pure-Swift Audio Engineering.</h2>
+          <p class="section-desc">
+            Every release preserves AMR's core invariant: <strong>100% Bit-Perfect passthrough by default</strong> with instant zero-DSP hardware bypass and 24/7 headless Mac mini autonomy.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card released">
+            <div class="roadmap-head">
+              <span class="status-pill green">v3.0 • RELEASED NOW</span>
+              <span class="mono" style="font-size:11px;color:var(--amr-green);">"WAGNER"</span>
+            </div>
+            <h3>Hybrid 64-Bit DSP &amp; Sonic Bridge</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>7EC DSD256 DoP &amp; 768k NOS</strong> (<code>AMX FP64</code> + <code>Metal df64</code> + <code>LNS15</code>)</li>
+              <li>• <strong>iPhone Mic Room Auto-PEQ</strong> &amp; Pre-DSP <code>C1</code> De-Clipper / Weiss De-Esser</li>
+              <li>• <strong>512-D SLERP Sonic Bridge</strong>, <code>0.5s</code> Cloud Staging &amp; iCloud Sync</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-head">
+              <span class="status-pill crimson">v3.1 • NEXT UP</span>
+              <span class="mono" style="font-size:11px;color:var(--text-secondary);">"SCHUMANN"</span>
+            </div>
+            <h3>Stereo Guard, Karaoke Lyrics &amp; Queue</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>Stereo Master Enforcement</strong>: blocks hidden 48 kHz Dolby Atmos downmixes on stereo DACs</li>
+              <li>• <strong>Time-Synced TTML / LRC Lyrics</strong> &amp; clickable Roon-style booklet credits</li>
+              <li>• <strong>Linn Kazoo Queue Mutations</strong>, <em>Stop After Current</em> &amp; TCP Amp Wake/Standby</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-head">
+              <span class="status-pill neutral">v3.2 – v3.3 • PLANNED</span>
+              <span class="mono" style="font-size:11px;color:var(--text-secondary);">"MENDELSSOHN / TCHAIKOVSKY"</span>
+            </div>
+            <h3>SoundAnalysis AI, Cover Flow &amp; Classical</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>Live Neural Instrument Detector</strong> &amp; Roon-style Waveform Seekbar</li>
+              <li>• <strong>3D Cover Flow &amp; 4K Album Wall</strong> + QR Guest <em>Party Mode</em></li>
+              <li>• <strong>Multi-Part Classical Work Grouping</strong>, Gapless Live Guard &amp; WLED Sunset Timer</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-head">
+              <span class="status-pill neutral">v3.4 • PLANNED</span>
+              <span class="mono" style="font-size:11px;color:var(--text-secondary);">"GRIEG"</span>
+            </div>
+            <h3>Roon Focus Filter, WiiM FLAC &amp; MQTT</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>Multi-Faceted Roon Focus</strong>: filter by <code>DR</code>, sample rate, decade &amp; genre</li>
+              <li>• <strong>24/192 FLAC / LPCM Relay</strong> for WiiM, UPnP AV &amp; native ESPHome I²S DACs</li>
+              <li>• <strong>Two-Way Home Assistant MQTT</strong> bridge &amp; smart amplifier power triggers</li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-head">
+              <span class="status-pill neutral">v3.5 – v3.7 • PLANNED</span>
+              <span class="mono" style="font-size:11px;color:var(--text-secondary);">"DEBUSSY / DVOŘÁK"</span>
+            </div>
+            <h3>Memory Play, Vinyl Scanner &amp; SyncGroup</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>Zero-Jitter RAM Memory Play</strong> (<code>mlock</code>), Bauer Crossfeed &amp; ISO 226 Loudness</li>
+              <li>• <strong>Master Edition Comparator</strong>: rank Apple Music remasters by <code>DR</code> &amp; bandwidth</li>
+              <li>• <strong>Vinyl Sleeve &amp; Barcode Camera Scanner</strong> → Play in Hi-Res + phase-locked <code>SyncGroup</code></li>
+            </ul>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-head">
+              <span class="status-pill cyan">v3.8 – v4.0 • HORIZON</span>
+              <span class="mono" style="font-size:11px;color:var(--amr-cyan);">"MAHLER / RACHMANINOFF"</span>
+            </div>
+            <h3>Convolution FIR, AutoEQ &amp; Native iOS</h3>
+            <ul class="roadmap-list">
+              <li>• <strong>65k-Tap REW Convolution FIR</strong> (<code>.wav</code>) + <strong>AutoEQ</strong> (4,000+ headphone profiles)</li>
+              <li>• <strong>0.1 LUFS Blind A/B &amp; ABX Comparator</strong> + ballistic McIntosh/Nagra VU meters</li>
+              <li>• <strong>Native SwiftUI Client</strong> for iOS Live Activities, iPadOS &amp; watchOS Digital Crown</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -937,52 +1445,106 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         8. CONCISE TECHNICAL FAQ
+         12. EXPANDED APPLE MUSIC & AUDIOPHILE TECHNICAL FAQ
          ====================================================================== -->
     <section id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-head centered">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot crimson"></span>
+            <span>Apple Music &amp; CoreAudio Engineering FAQ</span>
+          </div>
           <h2 id="faq-heading" class="section-title">Technical FAQ.</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>
-              <span>Why use AMR instead of AirPlay 2 or Apple's iTunes Remote app?</span>
+              <span>Why use AMR instead of AirPlay 2 or Apple's iOS iTunes Remote app?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              macOS locks CoreAudio to a fixed sample rate in <code>Audio MIDI Setup</code>, while AirPlay 2 often transcodes Apple Music to <code>256 kbps AAC</code> or caps resolution at <code>48 kHz</code>. AMR plays Apple Music directly on your Mac wired to your DAC (or streams <code>24/192</code> WAV to BluOS/DLNA) while giving every phone, tablet, and TV a sub-15ms OLED controller.
+              macOS locks CoreAudio to a single static sample rate in <code>Audio MIDI Setup</code>, AirPlay 2 frequently transcodes Apple Music streams to <code>256 kbps AAC</code> or caps resolution at <code>48 kHz</code>, and Apple's legacy <em>iTunes Remote</em> app cannot search the 100M+ Apple Music catalog, launch Personal Stations, or inspect sample rates. AMR plays Apple Music directly on your Mac wired to your DAC (or relays <code>24/192</code> WAV to BluOS/DLNA) while giving every phone, tablet, and 4K TV a sub-15ms full-catalog OLED controller.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Does AMR install virtual audio drivers like BlackHole?</span>
+              <span>Do I need an Apple Music subscription, or does AMR also play local ALAC / AIFF / MP3 libraries?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              No. AMR taps audio via macOS Sonoma/Sequoia's native <code>AudioHardwareCreateProcessTap</code> API with lock-free C11 SPSC ring buffers—zero kernel extensions or virtual audio cables.
+              Both work seamlessly. Out of the box, AMR controls any local <code>Music.app</code> library (<code>ALAC</code>, <code>AIFF</code>, <code>WAV</code>, <code>MP3</code>, <code>AAC</code>) with full Bit-Perfect DAC rate switching, 64-bit DSP, Room Auto-PEQ, and local <code>.pdf</code> booklets. Connecting an active <strong>Apple Music</strong> account inside AMR additionally unlocks sub-second 100M+ Hi-Res ALAC catalog playback, <em>Listen Now</em>, Personal Mixes, Personal &amp; Discovery Stations, and HLS Motion Covers.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>When should I choose 7EC DSD DoP vs 768 kHz HQ PCM NOS (LNS15)?</span>
+              <span>Will playing catalog tracks, AI Waves, or Sonic Bridges clutter my Apple Music Library?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              Choose <strong>HQ PCM NOS (LNS15)</strong> for R2R ladder DACs (<em>Holo Audio, Denafrips, Musician, Schiit</em>) to eliminate imaging aliases and drop audible noise below <code>-168 dBFS</code>. Choose <strong>7EC DSD64–DSD256 DoP</strong> for USB DACs and DDCs with direct 1-bit DSD paths (<em>Topping, SMSL, Matrix, Chord</em>).
+              Never. AMR's Direct Cloud Engine starts catalog tracks in <code>0.5–0.9 s</code> in native Hi-Res ALAC using a single hidden reusable staging slot (<code>play once=true</code>) with automatic orphan cleanup—your personal Apple Music Library and <em>Recently Added</em> stay 100% clean unless you explicitly tap <code>+ Library</code>.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>How does hardware SoundCheck work without digital volume loss?</span>
+              <span>Can AMR run 24/7 on a headless Mac mini without a monitor or macOS Keychain popups?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              AMR keeps macOS output locked at <code>0.0 dBFS</code> and adjusts <strong>Rotel, Denon/Marantz, Hegel, NAD, or Lyngdorf</strong> attenuators over TCP using studio <code>iTunNORM</code> metadata, live <code>BS.1770</code> LUFS, and psychoacoustic Crest Compensation.
+              Yes—headless rack operation is a primary design goal. After approving macOS permissions once on first launch, <code>MusicAppLifecycleManager</code> automatically supervises and recovers <code>Music.app</code> in the background without brittle Accessibility GUI scripting, while AMR's <strong>Zero-Keychain <code>AES-256-GCM</code> vault</strong> eliminates blocking macOS Keychain password prompts after reboots.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does AMR install virtual audio drivers or kernel extensions like BlackHole?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              No. AMR taps <code>Music.app</code> audio via macOS Sonoma/Sequoia's native <code>AudioHardwareCreateProcessTap</code> API with lock-free C11 SPSC ring buffers—zero kernel extensions, zero virtual audio cables, and instant 1-click return to pure hardware passthrough.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>When should I choose Bit-Perfect Passthrough vs. 7EC DSD DoP vs. 768 kHz HQ PCM NOS (LNS15)?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Keep <strong>Bit-Perfect Passthrough</strong> (the default) if you want untouched native <code>44.1–192 kHz</code> words delivered straight to your DAC's internal filter. Choose <strong>HQ PCM NOS (LNS15)</strong> for discrete R2R ladder DACs (<em>Holo Audio, Denafrips, Musician, Schiit</em>) in NOS mode to eliminate ultrasonic imaging aliases and drop <code>1–6 kHz</code> noise below <code>-168 dBFS</code>. Choose <strong>7EC DSD64–DSD256 DoP</strong> for USB DACs and I²S DDCs with direct 1-bit DSD converters (<em>Topping, SMSL, Singxer, Matrix, Chord</em>).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does hardware SoundCheck normalize loudness without digital bit truncation?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              AMR keeps macOS output pegged at <code>100% (0.0 dBFS)</code> and adjusts <strong>Rotel, Denon/Marantz, Hegel, NAD, or Lyngdorf</strong> hardware attenuators over TCP using studio <code>iTunNORM</code> metadata (extracted from local files or cloud <code>.m4a</code> HTTP byte-ranges), live <code>ITU-R BS.1770</code> LUFS, psychoacoustic Crest Compensation, and automatic <code>[Music.app SC Guard]</code> double-attenuation protection.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are my Apple ID credentials or AI Curator prompts sent to any third-party servers?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Never. Apple Music sign-in happens directly with <code>apple.com</code> on your own Mac, and all AI features (Prompt Curator, Infinite AI Wave, 512-D <code>SLERP</code> Sonic Bridge, and Vision Saliency) execute 100% offline on your Mac's Apple Neural Engine—zero external cloud APIs or telemetry.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does AMR support both Apple Silicon (M1–M4) and Intel Macs?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Yes. <code>AMR-Universal.dmg</code> is a true Universal 2 binary containing native <code>arm64</code> (<code>NEON</code> + <code>AMX</code>) and <code>x86_64</code> (<code>AVX2+FMA</code> + <code>SSE4.2</code>) code for macOS 14.0 Sonoma and newer. Only Apple Neural Engine AI features require Apple Silicon and hide cleanly with zero overhead on Intel Macs.
             </div>
           </details>
         </div>
@@ -994,10 +1556,12 @@
     <div class="container footer-grid">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="./assets/icon-pwa.svg" alt="AMR" width="26" height="26" style="border-radius:6px;">
-        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — Audio &amp; Music Remote v3.0 • Your Mac’s music and audio, controlled from anywhere • MIT License</span>
+        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — Audio &amp; Music Remote v3.0 • Built for Apple Music on macOS • MIT Open Source</span>
       </div>
 
       <nav class="footer-links" aria-label="Footer Links">
+        <a href="#apple-music">For Apple Music</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/1orgar/amr/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="./llms.txt">llms.txt</a>
@@ -1036,6 +1600,7 @@
   <!-- Scripts -->
   <script src="./js/data.js" defer></script>
   <script src="./js/devices-demo.js" defer></script>
+  <script src="./js/experience.js" defer></script>
   <script src="./js/charts-lab.js" defer></script>
   <script src="./js/architecture.js" defer></script>
   <script src="./js/main.js" defer></script>

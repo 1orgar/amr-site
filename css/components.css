@@ -338,25 +338,571 @@
   line-height: 1.54;
 }
 
+/* ==========================================================================
+   Apple Music Signal Comparison & Deep Integration (#apple-music)
+   ========================================================================== */
+
+.am-sim-shell {
+  background: #08080a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.am-sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.am-compare-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.am-chain-card {
+  background: #0c0c10;
+  border: 1px solid #22222b;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.am-chain-card.stock {
+  border-color: rgba(255, 159, 10, 0.28);
+}
+
+.am-chain-card.amr {
+  background: #0a0f0c;
+  border-color: rgba(48, 209, 88, 0.36);
+}
+
+.am-chain-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.am-chain-head h3 {
+  font-size: 16px;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+}
+
+.am-chain-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.am-chain-row {
+  background: #060608;
+  border: 1px solid #1a1a22;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.am-chain-card.amr .am-chain-row {
+  background: #060907;
+  border-color: rgba(48, 209, 88, 0.18);
+}
+
+.am-chain-row span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.am-chain-row strong {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f2f2f7;
+}
+
+.am-feature-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Track Mastering Passport, PDFKit Booklet & 512-D Sonic Bridge (#intelligence)
+   ========================================================================== */
+
+.intel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.passport-card,
+.bridge-card {
+  background: #08080a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passport-header {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  background: #0d0d11;
+  border: 1px solid #1e1e26;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.passport-cover {
+  width: 76px;
+  height: 76px;
+  border-radius: 11px;
+  border: 1px solid #2b2b36;
+  object-fit: cover;
+}
+
+.passport-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.passport-title {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 780;
+  letter-spacing: -0.015em;
+}
+
+.passport-artist {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.passport-am-source {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #ff6b80;
+}
+
+.passport-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wled-dots-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wled-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.passport-amp-strip {
+  background: #0c0c10;
+  border: 1px solid #1e1e26;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.booklet-preview-box {
+  background: #0c0c10;
+  border: 1px solid #20202a;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booklet-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--amr-cyan);
+}
+
+.booklet-essay-title {
+  font-size: 14.5px;
+  font-weight: 750;
+}
+
+.booklet-essay-body {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.56;
+}
+
+.booklet-bottom-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #1b1b24;
+}
+
+.booklet-tracks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.booklet-tracks-list li.playing {
+  color: var(--amr-green);
+  font-weight: 700;
+}
+
+.booklet-credits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+
+.booklet-credit-cell {
+  background: #08080b;
+  border: 1px solid #191922;
+  border-radius: 7px;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.booklet-credit-cell span {
+  color: var(--text-muted);
+}
+
+.booklet-credit-cell strong {
+  font-weight: 660;
+  text-align: right;
+}
+
+/* Sonic Bridge Card */
+.bridge-arc-box {
+  background: #030304;
+  border: 1px solid #1b1b22;
+  border-radius: 12px;
+  padding: 10px 12px 6px;
+}
+
+.bridge-arc-svg {
+  width: 100%;
+  height: 116px;
+  overflow: visible;
+}
+
+.bridge-endpoints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #0d0d11;
+  border: 1px solid #1e1e26;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.bridge-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bridge-step-row {
+  background: #0c0c10;
+  border: 1px solid #1c1c24;
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bridge-step-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bridge-step-k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.bridge-step-track {
+  font-size: 12.5px;
+  font-weight: 680;
+}
+
+.bridge-step-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bridge-step-spec {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.ane-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ane-mini-box {
+  background: #0c0c10;
+  border: 1px solid #1d1d25;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.ane-mini-box h4 {
+  font-size: 12px;
+  font-weight: 730;
+}
+
+.ane-mini-box p {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+/* ==========================================================================
+   Hardware Ecosystem & Live API Playground (#ecosystem)
+   ========================================================================== */
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hw-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hw-card {
+  background: #08080a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hw-card h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.hw-card p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hw-tags-wrap {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hw-tag {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #111116;
+  border: 1px solid #23232c;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #d6d6e0;
+}
+
+.api-playground-shell {
+  background: #08080a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.api-code-pre {
+  flex: 1;
+  min-height: 290px;
+  background: #030305;
+  border: 1px solid #1b1b24;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #d8d8e4;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ==========================================================================
+   Engineering Roadmap (#roadmap)
+   ========================================================================== */
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.roadmap-card {
+  background: #08080a;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roadmap-card.released {
+  background: #0a0f0c;
+  border-color: rgba(48, 209, 88, 0.38);
+}
+
+.roadmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roadmap-card h3 {
+  font-size: 16px;
+  font-weight: 770;
+  letter-spacing: -0.015em;
+}
+
+.roadmap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.roadmap-list li strong {
+  color: #f2f2f7;
+  font-weight: 660;
+}
+
 @media (max-width: 1040px) {
   .lab-grid,
   .arch-lanes,
-  .arch-inspector {
+  .arch-inspector,
+  .am-compare-cols,
+  .intel-grid,
+  .ecosystem-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .bento-grid {
+  .bento-grid,
+  .am-feature-grid,
+  .roadmap-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .bento-grid,
+  .am-feature-grid,
+  .roadmap-grid,
+  .hw-matrix-grid,
+  .booklet-bottom-cols,
+  .ane-mini-grid,
   .lab-metrics-row,
   .arch-insp-specs {
     grid-template-columns: minmax(0, 1fr);
   }
+  .passport-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .passport-header {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .passport-cover {
+    width: 60px;
+    height: 60px;
+  }
   .arch-shell,
-  .lab-card {
+  .lab-card,
+  .am-sim-shell,
+  .passport-card,
+  .bridge-card,
+  .api-playground-shell {
     padding: 16px;
   }
   .lsb-bits-grid {

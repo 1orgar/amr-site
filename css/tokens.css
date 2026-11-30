@@ -200,6 +200,15 @@ code, pre, .mono {
   background: var(--amr-green);
 }
 
+.eyebrow-dot.crimson {
+  background: var(--amr-crimson);
+  box-shadow: 0 0 8px rgba(250, 45, 72, 0.7);
+}
+
+.eyebrow-dot.cyan {
+  background: var(--amr-cyan);
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;

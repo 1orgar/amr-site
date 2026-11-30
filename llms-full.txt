@@ -21,7 +21,13 @@ Unlike Electron wrappers, AirPlay receivers, or virtual-driver hacks:
 
 ---
 
-## 2. Bit-Perfect CoreAudio Engine & Hardware Synchronization
+## 2. Deep Apple Music Integration & Bit-Perfect CoreAudio Engine
+
+### 2.0 Native `Music.app` + `MusicKit` Ecosystem (`0.5–0.9 s` Zero-Pollution Cloud)
+- **Sub-Second Direct Cloud Playback**: Starts any song or album from the **100M+ Apple Music catalog** in `0.5–0.9 s` in native `ALAC Lossless` / `Hi-Res Lossless` (`up to 24-bit / 192 kHz`) via a single reusable staging slot (`play once=true`) with automatic orphan cleanup—leaving the user's personal Apple Music Library and *Recently Added* 100% clean.
+- **Full Apple Music Personalization**: One-time Apple ID sign-in (`Music-User-Token` + automatic storefront detection) unlocks *Listen Now*, Personal Mixes (*Favorites, Get Up!, Chill, New Music, Friends*), Personal & Discovery Stations, Genre Radio, Top Charts, and animated HLS Motion Artwork.
+- **Playlists vs. 4-Tab Library & Album Completeness**: Separates Playlists (including 1-tap *Save AI Queue as Playlist*) from a 4-tab Library (`Recent`, `Artists`, `Albums`, `Songs`), with full catalog/library editing and an **Album Completeness Detector** that spots partial 1–2 track saves and expands full studio releases.
+- **24/7 Headless Mac mini Autonomy**: `MusicAppLifecycleManager` supervises `Music.app` in the background without Accessibility GUI scripting, auto-recovers hung IPC, and stores credentials in a local `CryptoKit` `AES-256-GCM` Zero-Keychain vault (zero macOS Keychain password prompts).
 
 ### 2.1 Automatic Sample Rate Switching (`44.1 – 192 kHz`)
 `CoreAudioDeviceManager` and `BitPerfectLogMonitor` inspect incoming Apple Music track stream parameters prior to and during playback, switching the external hardware DAC's nominal sample rate across `44.1`, `48`, `88.2`, `96`, `176.4`, and `192.0 kHz` to match the native source rate 1:1.

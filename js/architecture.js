@@ -28,8 +28,13 @@
 
   function renderApiPreview() {
     const pre = document.getElementById("api-code-output");
+    const copyBtn = document.getElementById("api-copy-btn");
+    const code = DATA.apiExamples[activeApiKey] || "";
     if (pre) {
-      pre.textContent = DATA.apiExamples[activeApiKey] || "";
+      pre.textContent = code;
+    }
+    if (copyBtn) {
+      copyBtn.setAttribute("data-copy-text", code);
     }
     document.querySelectorAll("[data-api-tab]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-api-tab") === activeApiKey);

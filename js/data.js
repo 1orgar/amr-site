@@ -21,6 +21,10 @@ window.AMR_DATA = {
       ultrasonicDb: "-39.4 dBFS",
       cutoffKhz: "41.8 kHz",
       lsbBits: "24 / 24 Active",
+      lufs: "-13.8 LUFS",
+      truePeak: "-0.9 dBTP (4×)",
+      phaseCorr: "+0.86 Stereo",
+      amSource: "Apple Music Hi-Res Catalog • 0.58s Direct Stage",
       ampInfo: "Rotel TCP :9590 • Vol 54% • iTunNORM -1.8 dB (Crest +0.0 dB)",
       dspPreset: "builtin_passthrough",
       declipMode: "off",
@@ -64,6 +68,10 @@ window.AMR_DATA = {
       ultrasonicDb: "-44.1 dBFS",
       cutoffKhz: "62.4 kHz",
       lsbBits: "24 / 24 Active",
+      lufs: "-17.4 LUFS",
+      truePeak: "-2.1 dBTP (4×)",
+      phaseCorr: "+0.74 Wide 3-Track",
+      amSource: "Apple Music 24/192 ALAC → 7EC-Super DSD256",
       ampInfo: "Hegel TCP :50001 • Vol 48% • iTunNORM +0.9 dB • Hog + Int 0x4c",
       dspPreset: "builtin_dsd256_super_metal",
       declipMode: "off",
@@ -107,6 +115,10 @@ window.AMR_DATA = {
       ultrasonicDb: "-98.2 dBFS",
       cutoffKhz: "22.05 kHz",
       lsbBits: "16 / 24 Padded",
+      lufs: "-5.4 LUFS",
+      truePeak: "+1.9 dBTP → Restored",
+      phaseCorr: "+0.91 Wall",
+      amSource: "Catalog Remaster • Fake 96k Exposed + C1 De-Clip",
       ampInfo: "Rotel TCP :9590 • iTunNORM -10.6 dB + Crest Comp +2.4 dB → -8.2 dB",
       dspPreset: "builtin_dsd128_transient",
       declipMode: "studio",
@@ -150,6 +162,10 @@ window.AMR_DATA = {
       ultrasonicDb: "-46.0 dBFS",
       cutoffKhz: "45.6 kHz",
       lsbBits: "24 / 24 Active",
+      lufs: "-23.6 LUFS",
+      truePeak: "-1.4 dBTP (4×)",
+      phaseCorr: "+0.68 Blumlein",
+      amSource: "Apple Music Classical / Hi-Res • Night Concert DRC",
       ampInfo: "Lyngdorf TCP :84 • Vol 32% • Night Concert DRC (+8.4 dB Lift)",
       dspPreset: "builtin_passthrough",
       declipMode: "auto",
@@ -193,6 +209,10 @@ window.AMR_DATA = {
       ultrasonicDb: "-84.0 dBFS",
       cutoffKhz: "22.05 kHz",
       lsbBits: "16 / 16 Red Book",
+      lufs: "-14.9 LUFS",
+      truePeak: "-1.2 dBTP (4×)",
+      phaseCorr: "+0.81 Modular",
+      amSource: "Apple Music Lossless 16/44.1 → 705.6k LNS15 NOS",
       ampInfo: "Holo Audio Spring 3 R2R NOS • AMX FP64 65k • LNS15 -168 dBFS",
       dspPreset: "builtin_hq_nos_r2r",
       declipMode: "off",
@@ -227,12 +247,12 @@ window.AMR_DATA = {
       from: "Miles Davis — Blue in Green",
       to: "Daft Punk — Veridis Quo",
       steps: [
-        { step: "01 • Anchor A", track: "Miles Davis — Blue in Green", sim: "0.00 rad" },
-        { step: "02 • SLERP 0.18", track: "Bill Evans — Peace Piece", sim: "0.94 cos" },
-        { step: "03 • SLERP 0.36", track: "Bohren & der Club of Gore — Prowler", sim: "0.91 cos" },
-        { step: "04 • SLERP 0.54", track: "Nils Frahm — My Friend the Forest", sim: "0.89 cos" },
-        { step: "05 • SLERP 0.72", track: "Air — La Femme d'Argent", sim: "0.92 cos" },
-        { step: "06 • Anchor B", track: "Daft Punk — Veridis Quo", sim: "1.00 target" }
+        { step: "01 • Anchor A", track: "Miles Davis — Blue in Green", sim: "0.00 rad", spec: "24/192 ALAC • DR15" },
+        { step: "02 • SLERP 0.18", track: "Bill Evans — Peace Piece", sim: "0.94 cos", spec: "24/96 ALAC • DR16" },
+        { step: "03 • SLERP 0.36", track: "Bohren & der Club of Gore — Prowler", sim: "0.91 cos", spec: "24/44.1 ALAC • DR13" },
+        { step: "04 • SLERP 0.54", track: "Nils Frahm — My Friend the Forest", sim: "0.89 cos", spec: "24/96 ALAC • DR15" },
+        { step: "05 • SLERP 0.72", track: "Air — La Femme d'Argent", sim: "0.92 cos", spec: "24/96 ALAC • DR11" },
+        { step: "06 • Anchor B", track: "Daft Punk — Veridis Quo", sim: "1.00 target", spec: "24/88.2 ALAC • DR12" }
       ]
     },
     {
@@ -240,12 +260,12 @@ window.AMR_DATA = {
       from: "Nils Frahm — Says",
       to: "Massive Attack — Angel",
       steps: [
-        { step: "01 • Anchor A", track: "Nils Frahm — Says", sim: "0.00 rad" },
-        { step: "02 • SLERP 0.20", track: "Olafur Arnalds — Near Light", sim: "0.95 cos" },
-        { step: "03 • SLERP 0.40", track: "Kiasmos — Looped", sim: "0.92 cos" },
-        { step: "04 • SLERP 0.60", track: "Portishead — Roads", sim: "0.90 cos" },
-        { step: "05 • SLERP 0.80", track: "Tricky — Overcome", sim: "0.93 cos" },
-        { step: "06 • Anchor B", track: "Massive Attack — Angel", sim: "1.00 target" }
+        { step: "01 • Anchor A", track: "Nils Frahm — Says", sim: "0.00 rad", spec: "24/96 ALAC • DR14" },
+        { step: "02 • SLERP 0.20", track: "Olafur Arnalds — Near Light", sim: "0.95 cos", spec: "24/48 ALAC • DR13" },
+        { step: "03 • SLERP 0.40", track: "Kiasmos — Looped", sim: "0.92 cos", spec: "24/44.1 ALAC • DR11" },
+        { step: "04 • SLERP 0.60", track: "Portishead — Roads", sim: "0.90 cos", spec: "24/96 ALAC • DR12" },
+        { step: "05 • SLERP 0.80", track: "Tricky — Overcome", sim: "0.93 cos", spec: "16/44.1 ALAC • DR11" },
+        { step: "06 • Anchor B", track: "Massive Attack — Angel", sim: "1.00 target", spec: "24/96 ALAC • DR10" }
       ]
     },
     {
@@ -253,12 +273,25 @@ window.AMR_DATA = {
       from: "Pink Floyd — Shine On You Crazy Diamond",
       to: "Burial — Archangel",
       steps: [
-        { step: "01 • Anchor A", track: "Pink Floyd — Shine On", sim: "0.00 rad" },
-        { step: "02 • SLERP 0.20", track: "Vangelis — Blush Response", sim: "0.91 cos" },
-        { step: "03 • SLERP 0.40", track: "Brian Eno — An Ending (Ascent)", sim: "0.89 cos" },
-        { step: "04 • SLERP 0.60", track: "Boards of Canada — Dayvan Cowboy", sim: "0.90 cos" },
-        { step: "05 • SLERP 0.80", track: "Clubroot — Low Pressure Zone", sim: "0.93 cos" },
-        { step: "06 • Anchor B", track: "Burial — Archangel", sim: "1.00 target" }
+        { step: "01 • Anchor A", track: "Pink Floyd — Shine On", sim: "0.00 rad", spec: "24/96 ALAC • DR13" },
+        { step: "02 • SLERP 0.20", track: "Vangelis — Blush Response", sim: "0.91 cos", spec: "24/96 ALAC • DR14" },
+        { step: "03 • SLERP 0.40", track: "Brian Eno — An Ending (Ascent)", sim: "0.89 cos", spec: "24/44.1 ALAC • DR12" },
+        { step: "04 • SLERP 0.60", track: "Boards of Canada — Dayvan Cowboy", sim: "0.90 cos", spec: "16/44.1 ALAC • DR9" },
+        { step: "05 • SLERP 0.80", track: "Clubroot — Low Pressure Zone", sim: "0.93 cos", spec: "16/44.1 ALAC • DR11" },
+        { step: "06 • Anchor B", track: "Burial — Archangel", sim: "1.00 target", spec: "16/44.1 ALAC • DR10" }
+      ]
+    },
+    {
+      label: "🎼 Sakamoto → ⚡ Aphex Twin",
+      from: "Ryuichi Sakamoto — Merry Christmas Mr. Lawrence",
+      to: "Aphex Twin — Avril 14th / Xtal",
+      steps: [
+        { step: "01 • Anchor A", track: "Ryuichi Sakamoto — Mr. Lawrence", sim: "0.00 rad", spec: "24/96 ALAC • DR14" },
+        { step: "02 • SLERP 0.20", track: "Max Richter — On the Nature of Daylight", sim: "0.94 cos", spec: "24/96 ALAC • DR13" },
+        { step: "03 • SLERP 0.40", track: "Alva Noto & Sakamoto — Aooni", sim: "0.91 cos", spec: "24/48 ALAC • DR15" },
+        { step: "04 • SLERP 0.60", track: "Jon Hopkins — Abandon Window", sim: "0.90 cos", spec: "24/44.1 ALAC • DR12" },
+        { step: "05 • SLERP 0.80", track: "Four Tet — Two Thousand and Seventeen", sim: "0.92 cos", spec: "24/44.1 ALAC • DR11" },
+        { step: "06 • Anchor B", track: "Aphex Twin — Xtal", sim: "1.00 target", spec: "16/44.1 ALAC • DR12" }
       ]
     }
   ],
@@ -502,13 +535,17 @@ window.AMR_DATA = {
     status: `// GET http://mac-mini.local:8080/api/status
 {
   "state": "playing",
+  "source": "apple_music_catalog_staging",
   "track": {
     "title": "Giorgio by Moroder",
     "artist": "Daft Punk",
+    "album": "Random Access Memories",
     "codec": "ALAC Hi-Res Lossless",
     "sampleRate": 88200,
     "bitDepth": 24,
-    "dr": 14
+    "dr": 14,
+    "lufs": -13.8,
+    "truePeakDbtp": -0.9
   },
   "dac": {
     "device": "Holo Audio Spring 3 USB",
@@ -528,32 +565,45 @@ window.AMR_DATA = {
     "soundCheckDb": -1.8
   }
 }`,
-    ws_bridge: `// WebSocket ws://mac-mini.local:8080
+    ws_catalog: `// WebSocket ws://mac-mini.local:8080
+// Sub-second (0.5–0.9s) Apple Music Hi-Res catalog play (Zero library pollution)
 {
-  "action": "build_sonic_bridge",
+  "action": "search_and_play",
+  "id": "req-am-101",
+  "params": {
+    "query": "Massive Attack Teardrop",
+    "preferHiRes": true,
+    "stagingZeroPollution": true
+  }
+}`,
+    ws_bridge: `// WebSocket ws://mac-mini.local:8080
+// 100% On-Device Apple Neural Engine 512-D Geodesic SLERP Router
+{
+  "action": "ai_sonic_bridge",
   "id": "req-bridge-42",
   "params": {
     "from": "Miles Davis — Blue in Green",
     "to": "Daft Punk — Veridis Quo",
     "steps": 12,
     "space": "NLEmbedding_512D_SLERP",
-    "autoplay": true
+    "infiniteWaveFollowUp": true
   }
 }`,
     ws_dsp: `// WebSocket ws://mac-mini.local:8080
+// Switch 64-Bit Studio DSP, Harman Room Auto-PEQ & Late-Night DRC
 {
-  "action": "set_dsp_pipeline",
+  "action": "select_dsp_preset",
   "id": "req-dsp-07",
   "params": {
-    "preset": "builtin_dsd256_super_metal",
+    "id": "builtin_dsd256_super_metal",
     "deClipMode": "auto",
     "deEsserMode": "gentle",
     "roomEqEnabled": true,
-    "roomProfile": "Living RoomHarman",
+    "roomProfileId": "living_room_harman_v3",
     "lateNightDrc": "off"
   }
 }`,
-    ha_duck: `// Home Assistant Automation -> REST Audio Ducking
+    ha_duck: `// Home Assistant Automation -> Smooth Cosine TTS Audio Ducking
 POST http://mac-mini.local:8080/api/duck
 Content-Type: application/json
 
@@ -562,6 +612,6 @@ Content-Type: application/json
   "rampMs": 280,
   "reason": "home_assistant_tts_announcement"
 }
-// Restores exact bit-perfect / TCP amp level via POST /api/unduck`
+// Restores exact 0.0 dBFS / TCP amplifier level via POST /api/unduck`
   }
 };
