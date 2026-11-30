@@ -35,14 +35,14 @@ section {
 .section-title {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(29px, 3.5vw, 44px);
-  font-weight: 620;
-  letter-spacing: -0.02em;
-  line-height: 1.13;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 700;
+  font-variation-settings: "wdth" 105, "wght" 700;
+  letter-spacing: -0.005em;
+  line-height: 1.14;
   text-wrap: balance;
   font-kerning: normal;
-  font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
-  font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "calt" 1;
+  font-feature-settings: "kern" 1;
 }
 
 .section-desc {
@@ -157,26 +157,26 @@ section {
 .hero-title {
   margin-top: 18px;
   font-family: var(--font-display);
-  font-size: clamp(34px, 3.7vw, 50px);
-  font-weight: 640;
-  letter-spacing: -0.02em;
-  line-height: 1.11;
+  font-size: clamp(29px, 3.5vw, 47px);
+  font-weight: 720;
+  font-variation-settings: "wdth" 105, "wght" 720;
+  letter-spacing: -0.005em;
+  line-height: 1.12;
   font-kerning: normal;
-  font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
-  font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "calt" 1;
+  font-feature-settings: "kern" 1;
 }
 
 .hero-muted-span {
-  font-style: italic;
-  font-weight: 480;
-  color: #a1a1ac;
+  font-weight: 420;
+  font-variation-settings: "wdth" 105, "wght" 420;
+  color: #9e9eaa;
 }
 
 .lig-amp {
-  font-style: italic;
-  font-weight: 500;
-  color: #d4d4dc;
-  padding: 0 0.03em;
+  font-weight: 450;
+  font-variation-settings: "wdth" 105, "wght" 450;
+  color: #8e8e9a;
+  padding: 0 0.02em;
 }
 
 .hero-lead {
