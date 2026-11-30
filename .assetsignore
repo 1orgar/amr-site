@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.nojekyll
+.DS_Store
+CNAME
+README.md
+scripts
+cloudflare.config.ts
+wrangler.*
+node_modules
