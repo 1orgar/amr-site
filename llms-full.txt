@@ -5,7 +5,7 @@
 > Source Repository: https://github.com/1orgar/amr
 > Product Site: https://amraudio.app/
 > Homebrew Cask: `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr` (https://github.com/1orgar/homebrew-tap)
-> Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AppleMusicRemoteMac-Universal.dmg
+> Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg
 > License: MIT (100% Free & Open Source)
 
 ---
