@@ -2,6 +2,22 @@
    AMR — Audio & Music Remote — Pure OLED Black (#000000) Monochrome Tokens
    ========================================================================== */
 
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/PlayfairDisplay-Italic-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --bg-pure: #000000;
   --surface-0: #09090b;
@@ -35,6 +51,7 @@
   --amr-cyan-soft: rgba(112, 215, 255, 0.12);
   --amr-cyan-border: rgba(112, 215, 255, 0.38);
 
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
