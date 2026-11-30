@@ -14,7 +14,7 @@
 **Apple Music Remote (AMR)** is a native pure-Swift macOS server (`LSUIElement` menu bar app, Apple Developer ID signed & notarized) and zero-latency Progressive Web App (PWA) remote controller engineered to unlock true audiophile playback from **Apple Music (`Music.app`)**.
 
 Unlike Electron wrappers, AirPlay receivers, or virtual-driver hacks:
-- AMR is compiled directly to native `arm64` and `x86_64` machine code (`410+` automated XCTest unit tests, zero third-party runtime dependencies, zero-Keychain `AES-256-GCM` vault) using Apple's `CoreAudio`, `AudioToolbox`, `Accelerate (vDSP / AMX)`, `Metal`, `Network.framework`, `ScriptingBridge`, `iTunesLibrary`, `NaturalLanguage`, `Vision`, `PDFKit`, and `CryptoKit`.
+- AMR is compiled directly to native `arm64` and `x86_64` machine code (`420+` automated XCTest unit tests, zero third-party runtime dependencies, zero-Keychain `AES-256-GCM` vault, proactive first-launch headless TCC onboarding) using Apple's `CoreAudio`, `AudioToolbox`, `Accelerate (vDSP / AMX)`, `Metal`, `Network.framework`, `ScriptingBridge`, `iTunesLibrary`, `NaturalLanguage`, `Vision`, `PDFKit`, and `CryptoKit`, plus custom `C11` `ARM64 NEON` and `x86_64 AVX2+FMA / SSE4.2` Radix-4 SIMD DSP kernels.
 - Audio is captured non-intrusively via macOS 14.2+/14.0+ native **CoreAudio Process Tap (`AudioHardwareCreateProcessTap`)** with lock-free C11 Single-Producer Single-Consumer (`CAtomicPrimitives`) ring buffers and zero heap allocations on the real-time `IOProc` thread.
 - Every connected remote device (iPhone, iPad, Android, Desktop browser, 4K Living Room TV) communicates over persistent WebSocket (`ws://<mac-ip>:8080`) with `<15 ms` state synchronization, granular per-device zero-trust authorization (`ClientDeviceManager`), and instant camera QR pairing (`?invite=<token>`).
 
@@ -54,9 +54,9 @@ AMR includes a studio-grade real-time 64-bit DSP engine written in pure Swift (`
 
 ### 4.1 Three Output Topologies
 1. **`Bit-Perfect Passthrough` (Default)**: `100%` bit-identical PCM output (`44.1–192 kHz`) with zero DSP overhead.
-2. **`DSD DoP v1.1 (7EC SDM)`**: Converts PCM into 1-bit high-rate `DSD64` (`2.8224 / 3.072 MHz`, `176.4 / 192 kHz` DoP), `DSD128` (`5.6448 / 6.144 MHz`, `352.8 / 384 kHz` DoP), or `DSD256` (`11.2896 / 12.288 MHz`, `705.6 / 768 kHz` DoP) packed in lossless `DoP v1.1` (`0x05 / 0xFA` markers) so USB DACs and DDCs (Topping, SMSL PO100 PRO, Holo Audio, Denafrips, Chord, Matrix) engage their direct native DSD path up to macOS CoreAudio's `705.6 / 768 kHz` USB Audio Class 2 ceiling.
+2. **`DSD DoP v1.1 (7EC SDM)`**: Converts PCM into 1-bit high-rate `DSD64` (`2.8224 / 3.072 MHz`, `176.4 / 192 kHz` DoP), `DSD128` (`5.6448 / 6.144 MHz`, `352.8 / 384 kHz` DoP), or `DSD256` (`11.2896 / 12.288 MHz`, `705.6 / 768 kHz` DoP) packed in lossless `DoP v1.1` (`0x05 / 0xFA` markers) so USB DACs and I2S DDC bridges (Singxer SU-2, SMSL PO100 Pro, LAiV Harmony DAC, Topping, Holo Audio, Denafrips, Chord, Matrix) engage their native DSD path up to macOS CoreAudio's `705.6 / 768 kHz` USB Audio Class 2 ceiling—dropping to **`0.0% GPU` and `<0.2% CPU` silent standby on pause** while holding the exclusive DAC clock & DoP marker lock (`0x69`) with zero relay clicks.
    - **7th-Order Chebyshev Zero Modulator (`7EC`)**: Three selectable Noise Transfer Function (`NTF`) Out-of-Band Gain profiles: `7EC-Transient (OBG = 1.38)`, `7EC-Balanced (OBG = 1.50)`, and `7EC-Super (OBG = 1.62, >155 dB SNR)`.
-   - **Viterbi Trellis Look-Ahead (`M = Off / 4 / 8 / 16`)**: Evaluates `M` parallel integrator state branches 8–16 clocks ahead to eliminate idle tones and noise-floor modulation.
+   - **Hardware-Accelerated Radix-4 Viterbi Trellis (`M = Off / 4 / 8 / 16`)**: Custom `ARM64 NEON` and `Intel x86_64 AVX2+FMA` (256-bit) & `SSE4.2` Radix-4 kernels evaluate `M` parallel 7-integrator state branches (`40x–95x` faster than scalar FP64) to eliminate idle tones and noise-floor modulation.
    - **ISI Regularizer**: Penalizes excessive high-frequency `0101` bit transitions in the Viterbi cost metric to minimize physical 1-bit DAC Inter-Symbol Interference distortion in the vocal midrange.
    - **Clock Grid Policies**: `Strict SACD (44.1k)` (resamples `48/96/192 kHz` in `FP64` to the `44.1 kHz` family for strict DoP DACs), `Adaptive Dual-Grid (44.1k & 48k)`, or `Hybrid (44.1k DSD / 48k HQ PCM NOS)`.
    - **Modulator Headroom & ISP Guard**: `-3.0` to `-4.0 dB` 64-bit headroom attenuation plus true Inter-Sample Peak (`+1.5` to `+3.2 dBTP`) protection.
@@ -113,14 +113,14 @@ Runs 100% locally on Apple Silicon's Neural Engine (`FoundationModels`, `Natural
 - **✨ AI Prompt Curator**: Generates thematic 20+ track audiophile sessions and album recommendations from natural-language mood, timbre, era, or soundstage prompts, plus a fullscreen monochrome **AI Tag Cloud** in TV Mode.
 - **🌉 Sonic Bridge (`512-D Geodesic SLERP`)**: Computes a smooth 10-, 12-, or 16-track Spherical Linear Interpolation (`SLERP`) trajectory in 512-dimensional semantic space between any Point A and Point B (e.g., *Miles Davis — Blue in Green* -> *Daft Punk — Veridis Quo*).
 - **♾️ Infinite AI Wave & Cosine Flow Ordering**: Orders queues along minimum 512-D cosine distance without consecutive same-artist collisions and seamlessly appends ~18–20 fresh tracks 3 songs before the queue ends.
-- **🎨 Vision Attention Saliency (`VNGenerateAttentionBasedSaliencyImageRequest`)**: Locates the human visual focal point on album covers (ignoring black/white borders) to extract vivid colors for `StandBy TV Mode`, `32-band RTA`, and `16-zone WLED DDP` lighting.
+- **🎨 Vision Attention Saliency (`VNGenerateAttentionBasedSaliencyImageRequest`)**: Locates the human visual focal point on album covers (ignoring black/white borders) to extract vivid colors for `StandBy TV Mode`, `32-band RTA`, and `16-zone WLED DRGB` lighting.
 
 ---
 
 ## 8. Multi-Room Streaming, TV Mode, Digital Booklets & Smart Home API
 
 - **BluOS & DLNA `24/192` Lossless Stream Relay**: Streams pure uncompressed `16/24-bit`, `44.1–192 kHz` LPCM WAV (`/stream/live.wav`) directly to **Bluesound (NODE, NODE NANO, POWERNODE)** and UPnP/DLNA renderers (Eversolo, Wiim, Volumio, Sonos, HEOS) with bidirectional Play/Pause/Seek/Volume sync (automatically suspending local USB `Hog Mode` DSP when streaming to BluOS and resuming upon return).
-- **StandBy / 4K Living Room TV Mode & `WLED DDP` (`UDP :4048`)**: Fullscreen TV interface with Apple Music HLS Motion Covers, `60fps` 32-band logarithmic RTA (`20 Hz – 96 kHz`), fullscreen Library Grid, iPad/iOS `NoSleep` keep-alive, and `<2 ms` `40 FPS` 16-zone bilinear WLED Ambilight (`γ = 2.4`) with 5 audio-reactive modes (*Static Cover Palette*, *Rhythm Sine Wave*, *3-Band Spectral EQ*, *Symmetric Center VU Pulse*, *Harmonic Resonance*).
+- **StandBy / 4K Living Room TV Mode & Native `WLED DRGB` (`UDP :21324`)**: Fullscreen TV interface with Apple Music HLS Motion Covers, `60fps` 32-band logarithmic RTA (`20 Hz – 96 kHz`), **Fullscreen OLED Queue** (*Previous / Now Playing / Up Next*), customizable Library tiles, 3-state Repeat (`Off / All / One`), iPad/iOS `NoSleep` keep-alive, and 16-zone native WLED Realtime `DRGB` Ambilight (`UDP :21324`, `28 ms` strip-locked pacing, `γ = 2.4`, DTIM Wi-Fi keepalive, configurable **Idle Auto-Off** on pause/stop with instant wake on Play, and 9 dynamic + static lighting modes).
 - **Digital Album Booklets (`DigitalBookletService` + `PDFKit`)**: Multi-page vinyl/CD-style reader combining Apple Music editorial essays, automatic Wikipedia (`EN/RU`) fallback, track-by-track liner notes, full studio musician/producer/mastering credits, and high-DPI rendering of local `.pdf` booklets.
 - **UPnP MediaRenderer (`:8090`), WebSocket (`:8080`) & REST API**:
   - `GET /api/status` — Real-time `PlayerStatus` JSON (track, codec, sample rate, bit depth, DAC, spectral verdict, DSP state, amplifier volume).
@@ -137,11 +137,11 @@ Runs 100% locally on Apple Silicon's Neural Engine (`FoundationModels`, `Natural
 | Full Apple Music Catalog & Personal Mixes | Yes (Native) | Yes | Local Library Only | Passive Utility Only | No (Qobuz/Tidal/Local only) |
 | Auto Hardware DAC Rate Sync (`44.1–192 kHz`) | Yes (`0.0 dBFS`) | No (`44.1/48 kHz` cap, often AAC) | Manual Mac Setup | Yes (No Remote UI) | Yes (No Apple Music) |
 | Real-Time `4096-pt FFT` Fake Hi-Res Verifier | Yes (5 Verdicts + LSB) | No | No | No | No |
-| `DSD64–256 DoP` & `768 kHz LNS15 NOS` DSP | Yes (`AMX FP64` + `Metal`) | No | No | No | Yes (`$15/mo` or `$830`) |
+| `DSD64–256 DoP` & `768 kHz LNS15 NOS` DSP | Yes (`NEON`/`AVX2` + `Metal`) | No | No | No | Yes (`$15/mo` or `$830`) |
 | `64-Bit` Room Auto-PEQ via iPhone Mic | Yes (Harman Target) | No | No | No | Manual Parametric EQ |
 | Mastering De-Clipper & Weiss De-Esser | Yes (`64-bit` Pre-DSP) | No | No | No | No |
 | External Amp TCP + Hardware SoundCheck | Rotel, Hegel, Denon, NAD, Lyngdorf | No | No | No | Partial Partner Devices |
 | BluOS & DLNA `24-bit / 192 kHz` Relay | Yes (`/stream/live.wav`) | AirPlay Ceiling | No | No | RAAT Only |
 | On-Device Neural AI & `512-D` Sonic Bridge | Yes (Apple Neural Engine) | No | No | No | Cloud Valence |
-| `40 FPS` 16-Zone WLED DDP Ambilight | Yes (`UDP :4048`, `<2 ms`) | No | No | No | No |
+| 16-Zone WLED Native `DRGB` Ambilight | Yes (`UDP :21324` + Auto-Off) | No | No | No | No |
 | License & Cost | Free & Open Source (MIT) | Built-in | Free (Legacy) | Free | Paid Subscription |

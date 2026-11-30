@@ -100,7 +100,7 @@
             "name": "How does AMR's 1-Bit Sigma-Delta Modulator (7EC SDM) convert PCM to DSD?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "AMR upsamples incoming PCM 64x–256x in 64-bit precision (Accelerate AMX FP64 or Metal GPU 262k-tap Kaiser FIR), feeds a 7th-order Chebyshev resonator feedback loop (7EC) that shapes quantization noise above 100 kHz (>155 dB audible SNR), evaluates 16 parallel bit trajectories via Viterbi Trellis look-ahead with ISI regularization, and packs the 1-bit DSD64–DSD256 stream into lossless DoP v1.1 frames (176.4–768 kHz)."
+              "text": "AMR upsamples incoming PCM 64x–256x in 64-bit precision (Accelerate AMX FP64 or Metal GPU 262k-tap Kaiser FIR), feeds a 7th-order Chebyshev resonator feedback loop (7EC) that shapes quantization noise above 100 kHz (>155 dB audible SNR), evaluates up to 16 parallel bit trajectories via hardware-accelerated Radix-4 Viterbi Trellis look-ahead (ARM64 NEON & Intel x86_64 AVX2+FMA) with ISI regularization, and packs the 1-bit DSD64–DSD256 stream into lossless DoP v1.1 frames (176.4–768 kHz) with 0.0% GPU / <0.2% CPU silent standby on pause."
             }
           },
           {
@@ -196,11 +196,11 @@
             <div class="hero-meta-line">
               <span>Apple Signed &amp; Notarized</span>
               <span>•</span>
-              <span>Apple Silicon &amp; Intel</span>
+              <span>NEON + AVX2 SIMD</span>
               <span>•</span>
-              <span>Zero Virtual Drivers</span>
+              <span>0% Idle GPU</span>
               <span>•</span>
-              <span>410+ XCTests</span>
+              <span>420+ XCTests</span>
             </div>
           </div>
 
@@ -333,7 +333,7 @@
           </div>
           <h2 id="sdm-heading" class="section-title">How SDM Turns PCM into Pure 1-Bit DSD.</h2>
           <p class="section-desc">
-            Standard DAC chips rely on tiny, power-constrained internal interpolators. AMR moves the math onto Apple Silicon (<code>AMX FP64</code> &amp; <code>Metal GPU</code>), converting multi-bit PCM into a <code>2.82–12.29 MHz</code> (<code>DSD64–DSD256</code>) 1-bit pulse-density stream that drives your DAC's direct DSD analog path.
+            Standard DAC chips rely on tiny, power-constrained internal interpolators. AMR moves the math onto native SIMD &amp; GPU kernels (<code>AMX FP64</code>, <code>ARM64 NEON</code>, <code>Intel AVX2+FMA</code> &amp; <code>Metal GPU</code>), converting multi-bit PCM into a <code>2.82–12.29 MHz</code> (<code>DSD64–DSD256</code>) 1-bit pulse-density stream with <code>0.0% GPU / &lt;0.2% CPU</code> silent pause standby.
           </p>
         </div>
 
@@ -384,8 +384,8 @@
 
               <!-- Node 4: Viterbi Trellis 1-Bit Quantizer -->
               <rect x="680" y="42" width="142" height="66" rx="11" fill="#0d0d11" stroke="#2d6a42"/>
-              <text x="751" y="69" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">1-Bit Trellis</text>
-              <text x="751" y="89" text-anchor="middle" fill="#30d158" font-family="ui-monospace, monospace" font-size="10.5">M=16 • +1 / −1 PDM</text>
+              <text x="751" y="69" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">Radix-4 Trellis</text>
+              <text x="751" y="89" text-anchor="middle" fill="#30d158" font-family="ui-monospace, monospace" font-size="10.2">M=16 • NEON / AVX2</text>
 
               <line x1="822" y1="75" x2="854" y2="75" stroke="#30d158" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
@@ -434,14 +434,14 @@
               <p>Each sample's 1-bit error is fed back (<code>z⁻¹</code>) through 7 integrators with Chebyshev zeros, sweeping noise out of <code>20 Hz – 20 kHz</code> above <code>100 kHz</code>.</p>
             </div>
             <div class="sdm-step-card">
-              <div class="sdm-step-num">03 • Look-Ahead</div>
-              <h3>Viterbi Trellis (M=16)</h3>
-              <p>Evaluates 16 parallel bit paths ahead with an <code>ISI</code> transition penalty, eliminating limit-cycle idle tones and midrange glare.</p>
+              <div class="sdm-step-num">03 • SIMD Look-Ahead</div>
+              <h3>Radix-4 Trellis (M=16)</h3>
+              <p>Hardware-accelerated <code>ARM64 NEON</code> &amp; <code>Intel AVX2+FMA</code> kernels evaluate 16 parallel bit paths ahead with <code>ISI</code> penalty—<code>40×–95×</code> faster with zero idle tones.</p>
             </div>
             <div class="sdm-step-card">
               <div class="sdm-step-num">04 • Direct DAC Path</div>
               <h3>Lossless DoP v1.1</h3>
-              <p>Packs raw <code>DSD64–DSD256</code> bits into <code>0x05/0xFA</code> integer frames (<code>705.6/768 kHz Hog Mode</code>) so your DAC's analog filter reconstructs music directly.</p>
+              <p>Packs raw <code>DSD64–DSD256</code> bits into <code>0x05/0xFA</code> frames (<code>705.6/768 kHz Hog Mode</code>) with <code>0% GPU</code> silent standby on pause—holding DAC lock with zero relay clicks.</p>
             </div>
           </div>
         </div>
@@ -698,9 +698,9 @@
                 <span class="arch-node-desc">NODE, Eversolo, Wiim Streamers</span>
               </button>
               <button type="button" class="arch-node-btn" data-arch-node="wled">
-                <span class="arch-node-tag">UDP :4048 DDP</span>
+                <span class="arch-node-tag">UDP :21324 DRGB</span>
                 <span class="arch-node-name">WLED Ambilight</span>
-                <span class="arch-node-desc">40 FPS • &lt;2 ms 16-Zone Reactive</span>
+                <span class="arch-node-desc">16-Zone Reactive + Idle Auto-Off</span>
               </button>
             </div>
           </div>
@@ -743,9 +743,9 @@
             <p>Computes 12-step spherical SLERP paths between any two artists or moods and auto-queues fresh tracks locally on Apple Silicon.</p>
           </article>
           <article class="bento-card">
-            <span class="status-pill crimson" style="align-self:flex-start;">UDP :4048 • 40 FPS</span>
+            <span class="status-pill crimson" style="align-self:flex-start;">UDP :21324 • DRGB</span>
             <h3>4K StandBy TV &amp; WLED Ambilight</h3>
-            <p>Living-room display with HLS Motion Covers, 60fps ultrasonic RTA, and <code>&lt;2 ms</code> 16-zone WLED DDP lighting driven by <code>Vision</code> saliency.</p>
+            <p>Living-room OLED view with Fullscreen Queue, HLS Motion Covers, 60fps RTA, and 16-zone WLED <code>DRGB</code> lighting with smart Idle Auto-Off.</p>
           </article>
           <article class="bento-card">
             <span class="status-pill neutral" style="align-self:flex-start;">ZERO-TRUST LAN</span>
@@ -799,7 +799,7 @@
               </tr>
               <tr>
                 <td><strong>7EC DSD256 DoP &amp; 768k LNS15 NOS</strong></td>
-                <td class="col-amr cmp-yes">✓ AMX + Metal GPU</td>
+                <td class="col-amr cmp-yes">✓ NEON / AVX2 + Metal</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-yes">✓ Paid Engine</td>
@@ -881,12 +881,12 @@
               <div class="install-step">
                 <div class="install-step-num">01</div>
                 <h4>Install .app</h4>
-                <p>Drag <code>AppleMusicRemoteMac.app</code> to <code>/Applications</code> — zero Gatekeeper warnings.</p>
+                <p>Open the OLED <code>.dmg</code> and drag <code>AppleMusicRemoteMac.app</code> to <code>/Applications</code>.</p>
               </div>
               <div class="install-step">
                 <div class="install-step-num">02</div>
-                <h4>Select DAC</h4>
-                <p>Allow <code>Music.app</code> control and choose your DAC or BluOS node.</p>
+                <h4>Headless Ready</h4>
+                <p>Approve one-time macOS prompts and pick your USB DAC, I²S DDC, or BluOS node.</p>
               </div>
               <div class="install-step">
                 <div class="install-step-num">03</div>

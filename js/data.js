@@ -374,10 +374,10 @@ window.AMR_DATA = {
       badge: ">156 dB SNR • 1-BIT SDM",
       floor2k: "-157.2 dBFS",
       carrier: "11.2896 MHz (DoP 705.6k)",
-      shaper: "7EC-Super (OBG 1.62) + Trellis M=16",
+      shaper: "7EC-Super + Radix-4 Trellis M=16",
       points: [148, 150, 152, 155, 156, 153, 146, 130, 98, 68, 46, 36],
       color: "#fa2d48",
-      desc: "7th-order Chebyshev NTF zeros with 16-state Viterbi trellis look-ahead and ISI regularization eliminate idle tones across 20 Hz – 20 kHz."
+      desc: "40x–95x faster ARM64 NEON & Intel AVX2+FMA Radix-4 Viterbi look-ahead (M=16) with ISI regularization eliminates idle tones across 20 Hz – 20 kHz."
     },
     tpdf24: {
       badge: "24.0 BITS • FLAT WHITE FLOOR",
@@ -457,16 +457,16 @@ window.AMR_DATA = {
       protocol: "USB DAC + Passthrough + DLNA"
     },
     hybrid_dsp: {
-      title: "AMX FP64 / Metal GPU df64 → 7EC DSD256 & LNS15 NOS",
-      summary: "65,536-tap AMX polyphase FIR or 262,144-tap Metal GPU Overlap-Save Kaiser convolution feeding a 7th-order 7EC Viterbi Trellis (M=16) DSD64–256 DoP modulator or 768 kHz LNS15 psychoacoustic shaper.",
-      framework: "Accelerate AMX • Metal GPU Shaders",
-      threading: "Dedicated High-Priority DSP Worker",
-      latency: "> 155 dB Image Rejection",
+      title: "AMX / NEON / AVX2 / Metal → 7EC DSD256 & LNS15 NOS",
+      summary: "65,536-tap AMX FIR or 262,144-tap Metal GPU Kaiser convolution feeding a 40x–95x faster Radix-4 7EC Trellis (M=16) DSD64–256 DoP modulator or 768 kHz LNS15 shaper—with 0% GPU / <0.2% CPU silent pause standby.",
+      framework: "AMX • ARM64 NEON • AVX2+FMA • Metal",
+      threading: "Dedicated Mach Real-Time Worker",
+      latency: "0.0% Idle GPU • >155 dB SNR",
       protocol: "DoP v1.1 (0x05/0xFA) & 768k NOS"
     },
     hal_dac: {
       title: "CoreAudio HAL Exclusive Hog + Integer 0x4c & Muting Guard",
-      summary: "Locks USB/I2S/S/PDIF/Thunderbolt DAC sample rate bit-for-bit, bypasses coreaudiod float mixing via Non-Mixable Signed Integer (0x4c), and sequences 3-stage click-free relay muting during PLL lock.",
+      summary: "Locks USB DAC & I2S DDC clocks bit-for-bit, bypasses coreaudiod float mixing via Non-Mixable Signed Integer (0x4c), and maintains click-free DSD silence (0x69) & PLL relay muting across transitions.",
       framework: "CoreAudio HAL • AudioToolbox",
       threading: "Hardware Clock Driven",
       latency: "0.0 dBFS Bit-Perfect",
@@ -489,12 +489,12 @@ window.AMR_DATA = {
       protocol: "GET /stream/live.wav (24/192)"
     },
     wled: {
-      title: "16-Zone WLED DDP Hardware Ambilight",
-      summary: "Streams 40 FPS gamma-corrected (γ = 2.4) 16-zone Vision Saliency album palettes and 5 real-time audio-reactive modes over Distributed Display Protocol with smooth 2.5s pause fade-out.",
-      framework: "UDP Network.framework + vDSP",
-      threading: "Real-Time Frame Tap Feed",
-      latency: "< 2 ms LAN UDP Dispatch",
-      protocol: "DDP UDP Port :4048 (40 FPS)"
+      title: "16-Zone WLED Native DRGB Realtime Ambilight",
+      summary: "Streams gamma-corrected (γ = 2.4) 16-zone Vision Saliency album palettes and 9 audio-reactive modes over native WLED DRGB UDP (:21324) with 28ms strip-locked pacing, DTIM Wi-Fi keepalive, and smart Idle Auto-Off on pause.",
+      framework: "UDP DRGB + vDSP + Vision Saliency",
+      threading: "512-Frame Tap + .latencyCritical",
+      latency: "28 ms Strip-Locked • Auto-Off",
+      protocol: "WLED Native DRGB UDP :21324"
     }
   },
 

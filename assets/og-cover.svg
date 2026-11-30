@@ -55,7 +55,7 @@
       <text x="83" y="24" text-anchor="middle" fill="#30d158">0.0 dBFS BIT-PERFECT</text>
 
       <rect x="178" y="0" width="172" height="38" rx="10" fill="rgba(250,45,72,0.14)" stroke="rgba(250,45,72,0.45)"/>
-      <text x="264" y="24" text-anchor="middle" fill="#ff4560">DSD256 • 7EC TRELLIS</text>
+      <text x="264" y="24" text-anchor="middle" fill="#ff4560">DSD256 • RADIX-4 7EC</text>
 
       <rect x="362" y="0" width="174" height="38" rx="10" fill="rgba(100,210,255,0.12)" stroke="rgba(100,210,255,0.4)"/>
       <text x="449" y="24" text-anchor="middle" fill="#70d7ff">-165 dBFS LNS15 NOS</text>
@@ -67,7 +67,7 @@
       <text x="284" y="74" text-anchor="middle" fill="#ffffff">AMP TCP SOUNDCHECK</text>
 
       <rect x="380" y="50" width="156" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
-      <text x="458" y="74" text-anchor="middle" fill="#ffffff">WLED DDP 40 FPS</text>
+      <text x="458" y="74" text-anchor="middle" fill="#ffffff">WLED DRGB :21324</text>
     </g>
 
     <text x="0" y="486" fill="#636369" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1">github.com/1orgar/amr  •  macOS 14.0+ Universal (Apple Silicon &amp; Intel)  •  MIT License</text>
