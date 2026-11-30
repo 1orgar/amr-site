@@ -3,6 +3,7 @@
 .gitignore
 .nojekyll
 .DS_Store
+.wrangler
 CNAME
 README.md
 scripts
