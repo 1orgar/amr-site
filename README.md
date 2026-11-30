@@ -25,11 +25,12 @@ python3 -m http.server 8123 --directory .
 # Open http://localhost:8123
 ```
 
-## GitHub Pages Deployment
+## Deployment (Cloudflare Workers Static Assets)
 
-1. Push this repository to `https://github.com/1orgar/amr-site` (branch `main`).
-2. In GitHub **Settings → Pages**, set **Source** to **GitHub Actions** (uses `.github/workflows/deploy-pages.yml`) *or* **Deploy from a branch (`main` / `/root`)** — `.nojekyll` and relative asset paths support both out of the box.
-3. If you attach a custom domain later, update canonical/OG/sitemap URLs in one command:
+Hosted at **`https://amraudio.app`** via **Cloudflare Workers Static Assets** (`wrangler.jsonc` + `_headers`, zero Worker script invocations):
+
+1. Push changes to `https://github.com/1orgar/amr-site` (`main` branch) for automatic **Workers Builds** deployment, or deploy manually with `npx wrangler deploy`.
+2. If you change the canonical domain, update canonical/OG/sitemap URLs in one command:
    ```bash
    ./scripts/set-domain.sh https://amr.yourdomain.com
    ```
