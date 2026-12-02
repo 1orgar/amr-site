@@ -1022,33 +1022,6 @@
   text-underline-offset: 3px;
 }
 
-.lang-switch-group {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 8px;
-  background: #111116;
-  border: 1px solid var(--border-subtle);
-  gap: 2px;
-}
-
-.lang-switch-btn {
-  padding: 4px 9px;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.lang-switch-btn.active {
-  background: #ffffff;
-  color: #000000;
-}
-
-[data-lang-pane][hidden] {
-  display: none !important;
-}
-
 @media (max-width: 1040px) {
   .lab-grid,
   .arch-lanes,

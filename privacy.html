@@ -41,7 +41,7 @@
     "description": "Official App Store Privacy Policy for AMR — Audio & Music Remote across macOS, iOS, iPadOS, watchOS, tvOS, and Web PWA.",
     "datePublished": "2026-12-02",
     "dateModified": "2026-12-02",
-    "inLanguage": ["en", "ru"],
+    "inLanguage": "en",
     "isPartOf": {
       "@id": "https://amraudio.app/#website"
     }
@@ -63,20 +63,13 @@
       </a>
 
       <div class="nav-actions">
-        <div class="lang-switch-group" role="group" aria-label="Policy Language">
-          <button type="button" class="lang-switch-btn active" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-switch-btn" data-set-lang="ru" aria-pressed="false">RU</button>
-        </div>
         <a href="/" class="btn btn-ghost">← Home</a>
         <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary btn-nav-download">↓ Download .dmg</a>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================================
-       ENGLISH PRIVACY POLICY (DEFAULT — APPLE APP STORE REVIEW COMPLIANT)
-       ======================================================================== -->
-  <main data-lang-pane="en">
+  <main>
     <section class="privacy-hero" aria-labelledby="privacy-en-heading">
       <div class="container">
         <div class="eyebrow-pill">
@@ -310,223 +303,6 @@
     </div>
   </main>
 
-  <!-- ========================================================================
-       RUSSIAN PRIVACY POLICY (?lang=ru OR HEADER TOGGLE)
-       ======================================================================== -->
-  <main data-lang-pane="ru" hidden>
-    <section class="privacy-hero" aria-labelledby="privacy-ru-heading">
-      <div class="container">
-        <div class="eyebrow-pill">
-          <span class="eyebrow-dot"></span>
-          <span>Официальная политика конфиденциальности для App Store • Редакция от 2 декабря 2026 г.</span>
-        </div>
-
-        <h1 id="privacy-ru-heading" class="hero-title" style="margin-top:14px;">
-           Политика конфиденциальности.<br>
-          <span class="hero-muted-span">Ноль собираемых данных. 100% на ваших устройствах.</span>
-        </h1>
-
-        <p class="hero-lead" style="max-width:780px;">
-          <strong>AMR — Audio &amp; Music Remote</strong> (<code>org.ksholokhov.amr</code> и приложения-компаньоны для <strong>macOS, iOS, iPadOS, watchOS, tvOS</strong>, а также локальный <strong>Web / PWA пульт</strong>) разработаны независимым разработчиком <strong>Кириллом Шолоховым</strong> так, чтобы ваша медиатека, аудиопоток, замеры комнаты и ИИ-запросы никогда не покидали ваши устройства и ваш личный аккаунт Apple.
-        </p>
-
-        <div class="privacy-nutrition-card" aria-label="Краткая сводка приватности App Store">
-          <div class="privacy-nutrition-head">
-            <div>
-              <span class="status-pill green">✓ МЕТКА APP STORE: ДАННЫЕ НЕ СОБИРАЮТСЯ</span>
-              <h2 style="margin-top:8px;font-size:19px;font-weight:780;">Разработчик не собирает никаких персональных данных</h2>
-            </div>
-            <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">NSPrivacyTracking = false • 0 сторонних SDK</span>
-          </div>
-
-          <div class="privacy-nutrition-grid">
-            <div class="privacy-nutrition-item">
-              <strong>0 байт телеметрии</strong>
-              <p>Мы не получаем ваш Apple ID, историю прослушивания, IP-адрес, геолокацию, контакты или отчёты аналитики.</p>
-            </div>
-            <div class="privacy-nutrition-item">
-              <strong>Без трекинга и рекламы</strong>
-              <p>В приложениях отсутствуют рекламные идентификаторы (<code>IDFA</code>), сторонние аналитические SDK и передача данных третьим лицам.</p>
-            </div>
-            <div class="privacy-nutrition-item">
-              <strong>100% локальный DSP и ИИ</strong>
-              <p>Аудиообработка, FFT-анализ, калибровка комнаты и нейросетевой куратор на Apple Neural Engine работают строго офлайн на устройстве.</p>
-            </div>
-            <div class="privacy-nutrition-item">
-              <strong>Напрямую с Apple и в LAN</strong>
-              <p>Apple Music и iCloud общаются напрямую с серверами Apple, а пульты — напрямую с вашим Mac.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <div class="container privacy-layout">
-      <aside class="privacy-toc" aria-label="Оглавление">
-        <div class="privacy-toc-title">Разделы политики</div>
-        <a href="#ru-scope">1. Область действия</a>
-        <a href="#ru-apple-music">2. Apple Music и медиатека</a>
-        <a href="#ru-audio-tap">3. Захват аудио и DSP</a>
-        <a href="#ru-microphone">4. Микрофон (Room EQ)</a>
-        <a href="#ru-camera">5. Камера (QR и сканер)</a>
-        <a href="#ru-network">6. Локальная сеть и E2EE</a>
-        <a href="#ru-ai">7. Локальный ИИ (ANE)</a>
-        <a href="#ru-icloud">8. iCloud и шифрование</a>
-        <a href="#ru-external">9. Справочные API и сайт</a>
-        <a href="#ru-controls">10. Управление и удаление</a>
-        <a href="#ru-children">11. Дети и законы</a>
-        <a href="#ru-contact">12. Обновления и контакты</a>
-      </aside>
-
-      <div class="privacy-doc">
-        <article id="ru-scope" class="privacy-section-card">
-          <h2>
-            <span>1. Область действия и разработчик</span>
-            <span class="status-pill neutral">ВСЕ ПЛАТФОРМЫ</span>
-          </h2>
-          <p>
-            Настоящая Политика конфиденциальности распространяется на все версии <strong>AMR — Audio &amp; Music Remote</strong> («AMR», «Приложение»), публикуемые независимым разработчиком <strong>Кириллом Шолоховым</strong> (<code>1orgar</code>), включая:
-          </p>
-          <ul>
-            <li><strong>Нативные приложения для платформ Apple:</strong> AMR для macOS (Mac App Store и нотаризованный Apple образ Universal 2 DMG / Homebrew), iOS, iPadOS, watchOS и tvOS (семейство идентификаторов <code>org.ksholokhov.amr*</code>).</li>
-            <li><strong>Встроенный локальный Web / PWA пульт:</strong> открываемый напрямую с вашего Mac внутри домашней сети.</li>
-            <li><strong>Официальный сайт:</strong> информационные страницы <code>https://amraudio.app</code>.</li>
-          </ul>
-          <p>
-            Для работы AMR не требуется регистрация на серверах разработчика. Мы не ведём баз данных пользователей и не храним ваши персональные данные.
-          </p>
-        </article>
-
-        <article id="ru-apple-music" class="privacy-section-card">
-          <h2>
-            <span>2. Медиатека и Apple Music (<code>MusicKit</code>)</span>
-            <span class="status-pill crimson">ЛОКАЛЬНО + APPLE</span>
-          </h2>
-          <p>
-            Для отображения медиатеки, управления воспроизведением и стриминга каталога AMR запрашивает стандартные системные разрешения Apple (<code>NSAppleMusicUsageDescription</code>, <code>iTunesLibrary</code> и управление <code>Music.app</code>):
-          </p>
-          <ul>
-            <li><strong>Прямое соединение с Apple:</strong> вход в Apple Music выполняется напрямую через официальные серверы Apple (<code>apple.com</code> / <code>api.music.apple.com</code>) посредством <code>MusicKit</code>. Пароль вашего Apple ID недоступен приложению, а токен <code>Music-User-Token</code> никогда не передаётся разработчику или третьим лицам.</li>
-            <li><strong>Локальные метаданные:</strong> названия треков, альбомы, плейлисты, обложки и теги громкости <code>iTunNORM</code> считываются локально исключительно для отображения интерфейса пульта, локального расчёта SoundCheck и поиска.</li>
-          </ul>
-        </article>
-
-        <article id="ru-audio-tap" class="privacy-section-card">
-          <h2>
-            <span>3. Системный захват аудио и 64-битный DSP</span>
-            <span class="status-pill green">ТОЛЬКО В ОЗУ</span>
-          </h2>
-          <p>
-            На macOS разрешение на захват системного аудио (<code>NSAudioCaptureUsageDescription</code> / CoreAudio <code>AudioHardwareCreateProcessTap</code>) используется исключительно для перехвата PCM-потока <code>Music.app</code> в оперативной памяти в реальном времени (64-битный DSP, FFT-верификация Hi-Res, расчёт <code>DR / LUFS</code> и опциональная передача WAV на ваши домашние стримеры <code>BluOS / UPnP</code>). <strong>Аудиопоток никогда не записывается на диск и не отправляется в интернет.</strong>
-          </p>
-        </article>
-
-        <article id="ru-microphone" class="privacy-section-card">
-          <h2>
-            <span>4. Доступ к микрофону — калибровка акустики комнаты</span>
-            <span class="status-pill cyan">ТОЛЬКО ПО ЗАПРОСУ</span>
-          </h2>
-          <p>
-            Доступ к микрофону (<code>NSMicrophoneUsageDescription</code>) запрашивается <strong>только тогда, когда вы вручную запускаете мастер акустического замера комнаты (<code>Room Auto-PEQ</code>)</strong>. Записанный тестовый розовый шум анализируется в оперативной памяти для расчёта фильтров эквалайзера под кривую Harman и мгновенно удаляется. Фоновая запись или отправка голоса в сеть полностью исключены.
-          </p>
-        </article>
-
-        <article id="ru-camera" class="privacy-section-card">
-          <h2>
-            <span>5. Доступ к камере — QR-привязка и сканер обложек</span>
-            <span class="status-pill cyan">ЛОКАЛЬНО НА УСТРОЙСТВЕ</span>
-          </h2>
-          <p>
-            Доступ к камере (<code>NSCameraUsageDescription</code>) используется исключительно по нажатию пользователя для сканирования QR-кода подключения к Mac (<code>?invite=&lt;token&gt;</code>) либо штрихкода/конверта пластинки. Кадры обрабатываются на лету на самом устройстве и никуда не сохраняются и не загружаются.
-          </p>
-        </article>
-
-        <article id="ru-network" class="privacy-section-card">
-          <h2>
-            <span>6. Локальная сеть, управление Hi-Fi и опциональный E2EE-доступ</span>
-            <span class="status-pill green">LAN + СКВОЗНОЕ ШИФРОВАНИЕ</span>
-          </h2>
-          <ul>
-            <li><strong>Локальная сеть (<code>NSLocalNetworkUsageDescription</code>):</strong> используется внутри вашей домашней сети для связи пультов с Mac (<code>:8080</code>), управления усилителями по TCP (Rotel, Denon/Marantz, Hegel, NAD, Lyngdorf), стримерами <code>BluOS / UPnP / DLNA</code>, Home Assistant и подсветкой <code>WLED</code>.</li>
-            <li><strong>Опциональный удалённый доступ (Zero-Knowledge E2EE):</strong> при включении удалённого управления вне домашнего Wi-Fi обмен командами и метаданными между вашими привязанными устройствами защищается сквозным шифрованием (<code>X25519</code> + аутентифицированное шифрование <code>AEAD</code>), ключи от которого хранятся только на ваших устройствах. Транзитный релей не может расшифровать содержимое команд или медиатеки и не сохраняет логов.</li>
-          </ul>
-        </article>
-
-        <article id="ru-ai" class="privacy-section-card">
-          <h2>
-            <span>7. Локальный ИИ на Apple Neural Engine</span>
-            <span class="status-pill cyan">100% ОФЛАЙН</span>
-          </h2>
-          <p>
-            Все ИИ-функции AMR (<strong>Prompt Curator</strong>, <strong>Infinite AI Wave</strong>, <strong>512-D <code>SLERP</code> Sonic Bridge</strong> и <strong>Vision Saliency</strong>) выполняются на 100% локально на чипах Apple Silicon через системные фреймворки <code>FoundationModels</code>, <code>NaturalLanguage</code> и <code>Vision</code> без обращения к OpenAI, Anthropic, Google или иным внешним облачным ИИ.
-          </p>
-        </article>
-
-        <article id="ru-icloud" class="privacy-section-card">
-          <h2>
-            <span>8. Синхронизация iCloud Drive и защита ключей</span>
-            <span class="status-pill neutral">ЛИЧНОЕ ХРАНИЛИЩЕ APPLE</span>
-          </h2>
-          <ul>
-            <li><strong>Личный контейнер iCloud:</strong> при активном iCloud AMR синхронизирует пресеты DSP, профили <code>Auto-PEQ</code> и кэши громкости/спектра между вашими собственными устройствами через ваш личный контейнер Apple iCloud в соответствии с <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности Apple</a>. Разработчик не имеет доступа к вашему iCloud.</li>
-            <li><strong>Локальное шифрование токенов:</strong> локальные секреты и ключи привязки шифруются алгоритмом <code>AES-256-GCM</code> (<code>CryptoKit</code>) на macOS или хранятся в системной связке ключей Keychain на iOS, iPadOS, watchOS и tvOS.</li>
-          </ul>
-        </article>
-
-        <article id="ru-external" class="privacy-section-card">
-          <h2>
-            <span>9. Справочные запросы (Wikipedia) и веб-сайт</span>
-            <span class="status-pill neutral">БЕЗ COOKIE И ТРЕКЕРОВ</span>
-          </h2>
-          <ul>
-            <li><strong>Буклеты альбомов (Wikipedia):</strong> при открытии цифрового буклета альбома без редакционного описания Apple Music приложение может запросить публичный API Википедии (<code>en.wikipedia.org</code> / <code>ru.wikipedia.org</code>), передав только название альбома/исполнителя без идентификаторов пользователя.</li>
-            <li><strong>Публичный сайт (<code>amraudio.app</code>):</strong> только на публичном промо-сайте используется обезличенная статистика <strong>Cloudflare Web Analytics</strong> без cookie-файлов и межсайтового отслеживания. <strong>Внутри приложений AMR и локального Web-пульта аналитические скрипты полностью отсутствуют.</strong></li>
-          </ul>
-        </article>
-
-        <article id="ru-controls" class="privacy-section-card">
-          <h2>
-            <span>10. Хранение, отзыв разрешений и удаление данных</span>
-            <span class="status-pill green">ПОЛНЫЙ КОНТРОЛЬ</span>
-          </h2>
-          <ul>
-            <li><strong>Выход из Apple Music:</strong> отключите учётную запись в настройках AMR для мгновенного удаления локального <code>Music-User-Token</code>.</li>
-            <li><strong>Отзыв привязанных пультов:</strong> удалите любое клиентское устройство в разделе <em>Устройства</em> настроек AMR на Mac.</li>
-            <li><strong>Полное удаление локальных и iCloud-данных:</strong> удалите папку <code>~/Library/Application Support/AMR</code> на Mac (или само приложение на iOS/iPadOS/watchOS/tvOS), а также каталог AMR в настройках вашего iCloud Drive.</li>
-            <li><strong>Системные разрешения:</strong> управляйте доступом к Медиатеке, Захвату аудио, Микрофону, Камере и Локальной сети в <strong>Системных настройках macOS / Настройках iOS → Конфиденциальность и безопасность</strong>.</li>
-          </ul>
-        </article>
-
-        <article id="ru-children" class="privacy-section-card">
-          <h2>
-            <span>11. Защита детей и международные нормы</span>
-            <span class="status-pill neutral">COPPA • GDPR • CCPA</span>
-          </h2>
-          <p>
-            AMR не собирает персональные данные пользователей любого возраста, включая детей младше 13 лет (или 16 лет в ЕЭЗ), и полностью соответствует требованиям Apple App Store, COPPA, GDPR и CCPA.
-          </p>
-        </article>
-
-        <article id="ru-contact" class="privacy-section-card">
-          <h2>
-            <span>12. Обновления политики и контакты</span>
-            <span class="status-pill neutral">СВЯЗЬ С РАЗРАБОТЧИКОМ</span>
-          </h2>
-          <p>
-            При появлении новых опциональных функций изменения публикуются на этой странице с обновлением даты редакции.
-          </p>
-          <ul>
-            <li><strong>Разработчик:</strong> Кирилл Шолохов (<code>Kirill Sholokhov / 1orgar</code>)</li>
-            <li><strong>Вопросы конфиденциальности и поддержка:</strong> <a href="https://github.com/1orgar/amr/issues" target="_blank" rel="noopener noreferrer">https://github.com/1orgar/amr/issues</a></li>
-            <li><strong>Открытый исходный код для аудита:</strong> <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer">https://github.com/1orgar/amr</a></li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </main>
-
   <footer class="site-footer">
     <div class="container footer-grid">
       <div style="display:flex;align-items:center;gap:10px;">
@@ -544,8 +320,6 @@
       </nav>
     </div>
   </footer>
-
-  <script src="./js/privacy.js" defer></script>
 
   <!-- Cloudflare Web Analytics (Public Website Only) -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "21122e3d2fb749e48eccbdda685e817a"}'></script>
