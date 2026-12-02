@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AMR — Audio &amp; Music Remote | Bit-Perfect Server, 64-Bit DSP &amp; OLED Remote for Apple Music on macOS</title>
+  <title>AMR — Audio &amp; Music Remote | Bit-Perfect macOS Server, 64-Bit DSP &amp; iOS / iPadOS App for Apple Music</title>
 
-  <!-- Primary Search Engine Meta -->
-  <meta name="description" content="AMR — Audio &amp; Music Remote: Audiophile Bit-Perfect server, 64-bit Studio DSP, and pure OLED remote built for Apple Music on macOS. Unlocks native 24-bit / 192 kHz Hi-Res ALAC DAC clock sync, 0.5s zero-pollution 100M+ catalog streaming, Personal Mixes &amp; Stations, 7EC DSD256 &amp; 768 kHz R2R NOS, Room Auto-PEQ, and Apple Neural Engine AI.">
-  <meta name="keywords" content="AMR, Audio and Music Remote, for Apple Music macOS, Apple Music bit-perfect Mac, Apple Music headless remote Mac mini, automatic sample rate switching Apple Music, Music.app Hi-Res ALAC 192 kHz, Sigma-Delta Modulator DSD256 DoP, HQ PCM NOS LNS15 R2R DAC, Fake Hi-Res FFT detector, Room Auto-PEQ iPhone mic, BluOS Apple Music lossless, TCP amplifier SoundCheck">
+  <!-- Primary Search Engine Meta & Safari Smart App Banner -->
+  <meta name="apple-itunes-app" content="app-id=6841681458">
+  <meta name="description" content="AMR — Audio &amp; Music Remote: Free, open-source Bit-Perfect macOS server, 64-bit Studio DSP, and native iPhone &amp; iPad app on the App Store for Apple Music. Auto 44.1–192 kHz Hi-Res ALAC DAC sync, 0.5s zero-pollution 100M+ catalog streaming, iOS 26 Liquid Glass, Live Activities, 7EC DSD256 &amp; 768 kHz R2R NOS, Room Auto-PEQ, and Apple Neural Engine AI.">
+  <meta name="keywords" content="AMR, AMR Client App Store, Audio and Music Remote iOS iPadOS, Apple Music bit-perfect Mac, Apple Music headless remote Mac mini, automatic sample rate switching Apple Music, iOS 26 Liquid Glass Apple Music remote, Live Activities Apple Music remote, Sigma-Delta Modulator DSD256 DoP, HQ PCM NOS LNS15 R2R DAC, Fake Hi-Res FFT detector, Room Auto-PEQ iPhone mic, BluOS Apple Music lossless, TCP amplifier SoundCheck">
   <meta name="author" content="Kirill Sholokhov (1orgar)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#000000">
@@ -22,17 +23,17 @@
   <meta property="og:site_name" content="AMR — Audio &amp; Music Remote">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://amraudio.app/">
-  <meta property="og:title" content="AMR — Audio &amp; Music Remote | Bit-Perfect &amp; DSP for Apple Music">
-  <meta property="og:description" content="Your Mac’s music and audio, controlled from anywhere. Native Swift macOS server &amp; OLED remote for Apple Music: auto 44.1–192 kHz DAC sync, 7EC DSD256 &amp; 768 kHz R2R NOS, Fake Hi-Res FFT &amp; Room Auto-PEQ.">
+  <meta property="og:title" content="AMR — Bit-Perfect macOS Server &amp; Native iOS / iPadOS App for Apple Music">
+  <meta property="og:description" content="macOS 14+ Bit-Perfect Hi-Fi Server + Native AMR Client on the App Store for iPhone &amp; iPad. Auto 44.1–192 kHz DAC sync, 7EC DSD256 &amp; 768k NOS, Liquid Glass, Live Activities &amp; Room Auto-PEQ.">
   <meta property="og:image" content="https://amraudio.app/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AMR — Audio &amp; Music Remote v3.0 OLED interface, Signal Path Inspector, and 64-Bit Hybrid DSP">
+  <meta property="og:image:alt" content="AMR — macOS Bit-Perfect Server and Native iOS &amp; iPadOS App on the App Store">
 
   <!-- Twitter / X Large Summary Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AMR — Audio &amp; Music Remote | Bit-Perfect &amp; DSP for Apple Music">
-  <meta name="twitter:description" content="Your Mac’s music and audio, controlled from anywhere. Auto 44.1–192 kHz DAC switching, 7EC Sigma-Delta DSD256, 768 kHz R2R NOS, Fake Hi-Res FFT detector &amp; Room Auto-PEQ.">
+  <meta name="twitter:title" content="AMR — Bit-Perfect macOS Server &amp; Native iOS / iPadOS App for Apple Music">
+  <meta name="twitter:description" content="macOS 14+ Hi-Fi Server + Native iPhone &amp; iPad App on the App Store. Auto 44.1–192 kHz DAC sync, 7EC DSD256, 768 kHz R2R NOS, Live Activities &amp; Room Auto-PEQ.">
   <meta name="twitter:image" content="https://amraudio.app/assets/og-cover.png">
 
   <!-- Icons & Manifest -->
@@ -47,7 +48,7 @@
   <link rel="stylesheet" href="./css/devices.css">
   <link rel="stylesheet" href="./css/components.css">
 
-  <!-- Structured Data (JSON-LD Graph: SoftwareApplication + WebSite + FAQPage) -->
+  <!-- Structured Data (JSON-LD Graph: WebSite + macOS SoftwareApplication + iOS/iPadOS MobileApplication + FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +63,7 @@
       {
         "@type": "SoftwareApplication",
         "@id": "https://amraudio.app/#software",
-        "name": "AMR — Audio & Music Remote",
+        "name": "AMR — Audio & Music Remote (macOS Server)",
         "alternateName": ["AMR", "Audio & Music Remote"],
         "slogan": "Your Mac’s music and audio, controlled from anywhere",
         "softwareVersion": "3.0.0",
@@ -98,6 +99,42 @@
         }
       },
       {
+        "@type": "MobileApplication",
+        "@id": "https://amraudio.app/#ios-client",
+        "name": "AMR Client",
+        "alternateName": ["AMR Client for iOS & iPadOS", "AMR — Audio & Music Remote Client"],
+        "softwareVersion": "1.0",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "iOS 26.0 or newer, iPadOS 26.0 or newer",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "url": "https://apps.apple.com/us/app/amr-client/id6841681458",
+        "installUrl": "https://apps.apple.com/us/app/amr-client/id6841681458",
+        "downloadUrl": "https://apps.apple.com/us/app/amr-client/id6841681458",
+        "codeRepository": "https://github.com/1orgar/amr-client-ios",
+        "screenshot": [
+          "https://amraudio.app/assets/screens/pr-hero-iphone.png",
+          "https://amraudio.app/assets/screens/pr-hero-ipad.png",
+          "https://amraudio.app/assets/screens/phone-now-playing.png",
+          "https://amraudio.app/assets/screens/tablet-library.png",
+          "https://amraudio.app/assets/screens/tablet-standby-rta.png"
+        ],
+        "featureList": [
+          "100% pure Swift 6 native iOS 26 & iPadOS 26 Liquid Glass and Pure #000000 OLED interface",
+          "Persistent 2-column Split-View iPad console, animated HLS Motion Artwork, and 60fps procedural plaques",
+          "Lock Screen & Dynamic Island Live Activities, Home Screen & Control Center Widgets, and Siri Shortcuts",
+          "Live iPhone/iPad MEMS or USB-C UMIK-1 microphone Room Auto-PEQ calibration (vDSP 8192-pt FFT)",
+          "Physical +/- hardware volume button bridge & tactile TCP amplifier volume control (Rotel, Hegel, Denon, NAD, Lyngdorf)",
+          "60fps wake-locked Fullscreen StandBy TV Mode with 32-band RTA & WLED Ambilight + native PDFKit booklets",
+          "Built-in Interactive Offline Demo Mode (Studio Mac Pro) with zero tracking and zero third-party SDKs"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -105,7 +142,15 @@
             "name": "Why use AMR instead of AirPlay 2 or Apple's iOS iTunes Remote?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "macOS locks CoreAudio to a static sample rate in Audio MIDI Setup, AirPlay 2 often transcodes Apple Music to 256 kbps AAC or caps output at 48 kHz, and Apple's legacy iTunes Remote cannot browse the 100M+ Apple Music streaming catalog. AMR plays Apple Music directly on your Mac wired to your DAC (up to 24-bit/192 kHz native or DSD256/768 kHz via 64-bit DSP) while turning any phone, tablet, or 4K TV into a sub-15ms full-catalog OLED remote."
+              "text": "macOS locks CoreAudio to a static sample rate in Audio MIDI Setup, AirPlay 2 often transcodes Apple Music to 256 kbps AAC or caps output at 48 kHz, and Apple's legacy iTunes Remote cannot browse the 100M+ Apple Music streaming catalog. AMR plays Apple Music directly on your Mac wired to your DAC (up to 24-bit/192 kHz native or DSD256/768 kHz via 64-bit DSP) while pairing with the native AMR Client app on iPhone & iPad or the zero-install Web/PWA remote."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I install AMR Client from the App Store or use the built-in Web/PWA remote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On iPhone and iPad running iOS 26 / iPadOS 26+, the free native AMR Client app on the App Store unlocks Liquid Glass UI, Lock Screen & Dynamic Island Live Activities, Home Screen & Control Center widgets, Siri Shortcuts, physical +/- volume button amplifier control, native vDSP microphone Room Auto-PEQ, Bonjour _amr._tcp auto-discovery, and Offline Demo Mode. Meanwhile, the built-in port 8080 Web/PWA remote requires zero install on Android, Windows/Linux/macOS browsers, older iOS devices, and 4K Smart TVs."
             }
           },
           {
@@ -161,6 +206,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Sections">
+        <a href="#ios-app">iOS &amp; iPadOS</a>
         <a href="#apple-music">Apple Music</a>
         <a href="#devices">Screens</a>
         <a href="#intelligence">AI &amp; Booklets</a>
@@ -172,16 +218,16 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-ghost" data-open-qr-modal aria-label="Open Download QR">▣ QR</button>
-        <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
-        <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary btn-nav-download">↓ Download .dmg</a>
+        <button type="button" class="btn btn-ghost" data-open-qr-modal="appstore" aria-label="Open Download QR">▣ QR</button>
+        <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-nav-appstore"> App Store</a>
+        <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary btn-nav-download">↓ macOS .dmg</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- ======================================================================
-         1. PURE-BLACK HERO — UNMISTAKABLY BUILT FOR APPLE MUSIC ON MACOS
+         1. PURE-BLACK HERO — MACOS BIT-PERFECT SERVER + NATIVE iOS & iPADOS APP
          ====================================================================== -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container">
@@ -189,37 +235,43 @@
           <div>
             <div class="eyebrow-pill">
               <span class="eyebrow-dot crimson"></span>
-              <span>Built for Apple Music on macOS • 24-Bit / 192 kHz Hi-Res ALAC • Pure Swift</span>
+              <span>macOS 14+ Bit-Perfect Server • NEW: iOS &amp; iPadOS App on the App Store • Pure Swift</span>
             </div>
 
             <h1 id="hero-heading" class="hero-title">
               Bit-Perfect for Apple Music.<br>
-              <span class="hero-muted-span">Unleashed on Mac. Controlled Anywhere.</span>
+              <span class="hero-muted-span">Unleashed on Mac. Native on iPhone &amp; iPad.</span>
             </h1>
 
             <p class="hero-lead">
-              <strong>Apple Music streams 100M+ tracks in Lossless and 24-bit / 192 kHz Hi-Res ALAC — yet macOS locks your DAC to a fixed sample rate and gives you no lossless remote.</strong> AMR turns native <code>Music.app</code> + <code>MusicKit</code> into a reference headless Hi-Fi server with automatic <strong>44.1–192 kHz</strong> hardware DAC sync, <strong>0.5s</strong> zero-pollution catalog playback, <strong>7EC DSD256 &amp; 768 kHz R2R NOS</strong> DSP, and a sub-15ms OLED remote on iPhone, iPad, Android &amp; 4K TV.
+              <strong>Apple Music streams 100M+ tracks in Lossless and 24-bit / 192 kHz Hi-Res ALAC — yet macOS locks your DAC to a fixed sample rate and gives you no lossless remote.</strong> AMR pairs a reference headless macOS server (auto <strong>44.1–192 kHz</strong> DAC sync, <strong>0.5s</strong> zero-pollution catalog staging, <strong>7EC DSD256 &amp; 768 kHz R2R NOS</strong>) with the native <strong>AMR Client</strong> on the App Store — featuring Liquid Glass, Live Activities, Control Center widgets &amp; live mic Room Auto-PEQ.
             </p>
 
-            <div class="hero-am-badges" aria-label="Apple Music Capabilities">
+            <div class="hero-am-badges" aria-label="AMR Ecosystem Capabilities">
+              <span class="hero-am-badge green"> App Store • iOS &amp; iPadOS 26</span>
               <span class="hero-am-badge crimson">♪ Native Music.app + MusicKit</span>
               <span class="hero-am-badge">100M+ Catalog • Zero Library Pollution</span>
-              <span class="hero-am-badge">Personal Mixes, Stations &amp; Motion Art</span>
-              <span class="hero-am-badge">Headless Mac mini Ready</span>
+              <span class="hero-am-badge">Headless Mac mini + Web PWA :8080</span>
             </div>
 
             <div class="hero-cta-row">
               <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary">
-                <span>↓ Download Universal .dmg</span>
-                <span class="mono" style="font-size:11.5px;opacity:0.65;">macOS 14+</span>
+                <span>↓ Download for macOS</span>
+                <span class="mono" style="font-size:11.5px;opacity:0.65;">.dmg • 14+</span>
               </a>
-              <a href="#apple-music" class="btn btn-secondary">
-                <span>Why Apple Music Needs AMR ↓</span>
+              <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-appstore" aria-label="Download AMR Client on the Apple App Store">
+                <svg class="btn-appstore-icon" viewBox="0 0 170 170" aria-hidden="true">
+                  <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.81-11.77-14.34-5.03-7.81-9.16-16.86-12.41-27.14-3.47-11.17-5.2-21.99-5.2-32.47 0-12.01 3.01-22.39 9.04-31.12 4.74-6.91 10.67-12.36 17.78-16.35 7.11-3.99 14.79-6.06 23.04-6.21 4.58 0 10.59 1.42 18.04 4.24 7.45 2.83 12.24 4.28 14.38 4.35 1.58 0 6.91-1.69 15.99-5.06 8.58-3.07 15.83-4.35 21.75-3.83 16.07 1.3 28.14 7.63 36.22 19-14.39 8.73-21.42 20.95-21.1 36.65.31 12.22 4.87 22.38 13.68 30.48 4.07 3.86 8.95 6.84 14.64 8.94-1.17 3.41-2.47 6.72-3.9 9.94zM119.22 31.01c0 9.57-3.5 18.5-10.48 26.77-8.41 9.83-18.61 15.51-29.73 14.6-.14-1.15-.22-2.37-.22-3.66 0-9.19 4-19.02 11.1-27.08 3.54-4.06 8.04-7.44 13.5-10.14 5.45-2.66 10.62-4.13 15.5-4.4.22 1.31.33 2.61.33 3.91z"/>
+                </svg>
+                <span class="btn-appstore-stack">
+                  <span class="btn-appstore-kicker">Download on the</span>
+                  <span class="btn-appstore-main">App Store</span>
+                </span>
               </a>
               <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 <span>GitHub</span>
               </a>
-              <button type="button" class="btn btn-secondary" data-open-qr-modal>
+              <button type="button" class="btn btn-secondary" data-open-qr-modal="appstore">
                 <span>▣ QR</span>
               </button>
             </div>
@@ -230,28 +282,32 @@
             </div>
 
             <div class="hero-meta-line">
-              <span>Apple Signed &amp; Notarized</span>
+              <span>Apple Notarized macOS + App Store iOS</span>
               <span>•</span>
               <span>Zero Virtual Drivers</span>
               <span>•</span>
-              <span>Zero-Keychain Vault</span>
+              <span>Zero Tracking</span>
               <span>•</span>
-              <span>0% Idle GPU • MIT Free</span>
+              <span>$0 • MIT Open Source</span>
             </div>
           </div>
 
           <aside class="hero-qr-dock" aria-label="Quick Download QR">
             <div class="hero-qr-top">
-              <span class="status-pill green">AMR v3.0.0 "WAGNER"</span>
-              <span class="mono" style="font-size:11px;color:var(--text-muted);">FOR APPLE MUSIC</span>
+              <span class="status-pill green">LIVE ON APP STORE</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">MAC v3.0 • iOS v1.0</span>
+            </div>
+            <div class="hero-qr-tabs" role="tablist" aria-label="Select Download QR">
+              <button type="button" class="hero-qr-tab active" role="tab" aria-selected="true" data-hero-qr="appstore"> iPhone &amp; iPad</button>
+              <button type="button" class="hero-qr-tab" role="tab" aria-selected="false" data-hero-qr="dmg">macOS .dmg</button>
             </div>
             <div class="hero-qr-body">
-              <a href="https://github.com/1orgar/amr/releases/latest" target="_blank" rel="noopener noreferrer" class="qr-frame-mini">
-                <img src="./assets/qr-download.svg" alt="QR code for AMR latest macOS release" width="100" height="100">
+              <a id="hero-qr-link" href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="qr-frame-mini">
+                <img id="hero-qr-img" src="./assets/qr-appstore.svg" alt="QR code for AMR Client on the Apple App Store" width="100" height="100">
               </a>
               <div class="hero-qr-copy">
-                <h2>Turn Your Mac into a Hi-Fi Streamer</h2>
-                <p>Install <code>Audio &amp; Music Remote.app</code> alongside <code>Music.app</code> on your Mac mini, Studio, or MacBook.</p>
+                <h2 id="hero-qr-title">Scan for iPhone &amp; iPad App</h2>
+                <p id="hero-qr-desc">Point your camera to open <code>AMR Client</code> on the App Store — includes instant Offline Demo Mode.</p>
               </div>
             </div>
           </aside>
@@ -271,8 +327,8 @@
             <div class="telemetry-label">7EC SDM &amp; LNS15 R2R NOS</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-val">&lt; 15 ms IPC</div>
-            <div class="telemetry-label">OLED Phone, iPad &amp; 4K StandBy TV</div>
+            <div class="telemetry-val"> iOS &amp; iPadOS</div>
+            <div class="telemetry-label">Liquid Glass, Live Activities &amp; PWA</div>
           </div>
         </div>
       </div>
@@ -281,7 +337,117 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         2. WHY APPLE MUSIC ON MACOS NEEDS AMR (SIGNAL CHAIN + DEEP FEATURES)
+         2. NATIVE iOS & iPADOS APP STORE SHOWCASE (#ios-app)
+         ====================================================================== -->
+    <section id="ios-app" aria-labelledby="ios-app-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>NEW • Now Available on the Apple App Store • Pure Swift 6 for iOS 26 &amp; iPadOS 26</span>
+          </div>
+          <h2 id="ios-app-heading" class="section-title">Meet AMR Client for iPhone &amp; iPad.</h2>
+          <p class="section-desc">
+            Crafted in 100% native Swift 6 (<code>SwiftUI</code>, <code>ActivityKit</code>, <code>WidgetKit</code>, <code>AppIntents</code> &amp; <code>Accelerate vDSP</code>) on pure <code>#000000</code> OLED with Liquid Glass ergonomics, zero third-party SDKs, and sub-15ms Bonjour pairing to your Mac. Click either composition to inspect at full Retina resolution.
+          </p>
+        </div>
+
+        <div class="ios-hero-stage">
+          <!-- Official iPhone PR Hero Composition -->
+          <figure class="ios-pr-card phone-pr" data-lightbox-trigger title="Click to zoom iPhone PR Hero">
+            <picture>
+              <source srcset="./assets/screens/pr-hero-iphone.avif" type="image/avif">
+              <img src="./assets/screens/pr-hero-iphone.png" alt="AMR Client for iPhone — Native iOS 26 Liquid Glass, Pure OLED Now Playing, Signal Path &amp; Live Activities" width="720" height="1564" loading="lazy">
+            </picture>
+            <figcaption class="device-caption">
+              <strong>iPhone — Liquid Glass &amp; Live Activities</strong>
+              <span class="mono">iOS 26+ • Pure OLED</span>
+            </figcaption>
+          </figure>
+
+          <!-- Official iPad Pro PR Hero Composition -->
+          <figure class="ios-pr-card ipad-pr" data-lightbox-trigger title="Click to zoom iPad Pro PR Hero">
+            <picture>
+              <source srcset="./assets/screens/pr-hero-ipad.avif" type="image/avif">
+              <img src="./assets/screens/pr-hero-ipad.png" alt="AMR Client for iPad Pro — Persistent 2-Column Split-View Console, Signal Path, Room Auto-PEQ &amp; Digital Booklets" width="1480" height="1110" loading="lazy">
+            </picture>
+            <figcaption class="device-caption">
+              <strong>iPad Pro — Persistent 2-Column Hi-Fi Console</strong>
+              <span class="mono">iPadOS 26+ • Split-View + PDFKit</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ios-action-bar">
+          <div class="ios-action-buttons">
+            <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-appstore">
+              <svg class="btn-appstore-icon" viewBox="0 0 170 170" aria-hidden="true">
+                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.81-11.77-14.34-5.03-7.81-9.16-16.86-12.41-27.14-3.47-11.17-5.2-21.99-5.2-32.47 0-12.01 3.01-22.39 9.04-31.12 4.74-6.91 10.67-12.36 17.78-16.35 7.11-3.99 14.79-6.06 23.04-6.21 4.58 0 10.59 1.42 18.04 4.24 7.45 2.83 12.24 4.28 14.38 4.35 1.58 0 6.91-1.69 15.99-5.06 8.58-3.07 15.83-4.35 21.75-3.83 16.07 1.3 28.14 7.63 36.22 19-14.39 8.73-21.42 20.95-21.1 36.65.31 12.22 4.87 22.38 13.68 30.48 4.07 3.86 8.95 6.84 14.64 8.94-1.17 3.41-2.47 6.72-3.9 9.94zM119.22 31.01c0 9.57-3.5 18.5-10.48 26.77-8.41 9.83-18.61 15.51-29.73 14.6-.14-1.15-.22-2.37-.22-3.66 0-9.19 4-19.02 11.1-27.08 3.54-4.06 8.04-7.44 13.5-10.14 5.45-2.66 10.62-4.13 15.5-4.4.22 1.31.33 2.61.33 3.91z"/>
+              </svg>
+              <span class="btn-appstore-stack">
+                <span class="btn-appstore-kicker">Download on the</span>
+                <span class="btn-appstore-main">App Store</span>
+              </span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-qr-modal="appstore">▣ Scan App Store QR</button>
+            <a href="https://github.com/1orgar/amr-client-ios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">iOS GitHub (MIT)</a>
+          </div>
+
+          <div class="ios-demo-callout">
+            <span class="status-pill green" style="align-self:flex-start;">BUILT-IN OFFLINE DEMO MODE</span>
+            <p>Away from your Mac? Tap <strong>Try Interactive Demo</strong> on launch to test <code>Studio Mac Pro (Demo)</code> — full 24/192 Signal Path, Room Auto-PEQ, Sonic Bridge, Booklets &amp; StandBy RTA right on your phone.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="status-pill green" style="align-self:flex-start;">LIQUID GLASS • PURE OLED</span>
+            <h3>iOS 26 Liquid Glass &amp; iPad Split-View</h3>
+            <p>Floating translucent Liquid Glass navigation on iPhone, persistent 2-column Split-View transport + catalog on landscape iPad, Apple Music HLS Motion Covers, and 60fps procedural vector plaques.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill crimson" style="align-self:flex-start;">ACTIVITYKIT • WIDGETKIT • SIRI</span>
+            <h3>Live Activities, Widgets &amp; Action Button</h3>
+            <p>Lock Screen &amp; Dynamic Island Live Activities with real-time sample-rate badges, Home Screen widgets, Control Center toggles (<em>Play/Pause</em>, <em>My Station</em>, <em>Late-Night DRC</em>), and Siri Shortcuts.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill cyan" style="align-self:flex-start;">vDSP 8192-PT • UMIK-1 READY</span>
+            <h3>Live iPhone Mic Room Auto-PEQ</h3>
+            <p>Run acoustic room sweeps directly from your listening chair using the calibrated iPhone/iPad MEMS microphone or a USB-C <code>UMIK-1</code>, synthesizing 64-bit Harman PEQ biquads on your Mac.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill green" style="align-self:flex-start;">PHYSICAL +/- • 0.0 dBFS</span>
+            <h3>Hardware Volume Buttons &amp; Amp TCP</h3>
+            <p>Step your <strong>Rotel, Hegel, Denon/Marantz, NAD, or Lyngdorf</strong> amplifier with physical iPhone <code>+/-</code> volume buttons and haptic precision sliders while Mac CoreAudio stays pegged at <code>0.0 dBFS</code>.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill crimson" style="align-self:flex-start;">60 FPS RTA • NATIVE PDFKIT</span>
+            <h3>StandBy TV Mode &amp; Inline Booklets</h3>
+            <p>Dock horizontally for a wake-locked 60fps 32-band RTA display with 16-zone WLED Ambilight controls, or read multi-page <code>PDFKit</code> digital album booklets inline beside your library.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="status-pill neutral" style="align-self:flex-start;">BONJOUR _amr._tcp • ZERO SDKs</span>
+            <h3>Instant Discovery &amp; Guest Invite QR</h3>
+            <p>Zero-config <code>_amr._tcp</code> Bonjour discovery, camera QR pairing, granular per-device locks (<code>DAC / DSP / Room EQ / Library</code>), and 1-tap LAN Guest Invite QR generation.</p>
+          </article>
+        </div>
+
+        <div class="ios-pwa-strip">
+          <span><strong>Android, Windows/Linux, macOS Browsers &amp; 4K Smart TVs?</strong> Every AMR Mac server also hosts the zero-install OLED Web/PWA remote directly on port <code>8080</code>.</span>
+          <span class="mono" style="font-size:11.5px;color:var(--amr-cyan);">iOS App Store + Web PWA :8080 Included</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         3. WHY APPLE MUSIC ON MACOS NEEDS AMR (SIGNAL CHAIN + DEEP FEATURES)
          ====================================================================== -->
     <section id="apple-music" aria-labelledby="am-heading">
       <div class="container">
@@ -406,60 +572,67 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         2. REAL SMARTPHONE & TABLET RETINA SCREENSHOTS
+         4. INTERACTIVE NATIVE iOS 26 & iPADOS 26 RETINA SCREENSHOT GALLERY
          ====================================================================== -->
     <section id="devices" aria-labelledby="devices-heading">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            <span>Real Production UI • Captured in English Locale</span>
+            <span>Native iOS 26 &amp; iPadOS 26 UI • Captured at 2× Retina Resolution</span>
           </div>
-          <h2 id="devices-heading" class="section-title">Smartphone &amp; Tablet — Pure OLED Precision.</h2>
+          <h2 id="devices-heading" class="section-title">Every Screen — Pure #000000 OLED Precision.</h2>
           <p class="section-desc">
-            Zero-install Progressive Web App served directly from your Mac on port <code>8080</code>. Switch views below or click either device to inspect at full Retina resolution.
+            Switch across 5 real production scenarios from <strong>AMR Client</strong> on iPhone &amp; iPad Pro (mirrored by the built-in <code>:8080</code> Web/PWA remote), or click either device to zoom in full Retina clarity.
           </p>
         </div>
 
         <div class="screens-toolbar">
           <div class="screens-tabs" role="tablist" aria-label="Interface Views">
-            <button type="button" class="screen-tab-btn active" data-scene-idx="0">01 • Player &amp; Library</button>
-            <button type="button" class="screen-tab-btn" data-scene-idx="1">02 • Signal Path &amp; FFT</button>
-            <button type="button" class="screen-tab-btn" data-scene-idx="2">03 • Sonic Bridge &amp; Booklet</button>
-            <button type="button" class="screen-tab-btn" data-scene-idx="3">04 • Mini-Player &amp; 4K StandBy</button>
+            <button type="button" class="screen-tab-btn active" role="tab" aria-selected="true" data-scene-idx="0">01 • Player &amp; Split-View</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-scene-idx="1">02 • Signal Path &amp; FFT</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-scene-idx="2">03 • AI &amp; Inline Booklet</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-scene-idx="3">04 • Mixes &amp; StandBy TV</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-scene-idx="4">05 • Room EQ &amp; System</button>
           </div>
-          <span id="real-scene-badge" class="screens-caption-pill">SCENARIO 01 • BIT-PERFECT PLAYER &amp; HI-RES LIBRARY</span>
+          <span id="real-scene-badge" class="screens-caption-pill">SCENARIO 01 • LIQUID GLASS NOW PLAYING &amp; IPAD SPLIT-VIEW</span>
         </div>
 
         <div class="real-devices-stage">
-          <!-- Real Smartphone Capture -->
+          <!-- Native iPhone Retina Capture -->
           <div class="device-card-col">
             <figure id="frame-phone-trigger" class="device-frame-phone" title="Click to zoom full Retina screenshot">
-              <img id="real-phone-img" src="./assets/screens/phone-now-playing.png" alt="AMR iPhone Now Playing 24-bit 192 kHz DR16" width="393" height="852">
+              <picture>
+                <source id="real-phone-source" srcset="./assets/screens/phone-now-playing.avif" type="image/avif">
+                <img id="real-phone-img" src="./assets/screens/phone-now-playing.png" alt="AMR Client on iPhone — Pure OLED Now Playing with 24-bit / 192 kHz Hi-Res ALAC, DR14 &amp; Liquid Glass" width="660" height="1434" loading="lazy">
+              </picture>
             </figure>
             <div class="device-caption">
-              <strong id="real-phone-title">iPhone — OLED Now Playing</strong>
-              <span id="real-phone-spec" class="mono">24-bit / 192 kHz • DR16</span>
+              <strong id="real-phone-title">iPhone — Liquid Glass Now Playing</strong>
+              <span id="real-phone-spec" class="mono">24-bit / 192 kHz • DR14 • 0.0 dBFS</span>
             </div>
           </div>
 
-          <!-- Real Tablet Split-View Capture -->
+          <!-- Native iPad Pro Split-View Capture -->
           <div class="device-card-col">
             <figure id="frame-tablet-trigger" class="device-frame-tablet" title="Click to zoom full Retina screenshot">
-              <img id="real-tablet-img" src="./assets/screens/tablet-library.png" alt="AMR iPad Split-View Now Playing and Hi-Res Library" width="1180" height="820">
+              <picture>
+                <source id="real-tablet-source" srcset="./assets/screens/tablet-library.avif" type="image/avif">
+                <img id="real-tablet-img" src="./assets/screens/tablet-library.png" alt="AMR Client on iPad Pro — Persistent 2-Column Split-View Player, Apple Music Catalog &amp; Hi-Res Library" width="1440" height="1080" loading="lazy">
+              </picture>
             </figure>
             <div class="device-caption">
-              <strong id="real-tablet-title">iPad — Split-View Player &amp; Hi-Res Library</strong>
-              <span id="real-tablet-spec" class="mono">96 kHz Bit-Perfect • 6 Showcase Albums</span>
+              <strong id="real-tablet-title">iPad Pro — 2-Column Split-View Console</strong>
+              <span id="real-tablet-spec" class="mono">Persistent Transport + 100M+ Catalog</span>
             </div>
           </div>
         </div>
 
         <div class="thumbs-strip" aria-label="Quick View Selector">
           <button type="button" class="thumb-meta-card active" data-scene-idx="0">
-            <div class="thumb-meta-k">01 • Transport &amp; Grid</div>
-            <div class="thumb-meta-t">Now Playing + Album Library</div>
-            <div class="thumb-meta-s">Live DR16 &amp; Bit-Perfect badges</div>
+            <div class="thumb-meta-k">01 • Liquid Glass</div>
+            <div class="thumb-meta-t">Now Playing + Split-View</div>
+            <div class="thumb-meta-s">2-column iPad &amp; Motion Covers</div>
           </button>
           <button type="button" class="thumb-meta-card" data-scene-idx="1">
             <div class="thumb-meta-k">02 • Roon-Style Inspector</div>
@@ -468,13 +641,18 @@
           </button>
           <button type="button" class="thumb-meta-card" data-scene-idx="2">
             <div class="thumb-meta-k">03 • ANE + PDFKit</div>
-            <div class="thumb-meta-t">512-D Sonic Bridge &amp; Booklet</div>
-            <div class="thumb-meta-s">Geodesic SLERP &amp; liner notes</div>
+            <div class="thumb-meta-t">AI Curator &amp; Inline Booklet</div>
+            <div class="thumb-meta-s">512-D SLERP &amp; studio liner notes</div>
           </button>
           <button type="button" class="thumb-meta-card" data-scene-idx="3">
             <div class="thumb-meta-k">04 • Living Room</div>
-            <div class="thumb-meta-t">Mobile Library &amp; StandBy RTA</div>
-            <div class="thumb-meta-s">60fps fullscreen spectrum bars</div>
+            <div class="thumb-meta-t">Listen Now &amp; StandBy RTA</div>
+            <div class="thumb-meta-s">60fps spectrum &amp; WLED Ambilight</div>
+          </button>
+          <button type="button" class="thumb-meta-card" data-scene-idx="4">
+            <div class="thumb-meta-k">05 • Hardware &amp; Locks</div>
+            <div class="thumb-meta-t">Room Mic EQ, Amp &amp; Auth</div>
+            <div class="thumb-meta-s">Bonjour, QR invite &amp; Demo Mode</div>
           </button>
         </div>
       </div>
@@ -908,16 +1086,16 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         5. CLEAN ARCHITECTURE & 6 CORE PILLARS
+         8. CLEAN ARCHITECTURE & 6 CORE PILLARS
          ====================================================================== -->
     <section id="architecture" aria-labelledby="arch-heading">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            <span>Native Swift Architecture</span>
+            <span>Native Swift Ecosystem Architecture</span>
           </div>
-          <h2 id="arch-heading" class="section-title">198 Swift Files. Lock-Free Audio Pipeline.</h2>
+          <h2 id="arch-heading" class="section-title">Pure-Swift macOS Server &amp; Swift 6 iOS Client.</h2>
           <p class="section-desc">
             Click any subsystem node below to inspect its Apple framework stack, threading model, and protocol.
           </p>
@@ -927,10 +1105,15 @@
           <div class="arch-lanes" role="group" aria-label="AMR 4-Stage Architecture">
             <div class="arch-lane">
               <div class="arch-lane-title">1 • Control &amp; AI</div>
+              <button type="button" class="arch-node-btn" data-arch-node="ios_client">
+                <span class="arch-node-tag"> APP STORE • SWIFT 6</span>
+                <span class="arch-node-name">AMR Client (iOS &amp; iPadOS)</span>
+                <span class="arch-node-desc">Liquid Glass, Live Activities &amp; Widgets</span>
+              </button>
               <button type="button" class="arch-node-btn" data-arch-node="pwa">
                 <span class="arch-node-tag">WS / HTTP :8080</span>
                 <span class="arch-node-name">OLED PWA &amp; QR Auth</span>
-                <span class="arch-node-desc">Per-device permissions &amp; Lock Screen</span>
+                <span class="arch-node-desc">Zero-install Android, Desktop &amp; 4K TV</span>
               </button>
               <button type="button" class="arch-node-btn" data-arch-node="ane">
                 <span class="arch-node-tag">NEURAL ENGINE</span>
@@ -1154,7 +1337,7 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         9. COMPACT COMPARISON MATRIX
+         10. COMPACT COMPARISON MATRIX
          ====================================================================== -->
     <section id="compare" aria-labelledby="compare-heading">
       <div class="container">
@@ -1163,7 +1346,7 @@
             <span class="eyebrow-dot"></span>
             <span>Ecosystem Comparison</span>
           </div>
-          <h2 id="compare-heading" class="section-title">AMR v3.0 vs Alternatives.</h2>
+          <h2 id="compare-heading" class="section-title">AMR Ecosystem vs Alternatives.</h2>
         </div>
 
         <div class="comparison-wrap">
@@ -1171,13 +1354,20 @@
             <thead>
               <tr>
                 <th scope="col">Capability</th>
-                <th scope="col" class="col-amr">AMR v3.0</th>
+                <th scope="col" class="col-amr">AMR v3.0 + iOS</th>
                 <th scope="col">AirPlay 2</th>
                 <th scope="col">iTunes Remote</th>
                 <th scope="col">Roon</th>
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><strong>Native iOS &amp; iPadOS App + Live Activities &amp; Widgets</strong></td>
+                <td class="col-amr cmp-yes">✓ Free App Store + Web PWA</td>
+                <td class="cmp-no">✕ System Sheet Only</td>
+                <td class="cmp-partial">Legacy 2010s UI (No Stream)</td>
+                <td class="cmp-yes">✓ Roon Remote (Paid Core)</td>
+              </tr>
               <tr>
                 <td><strong>100M+ Apple Music Catalog, Mixes &amp; Radio</strong></td>
                 <td class="col-amr cmp-yes">✓ Native MusicKit + IPC</td>
@@ -1215,7 +1405,7 @@
               </tr>
               <tr>
                 <td><strong>iPhone Mic 64-Bit Harman Room Auto-PEQ</strong></td>
-                <td class="col-amr cmp-yes">✓ Built-In Calibration</td>
+                <td class="col-amr cmp-yes">✓ Native vDSP + UMIK-1</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-partial">Manual REW Import</td>
@@ -1229,7 +1419,7 @@
               </tr>
               <tr>
                 <td><strong>External Amp TCP + <code>iTunNORM</code> Crest SoundCheck</strong></td>
-                <td class="col-amr cmp-yes">✓ 5 Hi-Fi Amp Brands</td>
+                <td class="col-amr cmp-yes">✓ 5 Brands + iOS Vol +/-</td>
                 <td class="cmp-no">✕ Software Gain</td>
                 <td class="cmp-no">✕ Software Gain</td>
                 <td class="cmp-partial">Select Partner Amps</td>
@@ -1257,14 +1447,14 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         10. COMPOSER-CODENAMED ENGINEERING ROADMAP (v3.0 -> v4.0)
+         11. COMPOSER-CODENAMED ENGINEERING ROADMAP (v3.0 -> v4.0)
          ====================================================================== -->
     <section id="roadmap" aria-labelledby="roadmap-heading">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot cyan"></span>
-            <span>Open Engineering Roadmap • v3.0 "Wagner" → v4.0 "Rachmaninoff"</span>
+            <span>Open Engineering Roadmap • v3.0 "Wagner" + iOS v1.0 → v4.0 "Rachmaninoff"</span>
           </div>
           <h2 id="roadmap-heading" class="section-title">Relentless Pure-Swift Audio Engineering.</h2>
           <p class="section-desc">
@@ -1275,14 +1465,14 @@
         <div class="roadmap-grid">
           <article class="roadmap-card released">
             <div class="roadmap-head">
-              <span class="status-pill green">v3.0 • RELEASED NOW</span>
-              <span class="mono" style="font-size:11px;color:var(--amr-green);">"WAGNER"</span>
+              <span class="status-pill green">MAC v3.0 + iOS v1.0 • LIVE</span>
+              <span class="mono" style="font-size:11px;color:var(--amr-green);">"WAGNER" + APP STORE</span>
             </div>
-            <h3>Hybrid 64-Bit DSP &amp; Sonic Bridge</h3>
+            <h3>64-Bit Hybrid DSP &amp; Native iOS / iPadOS</h3>
             <ul class="roadmap-list">
+              <li>• <strong>Native <code>AMR Client</code> on App Store</strong> (<code>Liquid Glass</code>, Live Activities, Widgets &amp; Demo)</li>
               <li>• <strong>7EC DSD256 DoP &amp; 768k NOS</strong> (<code>AMX FP64</code> + <code>Metal df64</code> + <code>LNS15</code>)</li>
-              <li>• <strong>iPhone Mic Room Auto-PEQ</strong> &amp; Pre-DSP <code>C1</code> De-Clipper / Weiss De-Esser</li>
-              <li>• <strong>512-D SLERP Sonic Bridge</strong>, <code>0.5s</code> Cloud Staging &amp; iCloud Sync</li>
+              <li>• <strong>Live Mic Room Auto-PEQ</strong>, <code>C1</code> De-Clipper &amp; <strong>512-D Sonic Bridge</strong></li>
             </ul>
           </article>
 
@@ -1343,11 +1533,11 @@
               <span class="status-pill cyan">v3.8 – v4.0 • HORIZON</span>
               <span class="mono" style="font-size:11px;color:var(--amr-cyan);">"MAHLER / RACHMANINOFF"</span>
             </div>
-            <h3>Convolution FIR, AutoEQ &amp; Native iOS</h3>
+            <h3>Convolution FIR, AutoEQ &amp; watchOS / tvOS</h3>
             <ul class="roadmap-list">
               <li>• <strong>65k-Tap REW Convolution FIR</strong> (<code>.wav</code>) + <strong>AutoEQ</strong> (4,000+ headphone profiles)</li>
               <li>• <strong>0.1 LUFS Blind A/B &amp; ABX Comparator</strong> + ballistic McIntosh/Nagra VU meters</li>
-              <li>• <strong>Native SwiftUI Client</strong> for iOS Live Activities, iPadOS &amp; watchOS Digital Crown</li>
+              <li>• <strong>Native watchOS Digital Crown</strong>, <strong>tvOS 4K</strong> &amp; <strong>CarPlay</strong> companions</li>
             </ul>
           </article>
         </div>
@@ -1357,32 +1547,33 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         7. DOWNLOAD & SCANNABLE QR HUB
+         12. DUAL-PLATFORM DOWNLOAD & SCANNABLE QR HUB
          ====================================================================== -->
     <section id="download" aria-labelledby="download-heading">
       <div class="container">
         <div class="section-head centered">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            <span>Download &amp; QR</span>
+            <span>macOS 14+ Server + iOS &amp; iPadOS App Store • $0 Free &amp; Open Source</span>
           </div>
           <h2 id="download-heading" class="section-title">Ready in 60 Seconds.</h2>
         </div>
 
-        <div class="download-grid">
+        <div class="download-platforms-grid">
+          <!-- Card 1: macOS Server -->
           <div class="download-card">
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                <span class="status-pill green">APPLE NOTARIZED • UNIVERSAL 2</span>
-                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">macOS 14.0+ • arm64 + x86_64</span>
+                <span class="status-pill crimson">1 • MACOS HI-FI SERVER</span>
+                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">macOS 14.0+ • Universal 2</span>
               </div>
-              <h3 style="margin-top:12px;font-size:24px;font-weight:800;">AMR — Audio &amp; Music Remote v3.0.0</h3>
-              <p style="margin-top:4px;font-size:14px;color:var(--text-secondary);">
-                Apple Developer ID signed &amp; notarized Menu Bar server with CoreAudio HAL, 64-bit SDM/NOS DSP, Zero-Keychain AES-256-GCM vault, and OLED Web remote.
+              <h3 style="margin-top:12px;font-size:23px;font-weight:800;">AMR Server v3.0.0 "Wagner"</h3>
+              <p style="margin-top:4px;font-size:13.5px;color:var(--text-secondary);">
+                Apple Developer ID signed &amp; notarized Menu Bar server with auto <code>44.1–192 kHz</code> DAC sync, 64-bit <code>DSD256 / 768k NOS</code> DSP, Zero-Keychain vault, and built-in <code>:8080</code> Web remote.
               </p>
-              <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary">↓ Download Universal .dmg</a>
-                <a href="https://github.com/1orgar/amr/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">All Releases &amp; SHA-256</a>
+                <a href="https://github.com/1orgar/amr/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Releases &amp; SHA-256</a>
               </div>
             </div>
 
@@ -1390,53 +1581,110 @@
               <div class="install-step">
                 <div class="install-step-num">01</div>
                 <h4>Install .app</h4>
-                <p>Open the OLED <code>.dmg</code> and drag <code>Audio &amp; Music Remote.app</code> to <code>/Applications</code>.</p>
+                <p>Drag <code>Audio &amp; Music Remote.app</code> into <code>/Applications</code>.</p>
               </div>
               <div class="install-step">
                 <div class="install-step-num">02</div>
-                <h4>Headless Ready</h4>
-                <p>Approve one-time macOS prompts and pick your USB DAC, I²S DDC, or BluOS node.</p>
+                <h4>Pick Your DAC</h4>
+                <p>Select your USB DAC, I²S DDC, TCP Amp, or BluOS streamer.</p>
               </div>
               <div class="install-step">
                 <div class="install-step-num">03</div>
-                <h4>Scan Menu QR</h4>
-                <p>Open the OLED remote on iPhone, iPad, or 4K TV.</p>
+                <h4>Auto-Pair LAN</h4>
+                <p>Advertises <code>_amr._tcp</code> Bonjour &amp; QR invite immediately.</p>
               </div>
             </div>
 
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <span class="mono" style="font-size:10.5px;color:var(--text-muted);">INSTALL VIA HOMEBREW CASK</span>
+                <span class="mono" style="font-size:10.5px;color:var(--text-muted);">HOMEBREW CASK</span>
                 <button type="button" class="copy-chip-btn" data-copy-text="brew tap 1orgar/tap && { brew trust 1orgar/tap 2>/dev/null || true; } && brew install --cask 1orgar/tap/amr">Copy</button>
               </div>
               <pre class="terminal-block">brew tap 1orgar/tap &amp;&amp; brew install --cask 1orgar/tap/amr</pre>
-            </div>
 
-            <div style="margin-top:12px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <span class="mono" style="font-size:10.5px;color:var(--text-muted);">OR BUILD FROM SOURCE</span>
-                <button type="button" class="copy-chip-btn" data-copy-text="git clone https://github.com/1orgar/amr.git && cd amr && ./build_universal_dmg.sh">Copy</button>
+              <div style="margin-top:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="mono" style="font-size:10.5px;color:var(--text-muted);">BUILD MAC SERVER FROM SOURCE</span>
+                  <button type="button" class="copy-chip-btn" data-copy-text="git clone https://github.com/1orgar/amr.git && cd amr && ./build_universal_dmg.sh">Copy</button>
+                </div>
+                <pre class="terminal-block">git clone https://github.com/1orgar/amr.git &amp;&amp; cd amr &amp;&amp; ./build_universal_dmg.sh</pre>
               </div>
-              <pre class="terminal-block">git clone https://github.com/1orgar/amr.git &amp;&amp; cd amr &amp;&amp; ./build_universal_dmg.sh</pre>
             </div>
           </div>
 
-          <div class="qr-showcase-card" aria-label="Scannable QR Code">
-            <div class="qr-tabs" role="tablist">
-              <button type="button" class="qr-tab-btn active" data-qr-target="release">Latest DMG</button>
-              <button type="button" class="qr-tab-btn" data-qr-target="repo">GitHub Repo</button>
+          <!-- Card 2: Native iPhone & iPad App Store Client -->
+          <div class="download-card ios-featured">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <span class="status-pill green">2 • NATIVE IPHONE &amp; IPAD APP</span>
+                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">iOS 26+ &amp; iPadOS 26+ • Swift 6</span>
+              </div>
+              <h3 style="margin-top:12px;font-size:23px;font-weight:800;">AMR Client v1.0 on the App Store</h3>
+              <p style="margin-top:4px;font-size:13.5px;color:var(--text-secondary);">
+                Pure OLED &amp; Liquid Glass companion with Lock Screen Live Activities, Control Center widgets, Siri Shortcuts, live mic Room Auto-PEQ, physical <code>+/-</code> volume bridge &amp; Offline Demo Mode.
+              </p>
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-appstore">
+                  <svg class="btn-appstore-icon" viewBox="0 0 170 170" aria-hidden="true">
+                    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.81-11.77-14.34-5.03-7.81-9.16-16.86-12.41-27.14-3.47-11.17-5.2-21.99-5.2-32.47 0-12.01 3.01-22.39 9.04-31.12 4.74-6.91 10.67-12.36 17.78-16.35 7.11-3.99 14.79-6.06 23.04-6.21 4.58 0 10.59 1.42 18.04 4.24 7.45 2.83 12.24 4.28 14.38 4.35 1.58 0 6.91-1.69 15.99-5.06 8.58-3.07 15.83-4.35 21.75-3.83 16.07 1.3 28.14 7.63 36.22 19-14.39 8.73-21.42 20.95-21.1 36.65.31 12.22 4.87 22.38 13.68 30.48 4.07 3.86 8.95 6.84 14.64 8.94-1.17 3.41-2.47 6.72-3.9 9.94zM119.22 31.01c0 9.57-3.5 18.5-10.48 26.77-8.41 9.83-18.61 15.51-29.73 14.6-.14-1.15-.22-2.37-.22-3.66 0-9.19 4-19.02 11.1-27.08 3.54-4.06 8.04-7.44 13.5-10.14 5.45-2.66 10.62-4.13 15.5-4.4.22 1.31.33 2.61.33 3.91z"/>
+                  </svg>
+                  <span class="btn-appstore-stack">
+                    <span class="btn-appstore-kicker">Download on the</span>
+                    <span class="btn-appstore-main">App Store</span>
+                  </span>
+                </a>
+                <button type="button" class="btn btn-secondary" data-open-qr-modal="appstore">▣ App Store QR</button>
+              </div>
             </div>
 
-            <div class="qr-large-stage">
-              <img id="qr-hub-img" src="./assets/qr-download.svg" alt="Scannable QR code for AMR release" width="186" height="186">
+            <div class="install-steps">
+              <div class="install-step">
+                <div class="install-step-num">01</div>
+                <h4>Get on App Store</h4>
+                <p>100% free download with zero ads, zero tracking &amp; zero subscriptions.</p>
+              </div>
+              <div class="install-step">
+                <div class="install-step-num">02</div>
+                <h4>Demo or Pair</h4>
+                <p>Try <em>Offline Demo Mode</em> instantly or auto-discover your Mac via Bonjour.</p>
+              </div>
+              <div class="install-step">
+                <div class="install-step-num">03</div>
+                <h4>Pin Widgets</h4>
+                <p>Add Lock Screen Live Activities, Control Center toggles &amp; Siri Shortcuts.</p>
+              </div>
             </div>
 
             <div>
-              <div id="qr-hub-url" class="mono" style="font-size:11.5px;font-weight:700;color:var(--amr-cyan);">github.com/1orgar/amr/releases/latest</div>
-              <p id="qr-hub-caption" style="margin-top:4px;font-size:12.5px;color:var(--text-secondary);max-width:260px;">
-                Scan with iPhone or iPad camera to open the latest Universal macOS release.
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="mono" style="font-size:10.5px;color:var(--text-muted);">OPEN-SOURCE SWIFT 6 CLIENT REPO</span>
+                <button type="button" class="copy-chip-btn" data-copy-text="git clone https://github.com/1orgar/amr-client-ios.git">Copy</button>
+              </div>
+              <pre class="terminal-block">git clone https://github.com/1orgar/amr-client-ios.git</pre>
+
+              <p style="margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
+                <strong>Using Android, Desktop, or 4K Smart TV?</strong> Open <code>http://&lt;your-mac&gt;.local:8080</code> in any browser for the built-in zero-install OLED Web/PWA remote.
               </p>
             </div>
+          </div>
+        </div>
+
+        <!-- Scannable Multi-Target QR Hub -->
+        <div class="qr-hub-banner" aria-label="Scannable QR Code Hub">
+          <div>
+            <div class="qr-tabs" role="tablist" aria-label="QR Code Destination">
+              <button type="button" class="qr-tab-btn active" data-qr-target="appstore"> iOS &amp; iPadOS App Store</button>
+              <button type="button" class="qr-tab-btn" data-qr-target="release">macOS Universal .dmg</button>
+              <button type="button" class="qr-tab-btn" data-qr-target="repo">GitHub Source</button>
+            </div>
+            <div id="qr-hub-url" class="mono" style="margin-top:14px;font-size:12.5px;font-weight:700;color:var(--amr-green);">apps.apple.com/us/app/amr-client/id6841681458</div>
+            <p id="qr-hub-caption" style="margin-top:6px;font-size:13.5px;color:var(--text-secondary);max-width:560px;">
+              Scan with your iPhone or iPad camera to download AMR Client free on the Apple App Store (includes Offline Demo Mode).
+            </p>
+          </div>
+
+          <div class="qr-large-stage">
+            <img id="qr-hub-img" src="./assets/qr-appstore.svg" alt="Scannable QR code for AMR Client on the App Store" width="156" height="156">
           </div>
         </div>
       </div>
@@ -1445,14 +1693,14 @@
     <div class="section-divider"></div>
 
     <!-- ======================================================================
-         12. EXPANDED APPLE MUSIC & AUDIOPHILE TECHNICAL FAQ
+         13. EXPANDED APPLE MUSIC & AUDIOPHILE TECHNICAL FAQ
          ====================================================================== -->
     <section id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-head centered">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot crimson"></span>
-            <span>Apple Music &amp; CoreAudio Engineering FAQ</span>
+            <span>Apple Music, CoreAudio &amp; Native iOS Engineering FAQ</span>
           </div>
           <h2 id="faq-heading" class="section-title">Technical FAQ.</h2>
         </div>
@@ -1464,7 +1712,17 @@
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              macOS locks CoreAudio to a single static sample rate in <code>Audio MIDI Setup</code>, AirPlay 2 frequently transcodes Apple Music streams to <code>256 kbps AAC</code> or caps resolution at <code>48 kHz</code>, and Apple's legacy <em>iTunes Remote</em> app cannot search the 100M+ Apple Music catalog, launch Personal Stations, or inspect sample rates. AMR plays Apple Music directly on your Mac wired to your DAC (or relays <code>24/192</code> WAV to BluOS/DLNA) while giving every phone, tablet, and 4K TV a sub-15ms full-catalog OLED controller.
+              macOS locks CoreAudio to a single static sample rate in <code>Audio MIDI Setup</code>, AirPlay 2 frequently transcodes Apple Music streams to <code>256 kbps AAC</code> or caps resolution at <code>48 kHz</code>, and Apple's legacy <em>iTunes Remote</em> app cannot search the 100M+ Apple Music catalog, launch Personal Stations, or inspect sample rates. AMR plays Apple Music directly on your Mac wired to your DAC (or relays <code>24/192</code> WAV to BluOS/DLNA) while pairing with the native <strong>AMR Client</strong> on iPhone &amp; iPad or any <code>:8080</code> Web/PWA controller.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Should I install AMR Client from the App Store or use the built-in Web/PWA remote?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              On iPhone and iPad (<code>iOS 26+ / iPadOS 26+</code>), the free native <strong>AMR Client</strong> on the App Store delivers the deepest integration: Liquid Glass &amp; 2-column iPad Split-View, Lock Screen &amp; Dynamic Island <strong>Live Activities</strong>, Home Screen &amp; Control Center widgets, Siri Shortcuts, physical <code>+/-</code> volume button amplifier control, native <code>vDSP</code> microphone Room Auto-PEQ (including USB-C <code>UMIK-1</code>), <code>_amr._tcp</code> Bonjour auto-discovery, and an <strong>Interactive Offline Demo Mode</strong>. Meanwhile, the built-in port <code>8080</code> Web/PWA remote works with zero install on Android, Windows/Linux/macOS browsers, older iOS devices, and 4K Smart TVs.
             </div>
           </details>
 
@@ -1556,15 +1814,17 @@
     <div class="container footer-grid">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="./assets/icon-pwa.svg" alt="AMR" width="26" height="26" style="border-radius:6px;">
-        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — Audio &amp; Music Remote v3.0 • Built for Apple Music on macOS • MIT Open Source</span>
+        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — macOS v3.0 + iOS &amp; iPadOS v1.0 • Built for Apple Music • MIT Open Source</span>
       </div>
 
       <nav class="footer-links" aria-label="Footer Links">
-        <a href="#apple-music">For Apple Music</a>
+        <a href="#ios-app">iOS &amp; iPadOS</a>
+        <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="#apple-music">macOS Server</a>
         <a href="#roadmap">Roadmap</a>
         <a href="/privacy">Privacy Policy</a>
-        <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/1orgar/amr/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/1orgar/amr" target="_blank" rel="noopener noreferrer">macOS GitHub</a>
+        <a href="https://github.com/1orgar/amr-client-ios" target="_blank" rel="noopener noreferrer">iOS GitHub</a>
         <a href="./llms.txt">llms.txt</a>
         <a href="./llms-full.txt">llms-full.txt</a>
         <a href="./sitemap.xml">Sitemap</a>
@@ -1572,18 +1832,22 @@
     </div>
   </footer>
 
-  <!-- QR Modal -->
+  <!-- Dual-Platform QR Modal -->
   <div id="qr-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
     <div class="qr-modal-card">
       <div class="qr-modal-head">
-        <strong id="qr-modal-title" style="font-size:15px;">Download AMR for macOS</strong>
+        <strong id="qr-modal-title" style="font-size:15px;">AMR Client — iOS &amp; iPadOS</strong>
         <button type="button" id="qr-modal-close" class="qr-modal-close" aria-label="Close">&times;</button>
       </div>
-      <div class="qr-large-stage" style="margin:0 auto 14px;">
-        <img src="./assets/qr-download.svg" alt="QR Code for AMR Release" width="186" height="186">
+      <div class="qr-tabs" style="margin-bottom:14px;" role="tablist" aria-label="Select Platform QR">
+        <button type="button" class="qr-tab-btn active" data-modal-qr-tab="appstore"> iPhone &amp; iPad</button>
+        <button type="button" class="qr-tab-btn" data-modal-qr-tab="dmg">macOS .dmg</button>
       </div>
-      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">Scan to open <code>github.com/1orgar/amr/releases/latest</code></p>
-      <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary" style="width:100%;">↓ Download Universal .dmg</a>
+      <div class="qr-large-stage" style="margin:0 auto 14px;">
+        <img id="qr-modal-img" src="./assets/qr-appstore.svg" alt="QR Code for AMR Client on the Apple App Store" width="186" height="186">
+      </div>
+      <p id="qr-modal-caption" style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">Scan with iPhone or iPad camera to open AMR Client on the Apple App Store.</p>
+      <a id="qr-modal-cta" href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;"> Open on the App Store</a>
     </div>
   </div>
 

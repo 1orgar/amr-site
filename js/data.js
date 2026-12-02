@@ -433,6 +433,14 @@ window.AMR_DATA = {
   },
 
   archNodes: {
+    ios_client: {
+      title: "AMR Client for iOS & iPadOS (App Store v1.0)",
+      summary: "100% pure Swift 6 native client on the Apple App Store with iOS 26 Liquid Glass, persistent iPad Split-View, Lock Screen & Dynamic Island Live Activities, Control Center & Home Screen widgets, Siri Shortcuts, hardware +/- volume bridge, live vDSP mic Room Auto-PEQ, PDFKit booklets, and Offline Demo Mode.",
+      framework: "Swift 6 • SwiftUI • ActivityKit • WidgetKit",
+      threading: "Async WebSocket + NWBrowser Bonjour",
+      latency: "< 15 ms IPC • 60 FPS OLED",
+      protocol: "_amr._tcp • WS :8080 • AppIntents"
+    },
     pwa: {
       title: "Zero-Install OLED PWA & Per-Device Auth",
       summary: "Persistent WebSocket remote for iPhone, iPad, Android, Desktop & 4K Smart TVs with triple-stored device UID (Cookie + localStorage + CacheStorage), per-device Lock Screen MediaSession toggles, and camera QR invites.",

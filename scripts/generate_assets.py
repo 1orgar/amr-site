@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
 """
-Generates verified vector QR codes (via macOS CoreImage CIQRCodeGenerator),
+Generates verified vector QR codes (via macOS CoreImage CIQRCodeGenerator + Vision barcode check),
 copies official AMR brand icons, creates 5 procedural audiophile album covers,
+renders optimized 2x Retina native iOS & iPadOS screenshots (.avif + .png fallback),
 and renders the 1200x630 Open Graph social card (SVG + raster PNG).
 """
 
-import os
 import shutil
 import subprocess
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
 AMR_ROOT = SITE_ROOT.parent / "amr"
+AMR_CLIENT_ROOT = SITE_ROOT.parent / "amr-client"
 ASSETS_DIR = SITE_ROOT / "assets"
 COVERS_DIR = ASSETS_DIR / "covers"
+SCREENS_DIR = ASSETS_DIR / "screens"
+
+APP_STORE_URL = "https://apps.apple.com/us/app/amr-client/id6841681458"
 
 
 def copy_official_icons() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
+    SCREENS_DIR.mkdir(parents=True, exist_ok=True)
 
     copies = [
         (AMR_ROOT / "SharedAssets" / "AppIconMac.svg", ASSETS_DIR / "icon-mac.svg"),
@@ -34,13 +39,15 @@ def copy_official_icons() -> None:
 
 
 def generate_qr_svgs() -> None:
-    """Use Apple CoreImage CIQRCodeGenerator via swift to extract exact QR bit matrices and emit crisp SVGs."""
+    """Use Apple CoreImage CIQRCodeGenerator + Vision VNDetectBarcodesRequest to emit & verify crisp SVGs."""
     swift_code = r'''
-import Foundation
-import CoreImage
+import AppKit
 import CoreGraphics
+import CoreImage
+import Foundation
+import Vision
 
-func makeQRSVG(payload: String, outPath: String, accentHex: String) throws {
+func makeAndVerifyQRSVG(payload: String, outPath: String) throws {
     guard let data = payload.data(using: .utf8),
           let filter = CIFilter(name: "CIQRCodeGenerator") else {
         throw NSError(domain: "QR", code: 1)
@@ -91,33 +98,66 @@ func makeQRSVG(payload: String, outPath: String, accentHex: String) throws {
 </svg>
 """
     try svg.write(toFile: outPath, atomically: true, encoding: .utf8)
+
+    // Rasterize the written SVG and verify via Vision VNDetectBarcodesRequest
+    let svgData = try Data(contentsOf: URL(fileURLWithPath: outPath))
+    guard let nsImg = NSImage(data: svgData),
+          let rep = NSBitmapImageRep(
+              bitmapDataPlanes: nil,
+              pixelsWide: 600,
+              pixelsHigh: 600,
+              bitsPerSample: 8,
+              samplesPerPixel: 4,
+              hasAlpha: true,
+              isPlanar: false,
+              colorSpaceName: .deviceRGB,
+              bytesPerRow: 0,
+              bitsPerPixel: 0
+          ) else {
+        throw NSError(domain: "QRVerify", code: 3)
+    }
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    NSColor.white.setFill()
+    NSRect(x: 0, y: 0, width: 600, height: 600).fill()
+    nsImg.draw(in: NSRect(x: 0, y: 0, width: 600, height: 600))
+    NSGraphicsContext.restoreGraphicsState()
+
+    guard let cgImg = rep.cgImage else {
+        throw NSError(domain: "QRVerify", code: 4)
+    }
+    let req = VNDetectBarcodesRequest()
+    req.symbologies = [.qr]
+    let handler = VNImageRequestHandler(cgImage: cgImg, options: [:])
+    try handler.perform([req])
+    let decoded = req.results?.first?.payloadStringValue ?? ""
+    guard decoded == payload else {
+        fputs("QR verification mismatch for \(outPath): expected '\(payload)', got '\(decoded)'\n", stderr)
+        exit(10)
+    }
 }
 
 let args = CommandLine.arguments
-try makeQRSVG(payload: args[1], outPath: args[2], accentHex: "#FA2D48")
-try makeQRSVG(payload: args[3], outPath: args[4], accentHex: "#FFFFFF")
-try makeQRSVG(payload: args[5], outPath: args[6], accentHex: "#30D158")
+var idx = 1
+while idx + 1 < args.count {
+    try makeAndVerifyQRSVG(payload: args[idx], outPath: args[idx + 1])
+    idx += 2
+}
 '''
-    qr_download = str(ASSETS_DIR / "qr-download.svg")
-    qr_github = str(ASSETS_DIR / "qr-github.svg")
-    qr_invite = str(ASSETS_DIR / "qr-invite-demo.svg")
+    qr_pairs = [
+        (APP_STORE_URL, str(ASSETS_DIR / "qr-appstore.svg")),
+        ("https://github.com/1orgar/amr/releases/latest", str(ASSETS_DIR / "qr-download.svg")),
+        ("https://github.com/1orgar/amr", str(ASSETS_DIR / "qr-github.svg")),
+        ("http://mac-studio.local:8080/?invite=amr-v3-demo", str(ASSETS_DIR / "qr-invite-demo.svg")),
+    ]
+    flat_args = [item for pair in qr_pairs for item in pair]
 
     subprocess.run(
-        [
-            "xcrun",
-            "swift",
-            "-",
-            "https://github.com/1orgar/amr/releases/latest",
-            qr_download,
-            "https://github.com/1orgar/amr",
-            qr_github,
-            "http://mac-studio.local:8080/?invite=amr-v3-demo",
-            qr_invite,
-        ],
+        ["xcrun", "swift", "-", *flat_args],
         input=swift_code.encode("utf-8"),
         check=True,
     )
-    print("[ok] Generated verified CoreImage QR SVGs (qr-download.svg, qr-github.svg, qr-invite-demo.svg)")
+    print("[ok] Generated & Vision-verified CoreImage QR SVGs (qr-appstore.svg, qr-download.svg, qr-github.svg, qr-invite-demo.svg)")
 
 
 def generate_demo_covers() -> None:
@@ -313,39 +353,39 @@ def generate_og_cover() -> None:
     </g>
 
     <!-- Eyebrow Pill -->
-    <rect x="86" y="16" width="352" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <rect x="86" y="16" width="446" height="36" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
     <circle cx="106" cy="34" r="5" fill="#30d158"/>
-    <text x="120" y="39" fill="#e5e5ea" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.2">AMR — AUDIO &amp; MUSIC REMOTE</text>
+    <text x="120" y="39" fill="#f2f2f7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1.1">MACOS SERVER + iOS &amp; iPADOS APP STORE</text>
 
     <!-- Main Headline -->
     <text x="0" y="142" fill="url(#brandGrad)" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">Bit-Perfect &amp; DSP</text>
     <text x="0" y="202" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">for Apple Music</text>
 
-    <text x="0" y="252" fill="#d4d4d8" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="20" font-weight="500">Your Mac’s music and audio, controlled from anywhere.</text>
-    <text x="0" y="290" fill="#8e8e96" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="18" font-weight="400">Auto 44.1–192 kHz DAC sync • DSD256 DoP &amp; 768 kHz NOS • Room Auto-PEQ</text>
+    <text x="0" y="252" fill="#e5e5ea" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="19" font-weight="600">macOS 14+ Hi-Fi Server  •  Native iPhone &amp; iPad App on the App Store</text>
+    <text x="0" y="288" fill="#8e8e96" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="16" font-weight="400">Auto 44.1–192 kHz DAC sync • DSD256 &amp; 768k NOS • Liquid Glass &amp; Live Activities</text>
 
     <!-- Spec Pills -->
-    <g transform="translate(0, 342)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">
-      <rect x="0" y="0" width="166" height="38" rx="10" fill="rgba(48,209,88,0.13)" stroke="rgba(48,209,88,0.45)"/>
-      <text x="83" y="24" text-anchor="middle" fill="#30d158">0.0 dBFS BIT-PERFECT</text>
+    <g transform="translate(0, 342)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">
+      <rect x="0" y="0" width="184" height="38" rx="10" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.34)"/>
+      <text x="92" y="24" text-anchor="middle" fill="#ffffff"> APP STORE • iOS 26</text>
 
-      <rect x="178" y="0" width="172" height="38" rx="10" fill="rgba(250,45,72,0.14)" stroke="rgba(250,45,72,0.45)"/>
-      <text x="264" y="24" text-anchor="middle" fill="#ff4560">DSD256 • RADIX-4 7EC</text>
+      <rect x="196" y="0" width="168" height="38" rx="10" fill="rgba(48,209,88,0.13)" stroke="rgba(48,209,88,0.45)"/>
+      <text x="280" y="24" text-anchor="middle" fill="#30d158">0.0 dBFS BIT-PERFECT</text>
 
-      <rect x="362" y="0" width="174" height="38" rx="10" fill="rgba(100,210,255,0.12)" stroke="rgba(100,210,255,0.4)"/>
-      <text x="449" y="24" text-anchor="middle" fill="#70d7ff">-165 dBFS LNS15 NOS</text>
+      <rect x="376" y="0" width="174" height="38" rx="10" fill="rgba(250,45,72,0.14)" stroke="rgba(250,45,72,0.45)"/>
+      <text x="463" y="24" text-anchor="middle" fill="#ff4560">DSD256 • RADIX-4 7EC</text>
 
-      <rect x="0" y="50" width="188" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
-      <text x="94" y="74" text-anchor="middle" fill="#ffffff">BLUOS &amp; DLNA 24/192</text>
+      <rect x="0" y="50" width="178" height="38" rx="10" fill="rgba(100,210,255,0.12)" stroke="rgba(100,210,255,0.4)"/>
+      <text x="89" y="74" text-anchor="middle" fill="#70d7ff">-168 dBFS LNS15 NOS</text>
 
-      <rect x="200" y="50" width="168" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
-      <text x="284" y="74" text-anchor="middle" fill="#ffffff">AMP TCP SOUNDCHECK</text>
+      <rect x="190" y="50" width="188" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+      <text x="284" y="74" text-anchor="middle" fill="#ffffff">LIVE MIC ROOM AUTO-EQ</text>
 
-      <rect x="380" y="50" width="156" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
-      <text x="458" y="74" text-anchor="middle" fill="#ffffff">WLED DRGB :21324</text>
+      <rect x="390" y="50" width="160" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+      <text x="470" y="74" text-anchor="middle" fill="#ffffff">AMP TCP &amp; BLUOS</text>
     </g>
 
-    <text x="0" y="486" fill="#636369" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1">github.com/1orgar/amr  •  macOS 14.0+ Universal (Apple Silicon &amp; Intel)  •  MIT License</text>
+    <text x="0" y="486" fill="#7c7c84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" letter-spacing="0.7">amraudio.app  •  AMR Client on App Store  •  macOS Universal .dmg  •  MIT Free</text>
   </g>
 
   <!-- Right Column: Signal Path Inspector Mock Card -->
@@ -378,9 +418,9 @@ def generate_og_cover() -> None:
     <!-- Node 3 -->
     <rect x="24" y="292" width="372" height="78" rx="14" fill="#17171c" stroke="#2a2a31"/>
     <circle cx="46" cy="318" r="5" fill="#70d7ff"/>
-    <text x="62" y="322" fill="#8e8e95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">HARDWARE DAC &amp; AMP TCP</text>
+    <text x="62" y="322" fill="#8e8e95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">AMR CLIENT • DAC &amp; AMP TCP</text>
     <text x="376" y="322" text-anchor="end" fill="#70d7ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">11.29 MHz</text>
-    <text x="62" y="350" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="15" font-weight="600">USB Reference DAC + Rotel TCP :9590</text>
+    <text x="62" y="350" fill="#ffffff" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="15" font-weight="600">iPhone &amp; iPad Remote + Rotel TCP :9590</text>
 
     <!-- Mini RTA Bars -->
     <g transform="translate(24, 390)">
@@ -466,8 +506,121 @@ try pngData.write(to: URL(fileURLWithPath: pngPath))
     print(f"[ok] Rendered social card {og_png.relative_to(SITE_ROOT)} (1200x630 PNG)")
 
 
+def generate_retina_screens() -> None:
+    """Resize native iOS 26 & iPadOS 26 publish screenshots into 2x Retina .avif + .png assets."""
+    pub_iphone = AMR_CLIENT_ROOT / "publish" / "iphone" / "EN"
+    pub_ipad = AMR_CLIENT_ROOT / "publish" / "ipad" / "EN"
+    if not pub_iphone.exists() or not pub_ipad.exists():
+        print("[skip] amr-client/publish not found; keeping existing assets/screens")
+        return
+
+    jobs = [
+        # PR Hero banners for #ios-app
+        (pub_iphone / "00_PR_Hero.png", "pr-hero-iphone", 720, 1564),
+        (pub_ipad / "00_PR_Hero.png", "pr-hero-ipad", 1480, 1110),
+        # 5 Interactive Retina Device Gallery pairs (#devices)
+        (pub_iphone / "01_NowPlaying.png", "phone-now-playing", 660, 1434),
+        (pub_ipad / "01_SplitHome.png", "tablet-library", 1440, 1080),
+        (pub_iphone / "02_SignalPath.png", "phone-signal-path", 660, 1434),
+        (pub_ipad / "03_SignalPath.png", "tablet-signal-path", 1440, 1080),
+        (pub_iphone / "04_AICurator.png", "phone-sonic-bridge", 660, 1434),
+        (pub_ipad / "04_InlineBooklet.png", "tablet-booklet", 1440, 1080),
+        (pub_iphone / "03_Home.png", "phone-library", 660, 1434),
+        (pub_ipad / "02_StandBy_TV_Mode.png", "tablet-standby-rta", 1440, 1080),
+        (pub_iphone / "08_System.png", "phone-system", 660, 1434),
+        (pub_ipad / "08_System.png", "tablet-system", 1440, 1080),
+    ]
+
+    swift_resize = r'''
+import CoreGraphics
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+
+func encodeScreen(srcPath: String, avifPath: String, pngPath: String, targetW: Int, targetH: Int) throws {
+    let srcURL = URL(fileURLWithPath: srcPath)
+    guard let src = CGImageSourceCreateWithURL(srcURL as CFURL, nil),
+          let cgImg = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
+        throw NSError(domain: "ScreenEncode", code: 1)
+    }
+
+    let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+    guard let ctx = CGContext(
+        data: nil,
+        width: targetW,
+        height: targetH,
+        bitsPerComponent: 8,
+        bytesPerRow: 0,
+        space: colorSpace,
+        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+    ) else {
+        throw NSError(domain: "ScreenEncode", code: 2)
+    }
+    ctx.interpolationQuality = .high
+    ctx.draw(cgImg, in: CGRect(x: 0, y: 0, width: targetW, height: targetH))
+    guard let scaled = ctx.makeImage() else {
+        throw NSError(domain: "ScreenEncode", code: 3)
+    }
+
+    // 1. Write crisp AVIF (primary web delivery)
+    let avifURL = URL(fileURLWithPath: avifPath) as CFURL
+    guard let avifDest = CGImageDestinationCreateWithURL(avifURL, "public.avif" as CFString, 1, nil) else {
+        throw NSError(domain: "ScreenEncode", code: 4)
+    }
+    let avifOpts: [CFString: Any] = [
+        kCGImageDestinationLossyCompressionQuality: 0.84
+    ]
+    CGImageDestinationAddImage(avifDest, scaled, avifOpts as CFDictionary)
+    guard CGImageDestinationFinalize(avifDest) else {
+        throw NSError(domain: "ScreenEncode", code: 5)
+    }
+
+    // 2. Write lossless PNG fallback (JSON-LD, crawlers & legacy browsers)
+    let pngURL = URL(fileURLWithPath: pngPath) as CFURL
+    guard let pngDest = CGImageDestinationCreateWithURL(pngURL, UTType.png.identifier as CFString, 1, nil) else {
+        throw NSError(domain: "ScreenEncode", code: 6)
+    }
+    CGImageDestinationAddImage(pngDest, scaled, nil)
+    guard CGImageDestinationFinalize(pngDest) else {
+        throw NSError(domain: "ScreenEncode", code: 7)
+    }
+}
+
+let args = CommandLine.arguments
+var i = 1
+while i + 4 < args.count {
+    let src = args[i]
+    let avif = args[i + 1]
+    let png = args[i + 2]
+    let w = Int(args[i + 3]) ?? 660
+    let h = Int(args[i + 4]) ?? 1434
+    try encodeScreen(srcPath: src, avifPath: avif, pngPath: png, targetW: w, targetH: h)
+    i += 5
+}
+'''
+    flat_args = []
+    for src, stem, w, h in jobs:
+        if not src.exists():
+            raise FileNotFoundError(f"Missing screenshot source: {src}")
+        flat_args.extend([
+            str(src),
+            str(SCREENS_DIR / f"{stem}.avif"),
+            str(SCREENS_DIR / f"{stem}.png"),
+            str(w),
+            str(h),
+        ])
+
+    subprocess.run(
+        ["xcrun", "swift", "-", *flat_args],
+        input=swift_resize.encode("utf-8"),
+        check=True,
+    )
+    print(f"[ok] Encoded {len(jobs)} Retina screenshot pairs (.avif + .png) in assets/screens/")
+
+
 if __name__ == "__main__":
     copy_official_icons()
     generate_qr_svgs()
     generate_demo_covers()
     generate_og_cover()
+    generate_retina_screens()

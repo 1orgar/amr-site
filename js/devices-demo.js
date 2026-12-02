@@ -1,70 +1,104 @@
 /* ==========================================================================
-   AMR Real Smartphone & Tablet Screenshot Switcher + Retina Lightbox
+   AMR Native iOS 26 & iPadOS 26 Retina Screenshot Switcher + Lightbox
    ========================================================================== */
 
 (function () {
   const SCENES = [
     {
       key: "player_library",
-      badge: "SCENARIO 01 • BIT-PERFECT PLAYER & HI-RES LIBRARY",
+      badge: "SCENARIO 01 • LIQUID GLASS NOW PLAYING & IPAD SPLIT-VIEW",
+      phoneAvif: "./assets/screens/phone-now-playing.avif",
       phoneSrc: "./assets/screens/phone-now-playing.png",
-      phoneAlt: "AMR iPhone Now Playing — Daft Punk Giorgio by Moroder 24-bit 192 kHz DR16",
-      phoneTitle: "iPhone — OLED Now Playing",
-      phoneSpec: "24-bit / 192 kHz • DR16",
+      phoneAlt: "AMR Client on iPhone — Pure OLED Now Playing with 24-bit / 192 kHz Hi-Res ALAC, DR14 & Liquid Glass",
+      phoneTitle: "iPhone — Liquid Glass Now Playing",
+      phoneSpec: "24-bit / 192 kHz • DR14 • 0.0 dBFS",
+      tabletAvif: "./assets/screens/tablet-library.avif",
       tabletSrc: "./assets/screens/tablet-library.png",
-      tabletAlt: "AMR iPad Split-View Now Playing and 6-Album Hi-Res Library Grid",
-      tabletTitle: "iPad — Split-View Player & Hi-Res Library",
-      tabletSpec: "96 kHz Bit-Perfect • 6 Showcase Albums"
+      tabletAlt: "AMR Client on iPad Pro — Persistent 2-Column Split-View Player, Apple Music Catalog & Hi-Res Library",
+      tabletTitle: "iPad Pro — 2-Column Split-View Console",
+      tabletSpec: "Persistent Transport + 100M+ Catalog"
     },
     {
       key: "signal_path",
-      badge: "SCENARIO 02 • ROON-STYLE SIGNAL PATH & LIVE vDSP FFT",
+      badge: "SCENARIO 02 • ROON-STYLE SIGNAL PATH, AUTO-PEQ & vDSP FFT",
+      phoneAvif: "./assets/screens/phone-signal-path.avif",
       phoneSrc: "./assets/screens/phone-signal-path.png",
-      phoneAlt: "AMR iPhone Signal Path Inspector — Bit-Perfect Verified 96 kHz 0.0 dB FS",
+      phoneAlt: "AMR Client on iPhone — Bit-Perfect Signal Path Inspector with CoreAudio Hog Mode and Hardware Amp TCP",
       phoneTitle: "iPhone — Signal Path Inspector",
-      phoneSpec: "0.0 dBFS • Hardware Clock Locked",
+      phoneSpec: "TRUE HI-RES • Hog Mode + Int 0x4c",
+      tabletAvif: "./assets/screens/tablet-signal-path.avif",
       tabletSrc: "./assets/screens/tablet-signal-path.png",
-      tabletAlt: "AMR iPad Two-Column Signal Path with Room Auto-PEQ and Verified True Hi-Res vDSP FFT",
-      tabletTitle: "iPad — Two-Column Signal Path, Auto-PEQ & FFT",
-      tabletSpec: "TRUE HI-RES • 40 kHz • 24-Bit True LSB"
+      tabletAlt: "AMR Client on iPad Pro — Signal Path Inspector with 64-Bit Room Auto-PEQ and 4096-pt vDSP FFT Verifier",
+      tabletTitle: "iPad Pro — Signal Path, Room PEQ & FFT",
+      tabletSpec: "DSD256 / 768k NOS • 24-Bit LSB Verified"
     },
     {
       key: "ai_booklet",
-      badge: "SCENARIO 03 • 512-D SONIC BRIDGE & PDFKIT DIGITAL BOOKLET",
+      badge: "SCENARIO 03 • ON-DEVICE AI CURATOR & INLINE PDFKIT BOOKLETS",
+      phoneAvif: "./assets/screens/phone-sonic-bridge.avif",
       phoneSrc: "./assets/screens/phone-sonic-bridge.png",
-      phoneAlt: "AMR iPhone 512-D SLERP Geodesic Sonic Bridge on Apple Neural Engine",
-      phoneTitle: "iPhone — 512-D SLERP Sonic Bridge",
-      phoneSpec: "Apple Neural Engine • On-Device AI",
+      phoneAlt: "AMR Client on iPhone — On-Device Apple Neural Engine AI Curator & 512-D Geodesic SLERP Sonic Bridge",
+      phoneTitle: "iPhone — ANE Curator & 512-D Sonic Bridge",
+      phoneSpec: "100% On-Device Neural Engine",
+      tabletAvif: "./assets/screens/tablet-booklet.avif",
       tabletSrc: "./assets/screens/tablet-booklet.png",
-      tabletAlt: "AMR iPad Split-View Digital Master Booklet rendered via PDFKit",
-      tabletTitle: "iPad — Native PDFKit Digital Album Booklet",
-      tabletSpec: "Multi-Page Master Liner Notes"
+      tabletAlt: "AMR Client on iPad Pro — Split-View Inline Digital Booklet Reader with Studio Liner Notes & Credits",
+      tabletTitle: "iPad Pro — Inline PDFKit Digital Booklet",
+      tabletSpec: "Editorial Essays • Session Credits"
     },
     {
       key: "library_standby",
-      badge: "SCENARIO 04 • MOBILE LIBRARY & 4K STANDBY LIVE RTA",
+      badge: "SCENARIO 04 • PERSONAL MIXES, STATIONS & 60FPS STANDBY TV",
+      phoneAvif: "./assets/screens/phone-library.avif",
       phoneSrc: "./assets/screens/phone-library.png",
-      phoneAlt: "AMR iPhone Library Albums Grid with Floating Mini Player",
-      phoneTitle: "iPhone — Library & Floating Mini-Player",
-      phoneSpec: "Instant Disk Artwork Cache",
+      phoneAlt: "AMR Client on iPhone — Apple Music Listen Now, Personal Stations, Mixes & Floating Liquid Glass Bar",
+      phoneTitle: "iPhone — Listen Now, Mixes & Library",
+      phoneSpec: "0.5s Zero-Pollution Cloud Staging",
+      tabletAvif: "./assets/screens/tablet-standby-rta.avif",
       tabletSrc: "./assets/screens/tablet-standby-rta.png",
-      tabletAlt: "AMR iPad and 4K TV Fullscreen StandBy Mode with Live 60fps RTA",
-      tabletTitle: "iPad / 4K TV — Fullscreen StandBy + Live RTA",
-      tabletSpec: "60 FPS Spectrum • TRUE HI-RES • DR16"
+      tabletAlt: "AMR Client on iPad Pro — Fullscreen 60fps StandBy TV Mode with 32-Band RTA & Motion Artwork",
+      tabletTitle: "iPad / TV — 60fps Fullscreen StandBy RTA",
+      tabletSpec: "32-Band Spectrum • WLED Ambilight"
+    },
+    {
+      key: "system_devices",
+      badge: "SCENARIO 05 • LIVE MIC CALIBRATION, AMP TCP & DEVICE LOCKS",
+      phoneAvif: "./assets/screens/phone-system.avif",
+      phoneSrc: "./assets/screens/phone-system.png",
+      phoneAlt: "AMR Client on iPhone — System Console, DAC & DSP Presets, Room Auto-PEQ & Hardware TCP Amplifier",
+      phoneTitle: "iPhone — System, Room Mic EQ & Amp TCP",
+      phoneSpec: "Hardware +/- Volume • Rotel / Hegel",
+      tabletAvif: "./assets/screens/tablet-system.avif",
+      tabletSrc: "./assets/screens/tablet-system.png",
+      tabletAlt: "AMR Client on iPad Pro — System Settings, Per-Device Permissions, Guest QR Invite & Offline Demo Mode",
+      tabletTitle: "iPad Pro — System, Per-Device Auth & QR",
+      tabletSpec: "Bonjour _amr._tcp • Granular Locks"
     }
   ];
 
-  let activeIdx = 0;
-
   function renderScene(idx) {
-    activeIdx = idx;
     const s = SCENES[idx] || SCENES[0];
-    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const setTxt = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = v;
+    };
+
+    const pSource = document.getElementById("real-phone-source");
     const pImg = document.getElementById("real-phone-img");
+    const tSource = document.getElementById("real-tablet-source");
     const tImg = document.getElementById("real-tablet-img");
 
-    if (pImg) { pImg.src = s.phoneSrc; pImg.alt = s.phoneAlt; }
-    if (tImg) { tImg.src = s.tabletSrc; tImg.alt = s.tabletAlt; }
+    if (pSource) pSource.srcset = s.phoneAvif;
+    if (pImg) {
+      pImg.src = s.phoneSrc;
+      pImg.alt = s.phoneAlt;
+    }
+
+    if (tSource) tSource.srcset = s.tabletAvif;
+    if (tImg) {
+      tImg.src = s.tabletSrc;
+      tImg.alt = s.tabletAlt;
+    }
 
     setTxt("real-scene-badge", s.badge);
     setTxt("real-phone-title", s.phoneTitle);
@@ -73,7 +107,11 @@
     setTxt("real-tablet-spec", s.tabletSpec);
 
     document.querySelectorAll("[data-scene-idx]").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.getAttribute("data-scene-idx")) === idx);
+      const isMatch = Number(btn.getAttribute("data-scene-idx")) === idx;
+      btn.classList.toggle("active", isMatch);
+      if (btn.getAttribute("role") === "tab") {
+        btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+      }
     });
   }
 
@@ -90,14 +128,17 @@
       if (modalCap) modalCap.textContent = alt || "";
       modal.hidden = false;
     };
-    const close = () => { modal.hidden = true; };
+    const close = () => {
+      modal.hidden = true;
+    };
 
-    ["frame-phone-trigger", "frame-tablet-trigger"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
+    const triggers = document.querySelectorAll(
+      "#frame-phone-trigger, #frame-tablet-trigger, [data-lightbox-trigger]"
+    );
+    triggers.forEach((el) => {
       el.addEventListener("click", () => {
         const img = el.querySelector("img");
-        if (img) open(img.src, img.alt);
+        if (img) open(img.currentSrc || img.src, img.alt);
       });
     });
 

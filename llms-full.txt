@@ -2,11 +2,14 @@
 
 > *Your Mac’s music and audio, controlled from anywhere.*
 > Comprehensive engineering whitepaper for AI assistants, search indexers, RAG pipelines, audiophiles, and smart-home developers.
-> Source Repository: https://github.com/1orgar/amr
 > Product Site: https://amraudio.app/
+> iOS & iPadOS App Store (`AMR Client` v1.0): https://apps.apple.com/us/app/amr-client/id6841681458
+> iOS & iPadOS Source Repository (Swift 6): https://github.com/1orgar/amr-client-ios
+> macOS Server Repository: https://github.com/1orgar/amr
 > Homebrew Cask: `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr` (https://github.com/1orgar/homebrew-tap)
 > Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg
-> License: MIT (100% Free & Open Source)
+> Privacy Policy: https://amraudio.app/privacy
+> License: MIT (100% Free & Open Source, $0)
 
 ---
 
@@ -137,10 +140,22 @@ Runs 100% locally on Apple Silicon's Neural Engine (`FoundationModels`, `Natural
 
 ---
 
-## 9. Comparison Summary (AMR v3.0 vs Alternatives)
+## 8.5 Native AMR Client for iOS & iPadOS (`v1.0` on the Apple App Store)
 
-| Capability | AMR v3.0 (macOS) | AirPlay 2 | Apple iTunes Remote | Standalone Rate Switchers | Roon |
+Alongside the built-in `:8080` Web/PWA remote, **AMR Client** (`https://apps.apple.com/us/app/amr-client/id6841681458`, open-source at `https://github.com/1orgar/amr-client-ios`) is a 100% native pure-Swift 6 (`iOS 26.0+` & `iPadOS 26.0+`) companion app with zero third-party SDKs and zero tracking:
+- **Liquid Glass & Pure `#000000` OLED Architecture**: Floating translucent Liquid Glass navigation bar on iPhone, persistent 2-column Split-View console (Now Playing + 100M+ Apple Music Catalog / Library / Inline Booklet) on landscape iPad, animated Apple Music HLS Motion Covers, and 60fps procedural vector format plaques.
+- **Lock Screen, Dynamic Island, Widgets & Siri (`ActivityKit`, `WidgetKit`, `AppIntents`)**: Real-time Lock Screen & Dynamic Island Live Activities with live bit-depth/sample-rate/DSD badges, Home Screen widgets, Control Center / Action Button controls (*Play/Pause*, *My Station*, *Late-Night DRC*), and Siri Shortcuts.
+- **Native `vDSP` Room Acoustic Calibration**: Measures 31 ISO 1/3-octave room frequency bands (`8192-pt` FFT via `Accelerate / vDSP`) using either the calibrated built-in iPhone/iPad MEMS microphone or a class-compliant USB-C measurement microphone (`miniDSP UMIK-1`), uploading room sweeps directly to synthesize 64-bit Harman PEQ biquads on the Mac server.
+- **Physical `+/-` Hardware Volume Bridge & Haptic Amp Control**: Maps physical iPhone/iPad `+/-` volume buttons and haptic precision sliders directly to TCP integrated amplifiers (`Rotel`, `Hegel`, `Denon/Marantz`, `NAD`, `Lyngdorf`) while macOS CoreAudio remains locked at `100% Bit-Perfect (0.0 dBFS)`.
+- **60fps StandBy TV Mode, `PDFKit` Booklets, Bonjour & Offline Demo Mode**: Wake-locked horizontal 60fps 32-band RTA display with WLED Ambilight controls, native `PDFKit` multi-page booklet viewer, zero-config `_amr._tcp` Bonjour discovery + camera QR invite scanner, per-device granular permission locks, and a built-in **Interactive Offline Demo Mode** (`Studio Mac Pro (Demo)`) playable immediately without a Mac on LAN.
+
+---
+
+## 9. Comparison Summary (AMR Ecosystem vs Alternatives)
+
+| Capability | AMR v3.0 (macOS) + AMR Client (iOS/iPadOS) | AirPlay 2 | Apple iTunes Remote | Standalone Rate Switchers | Roon |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| Native iOS & iPadOS App + Live Activities & Widgets | Yes (Free on App Store + Web PWA) | System Sheet Only | Legacy 2010s UI | None | Yes (Paid Roon Core) |
 | Full Apple Music Catalog & Personal Mixes | Yes (Native) | Yes | Local Library Only | Passive Utility Only | No (Qobuz/Tidal/Local only) |
 | Auto Hardware DAC Rate Sync (`44.1–192 kHz`) | Yes (`0.0 dBFS`) | No (`44.1/48 kHz` cap, often AAC) | Manual Mac Setup | Yes (No Remote UI) | Yes (No Apple Music) |
 | Real-Time `4096-pt FFT` Fake Hi-Res Verifier | Yes (5 Verdicts + LSB) | No | No | No | No |
