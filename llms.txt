@@ -12,6 +12,7 @@
 - [Homebrew Tap (`1orgar/homebrew-tap`)](https://github.com/1orgar/homebrew-tap): Install via `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr`.
 - [Latest macOS Universal DMG Download](https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg): Direct Apple-notarized Universal 2 installer (`arm64 + x86_64`) for macOS 14.0+ with zero Gatekeeper warnings and a zero-Keychain `AES-256-GCM` vault.
 - [GitHub Releases & Changelog](https://github.com/1orgar/amr/releases): Signed release artifacts and SHA-256 checksums.
+- [Privacy Policy (`https://amraudio.app/privacy`)](https://amraudio.app/privacy): App Store Privacy Policy covering macOS, iOS, iPadOS, watchOS, tvOS, and Web PWA ("Data Not Collected", 100% on-device DSP & Neural Engine AI).
 
 ## Core Problems Solved by AMR
 
