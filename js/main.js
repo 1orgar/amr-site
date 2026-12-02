@@ -190,23 +190,42 @@
     const links = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
     if (!links.length || !("IntersectionObserver" in window)) return;
 
-    const map = new Map();
-    links.forEach((a) => {
-      const id = a.getAttribute("href").slice(1);
-      const sec = document.getElementById(id);
-      if (sec) map.set(sec, a);
+    const byId = new Map();
+    links.forEach((a) => byId.set(a.getAttribute("href").slice(1), a));
+
+    // Group sub-sections under their core top-level nav item
+    const aliasToNav = {
+      "ios-app": "ios-app",
+      "apple-music": "apple-music",
+      "devices": "devices",
+      "intelligence": "devices",
+      "sdm": "lab",
+      "lab": "lab",
+      "architecture": "ecosystem",
+      "ecosystem": "ecosystem",
+      "compare": "ecosystem",
+      "roadmap": "ecosystem",
+      "download": "faq",
+      "faq": "faq"
+    };
+
+    const secToLink = new Map();
+    Object.entries(aliasToNav).forEach(([secId, navId]) => {
+      const sec = document.getElementById(secId);
+      const link = byId.get(navId);
+      if (sec && link) secToLink.set(sec, link);
     });
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const activeLink = map.get(entry.target);
+          const activeLink = secToLink.get(entry.target);
           links.forEach((l) => l.classList.toggle("active", l === activeLink));
         }
       });
     }, { rootMargin: "-25% 0px -60% 0px" });
 
-    map.forEach((_, sec) => io.observe(sec));
+    secToLink.forEach((_, sec) => io.observe(sec));
   }
 
   document.addEventListener("DOMContentLoaded", () => {
