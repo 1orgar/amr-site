@@ -195,16 +195,13 @@
 
     // Group sub-sections under their core top-level nav item
     const aliasToNav = {
-      "ios-app": "ios-app",
-      "apple-music": "apple-music",
-      "devices": "devices",
-      "intelligence": "devices",
-      "sdm": "lab",
+      "playback": "playback",
+      "apps": "apps",
+      "sdm-nos": "sdm-nos",
       "lab": "lab",
-      "architecture": "ecosystem",
+      "intelligence": "lab",
       "ecosystem": "ecosystem",
       "compare": "ecosystem",
-      "roadmap": "ecosystem",
       "download": "faq",
       "faq": "faq"
     };
