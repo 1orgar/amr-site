@@ -192,7 +192,7 @@
     });
   }
 
-  /* 4. 64-Bit Mastering De-Clipper Waveform Oscilloscope */
+  /* 4. 64-Bit Mastering De-Clipper & Post-Sinc 64x True-Peak ISP Limiter */
   function renderDeclipLab() {
     const svg = document.getElementById("lab-declip-svg");
     if (!svg) return;
@@ -200,36 +200,63 @@
     const W = 520;
     const H = 188;
     const midY = 112;
-    const clipY = 58; // 0.0 dBFS ceiling
+    const clipY = 58; // 0.0 dBFS / -0.01 dBFS ceiling
 
     let peakLift = 0;
     let badgeText = "CLIPPED 0.0 dBFS PLATEAU";
     let badgeCls = "amber";
     let crestGain = "+0.0 dB (Unrestored)";
-    if (activeDeclip === "gentle") {
-      peakLift = 24;
-      badgeText = "GENTLE C1 HERMITE • +2.8 dB";
+    let cleanNote = "Bit-Identical";
+    let thirdNote = "Weiss Ratio";
+
+    if (activeDeclip === "isp64x") {
+      // Post-Oversampler 16x-64x C1 Bartlett Look-Ahead True-Peak ISP Limiter (-0.01 dBFS, 0.67 ms)
+      badgeText = "64× C¹ BARTLETT ISP • 0.00% OVERSHOOT";
       badgeCls = "cyan";
-      crestGain = "+2.8 dB Peak Restored";
-    } else if (activeDeclip === "studio") {
-      peakLift = 38;
-      badgeText = "STUDIO C1 HERMITE • +4.2 dB";
-      badgeCls = "green";
-      crestGain = "+4.2 dB Peak Restored";
+      crestGain = "0.00% Overshoot";
+      cleanNote = "gain = 1.000 (≤0 dB)";
+      thirdNote = "0.67 ms Bartlett";
+
+      const rawGibbsPath = `M 0 ${midY} Q 52 ${midY - 22}, 94 ${midY + 26} Q 134 ${midY + 56}, 172 ${clipY + 2} C 198 ${clipY - 46}, 242 ${clipY - 46}, 268 ${clipY + 2} Q 308 ${midY + 54}, 352 ${midY - 24} Q 405 ${midY + 32}, 455 ${midY - 14} L ${W} ${midY}`;
+      const bartlettLimitedPath = `M 0 ${midY} Q 52 ${midY - 22}, 94 ${midY + 26} Q 134 ${midY + 56}, 172 ${clipY + 4} C 198 ${clipY + 1}, 242 ${clipY + 1}, 268 ${clipY + 4} Q 308 ${midY + 54}, 352 ${midY - 24} Q 405 ${midY + 32}, 455 ${midY - 14} L ${W} ${midY}`;
+      const gainCurvePath = `M 0 148 L 148 148 C 176 148, 194 166, 220 166 C 246 166, 266 148, 296 148 L ${W} 148`;
+
+      svg.innerHTML = `
+        <rect x="0" y="10" width="${W}" height="${clipY - 10}" fill="rgba(255,69,58,0.055)"/>
+        <line x1="0" y1="${clipY}" x2="${W}" y2="${clipY}" stroke="#ff453a" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <text x="8" y="${clipY - 7}" fill="#ff6961" font-family="ui-monospace, monospace" font-size="9.3" font-weight="700">-0.01 dBFS CEILING (POST-SINC 16×–64× TRUE-PEAK • GIBBS +3.2 dBTP CAUGHT)</text>
+        <line x1="0" y1="${midY}" x2="${W}" y2="${midY}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <path d="${rawGibbsPath}" fill="none" stroke="#ff9f0a" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="${bartlettLimitedPath}" fill="none" stroke="#70d7ff" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="${gainCurvePath}" fill="none" stroke="#30d158" stroke-width="1.7" stroke-dasharray="3 2"/>
+        <text x="8" y="182" fill="#30d158" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">C¹ BARTLETT GAIN: 1.000 (100% BIT-LINEAR) → SMOOTH S-CURVE → 1.000</text>
+      `;
+    } else {
+      if (activeDeclip === "gentle") {
+        peakLift = 24;
+        badgeText = "GENTLE C1 HERMITE • +2.8 dB";
+        badgeCls = "cyan";
+        crestGain = "+2.8 dB Peak Restored";
+      } else if (activeDeclip === "studio") {
+        peakLift = 38;
+        badgeText = "STUDIO C1 HERMITE • +4.2 dB";
+        badgeCls = "green";
+        crestGain = "+4.2 dB Peak Restored";
+      }
+
+      // Build clipped wave vs C1 cubic Hermite restored dome
+      const clippedPath = `M 0 ${midY} Q 55 ${midY - 24}, 95 ${midY + 28} Q 135 ${midY + 62}, 172 ${clipY} L 268 ${clipY} Q 308 ${midY + 58}, 352 ${midY - 26} Q 405 ${midY + 34}, 455 ${midY - 14} L ${W} ${midY}`;
+      const restoredPath = `M 0 ${midY} Q 55 ${midY - 24}, 95 ${midY + 28} Q 135 ${midY + 62}, 172 ${clipY} C 196 ${clipY - peakLift}, 244 ${clipY - peakLift}, 268 ${clipY} Q 308 ${midY + 58}, 352 ${midY - 26} Q 405 ${midY + 34}, 455 ${midY - 14} L ${W} ${midY}`;
+
+      svg.innerHTML = `
+        <rect x="0" y="10" width="${W}" height="${clipY - 10}" fill="rgba(48,209,88,0.05)"/>
+        <line x1="0" y1="${clipY}" x2="${W}" y2="${clipY}" stroke="#ff453a" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <text x="8" y="${clipY - 6}" fill="#ff6961" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">0.0 dBFS BRICKWALL LIMITER CEILING (64-BIT FP64 HEADROOM ABOVE)</text>
+        <line x1="0" y1="${midY}" x2="${W}" y2="${midY}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <path d="${clippedPath}" fill="none" stroke="#ff9f0a" stroke-opacity="${peakLift > 0 ? "0.45" : "1"}" stroke-width="2.2" stroke-dasharray="${peakLift > 0 ? "4 3" : "none"}"/>
+        ${peakLift > 0 ? `<path d="${restoredPath}" fill="none" stroke="#30d158" stroke-width="2.8" stroke-linecap="round"/>` : ""}
+      `;
     }
-
-    // Build clipped wave vs C1 cubic Hermite restored dome
-    const clippedPath = `M 0 ${midY} Q 55 ${midY - 24}, 95 ${midY + 28} Q 135 ${midY + 62}, 172 ${clipY} L 268 ${clipY} Q 308 ${midY + 58}, 352 ${midY - 26} Q 405 ${midY + 34}, 455 ${midY - 14} L ${W} ${midY}`;
-    const restoredPath = `M 0 ${midY} Q 55 ${midY - 24}, 95 ${midY + 28} Q 135 ${midY + 62}, 172 ${clipY} C 196 ${clipY - peakLift}, 244 ${clipY - peakLift}, 268 ${clipY} Q 308 ${midY + 58}, 352 ${midY - 26} Q 405 ${midY + 34}, 455 ${midY - 14} L ${W} ${midY}`;
-
-    svg.innerHTML = `
-      <rect x="0" y="10" width="${W}" height="${clipY - 10}" fill="rgba(48,209,88,0.05)"/>
-      <line x1="0" y1="${clipY}" x2="${W}" y2="${clipY}" stroke="#ff453a" stroke-width="1.3" stroke-dasharray="5 4"/>
-      <text x="8" y="${clipY - 6}" fill="#ff6961" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">0.0 dBFS BRICKWALL LIMITER CEILING (64-BIT FP64 HEADROOM ABOVE)</text>
-      <line x1="0" y1="${midY}" x2="${W}" y2="${midY}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-      <path d="${clippedPath}" fill="none" stroke="#ff9f0a" stroke-opacity="${peakLift > 0 ? "0.45" : "1"}" stroke-width="2.2" stroke-dasharray="${peakLift > 0 ? "4 3" : "none"}"/>
-      ${peakLift > 0 ? `<path d="${restoredPath}" fill="none" stroke="#30d158" stroke-width="2.8" stroke-linecap="round"/>` : ""}
-    `;
 
     const badge = document.getElementById("lab-declip-badge");
     if (badge) {
@@ -238,6 +265,10 @@
     }
     const gEl = document.getElementById("lab-declip-gain");
     if (gEl) gEl.textContent = crestGain;
+    const cEl = document.getElementById("lab-declip-clean");
+    if (cEl) cEl.textContent = cleanNote;
+    const tEl = document.getElementById("lab-declip-third");
+    if (tEl) tEl.textContent = thirdNote;
 
     document.querySelectorAll("[data-declip-mode]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-declip-mode") === activeDeclip);

@@ -395,30 +395,39 @@ window.AMR_DATA = {
 
   noiseProfiles: {
     lns15: {
-      badge: "27.4 EFFECTIVE BITS • -168 dBFS",
-      floor2k: "-168.4 dBFS",
-      carrier: "705.6 / 768 kHz Int24",
-      shaper: "15th-Order Lipshitz LNS15",
-      points: [132, 136, 144, 158, 168, 164, 152, 134, 106, 82, 64, 52],
+      badge: "176.7 dB (20b) • 200.8 dB (24b)",
+      floor2k: "-54.5 dB @ 2–5k",
+      carrier: "705.6 / 768k R2R",
+      shaper: "Gerzon–Craven LNS15",
+      points: [138, 144, 152, 166, 176, 172, 158, 138, 108, 84, 66, 54],
       color: "#70d7ff",
-      desc: "Excavates quantization noise out of the 1–6 kHz human ear sensitivity zone and shifts energy safely past 100 kHz for R2R ladder NOS DACs."
+      desc: "Minimum-phase Gerzon–Craven 15th-order shaper (-48.3 dB avg, -54.5 dB in 2–5 kHz) with strict MSB-aligned 20-bit R2R (<< 12) or 24-bit masking & post-Sinc 64× True-Peak ISP."
+    },
+    ns9: {
+      badge: "166.7 dB DR • +8.3 dB SOFT HF",
+      floor2k: "-43.5 dB @ 2–5k",
+      carrier: "705.6 / 768k 20b",
+      shaper: "9th-Order Tube NS9",
+      points: [130, 134, 140, 150, 156, 153, 144, 130, 112, 98, 88, 82],
+      color: "#30d158",
+      desc: "Delicate 9th-order Gerzon–Craven shaper crafted for 20-bit tube and transformer-coupled R2R NOS DACs—delivering 166.7 dB DR with an ultra-gentle +8.35 dB ultrasonic shelf."
     },
     dsd256: {
-      badge: ">156 dB SNR • 1-BIT SDM",
+      badge: ">156 dB SNR • DYNAMIC 7EC",
       floor2k: "-157.2 dBFS",
-      carrier: "11.2896 MHz (DoP 705.6k)",
-      shaper: "7EC-Super + Radix-4 Trellis M=16",
+      carrier: "DSD256 / UPnP 512",
+      shaper: "Dynamic 7EC + L=20",
       points: [148, 150, 152, 155, 156, 153, 146, 130, 98, 68, 46, 36],
       color: "#fa2d48",
-      desc: "40x–95x faster ARM64 NEON & Intel AVX2+FMA Radix-4 Viterbi look-ahead (M=16) with ISI regularization eliminates idle tones across 20 Hz – 20 kHz."
+      desc: "Covariant Dynamic 7EC pole-trajectory (OBG 1.14–1.68) with Adaptive Radix-4 Viterbi Trails (4–32 br, L=20), Shannon Entropy control, and 4× Pre-ISP guard over USB DoP256 or UPnP Native DSD512."
     },
     tpdf24: {
       badge: "24.0 BITS • FLAT WHITE FLOOR",
       floor2k: "-144.0 dBFS",
       carrier: "44.1 – 768 kHz PCM",
-      shaper: "Linear 24-Bit TPDF PRNG",
+      shaper: "Linear 24-Bit TPDF",
       points: [122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122],
-      color: "#30d158",
+      color: "#a78bfa",
       desc: "Zero-distortion triangular probability density dither with a completely flat, analog-tape-like white noise floor and zero ultrasonic rise."
     },
     pcm16: {
@@ -428,7 +437,7 @@ window.AMR_DATA = {
       shaper: "Standard 16-Bit TPDF",
       points: [68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68],
       color: "#8e8e98",
-      desc: "Classic CD 16-bit baseline (-96 dBFS). Shown as a reference against 24-bit TPDF (-144 dBFS) and 768 kHz LNS15 (-168 dBFS)."
+      desc: "Classic CD 16-bit baseline (-96 dBFS). Shown as a reference against 24-bit TPDF (-144 dBFS), 20-bit Tube NS9 (166.7 dB DR), and 768 kHz LNS15 (176.7–200.8 dB DR)."
     }
   },
 
