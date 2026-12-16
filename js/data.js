@@ -415,11 +415,11 @@ window.AMR_DATA = {
     dsd256: {
       badge: ">156 dB SNR • DYNAMIC 7EC",
       floor2k: "-157.2 dBFS",
-      carrier: "DSD256 / UPnP 512",
+      carrier: "SDM-Link / UPnP 512",
       shaper: "Dynamic 7EC + L=20",
       points: [148, 150, 152, 155, 156, 153, 146, 130, 98, 68, 46, 36],
       color: "#fa2d48",
-      desc: "Covariant Dynamic 7EC pole-trajectory (OBG 1.14–1.68) with Adaptive Radix-4 Viterbi Trails (4–32 br, L=20), Shannon Entropy control, and 4× Pre-ISP guard over USB DoP256 or UPnP Native DSD512."
+      desc: "32-pt Dynamic 7EC pole-trajectory (Lee-OBG 1.14–1.58, Markov H2 ≈ 0.90) with Adaptive Radix-4 Viterbi Trails (4–32 br, L=20) & 256-tap SACD ASRC over SDM-Link v1 Direct ALSA DMA, UPnP Native DSD512, or USB DoP256."
     },
     tpdf24: {
       badge: "24.0 BITS • FLAT WHITE FLOOR",
@@ -443,11 +443,11 @@ window.AMR_DATA = {
 
   archNodes: {
     ios_client: {
-      title: "AMR Client for iOS & iPadOS (App Store v1.0)",
-      summary: "100% pure Swift 6 native client on the Apple App Store with iOS 26 Liquid Glass, persistent iPad Split-View, Lock Screen & Dynamic Island Live Activities, Control Center & Home Screen widgets, Siri Shortcuts, hardware +/- volume bridge, live vDSP mic Room Auto-PEQ, PDFKit booklets, and Offline Demo Mode.",
+      title: "AMR Client for iOS & iPadOS (App Store v1.0.4)",
+      summary: "100% pure Swift 6 native client (75 Swift Testing tests) with full v3.1 parity: Liquid Glass floating mini-player, 10 vector plaques, 120Hz Drag-and-Drop queue & Stop After Current, 5–12 ms Lock Screen fast-path, Amp Power/Warm-Up & ±1% volume, SDM-Link v1 & per-DAC Signal Path telemetry, Remote Mac OTA updates, 8192-pt vDSP mic Auto-PEQ, PDFKit booklets & Offline Demo Mode.",
       framework: "Swift 6 • SwiftUI • ActivityKit • WidgetKit",
-      threading: "Async WebSocket + NWBrowser Bonjour",
-      latency: "< 15 ms IPC • 60 FPS OLED",
+      threading: "Async WebSocket + 5–12ms HTTP Fast-Path",
+      latency: "< 15 ms IPC • 120 Hz OLED",
       protocol: "_amr._tcp • WS :8080 • AppIntents"
     },
     pwa: {

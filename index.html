@@ -7,8 +7,8 @@
 
   <!-- Primary Search Engine Meta & Safari Smart App Banner -->
   <meta name="apple-itunes-app" content="app-id=6841681458">
-  <meta name="description" content="AMR v3.1.0 — Audio &amp; Music Remote: Bit-perfect 24-bit/192 kHz Apple Music on Mac with Dynamic 7EC DSD512 over Gigabit UPnP/DLNA (.dff/.dsf), DSD256 DoP over USB, 768 kHz R2R NOS Ultra (Sinc-M 262k UPOLS, LNS15/NS9, 20-bit R2R &amp; ZOH sinc⁻¹), 10-brand TCP amp lifecycle, native iOS app &amp; Web PWA.">
-  <meta name="keywords" content="AMR, Audio and Music Remote, Apple Music bit-perfect Mac, Native DSD512 UPnP DLNA MPD upmpdcli, Dynamic 7EC Sigma-Delta Adaptive Trellis, 768 kHz R2R NOS LNS15 NS9 20-bit, Sinc-M 262k UPOLS ZOH sinc-1, AMRHiResBridge, Stereo Master Enforcement, AMR Client App Store, 10-brand TCP amplifier Auto-Wake">
+  <meta name="description" content="AMR v3.1.0 &amp; iOS Client v1.0.4 — Audio &amp; Music Remote: Bit-perfect 24-bit/192 kHz Apple Music on Mac with SDM-Link v1 Direct ALSA DMA &amp; UPnP Native DSD512, Dynamic 7EC, 768 kHz R2R NOS Ultra (Sinc-M 262k, 64× C¹ True-Peak ISP, LNS15/NS9, 20-bit R2R), 10-brand TCP amp lifecycle, Remote OTA &amp; native iOS/iPadOS app.">
+  <meta name="keywords" content="AMR, Audio and Music Remote, Apple Music bit-perfect Mac, SDM-Link v1 Direct ALSA DMA UDP-ISO, Native DSD512 UPnP DLNA MPD upmpdcli, Dynamic 7EC Sigma-Delta Adaptive Trellis, 768 kHz R2R NOS LNS15 NS9 20-bit, Sinc-M 262k UPOLS ZOH sinc-1, 64x Bartlett True-Peak ISP, AMRHiResBridge, Stereo Master Enforcement, AMR Client App Store v1.0.4, 10-brand TCP amplifier Auto-Wake">
   <meta name="author" content="Kirill Sholokhov (1orgar)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#000000">
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="AMR — Audio &amp; Music Remote">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://amraudio.app/">
-  <meta property="og:title" content="AMR v3.1 — Bit-Perfect for Apple Music, UPnP Native DSD512, 768k R2R NOS &amp; iOS App">
-  <meta property="og:description" content="Bit-perfect 24/192 Apple Music transport, Dynamic 7EC Native DSD512 over UPnP/DLNA &amp; DSD256 USB DoP, 768 kHz R2R NOS Ultra (Sinc-M 262k, LNS15/NS9, 20-bit), 10-brand TCP amp control, and native iOS app + Web PWA.">
+  <meta property="og:title" content="AMR v3.1 &amp; iOS v1.0.4 — Bit-Perfect for Apple Music, SDM-Link v1 / UPnP Native DSD512 &amp; 768k R2R NOS">
+  <meta property="og:description" content="Bit-perfect 24/192 Apple Music transport, SDM-Link v1 Direct ALSA DMA &amp; UPnP Native DSD512, Dynamic 7EC, 768 kHz R2R NOS Ultra (262k UPOLS, 64× C¹ ISP, LNS15/NS9), 10-brand TCP amp lifecycle, Remote OTA &amp; native iOS v1.0.4 app.">
   <meta property="og:image" content="https://amraudio.app/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,8 +32,8 @@
 
   <!-- Twitter / X Large Summary Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AMR v3.1 — Bit-Perfect for Apple Music, UPnP Native DSD512, 768k R2R NOS &amp; iOS App">
-  <meta name="twitter:description" content="Bit-perfect 24/192 Apple Music on Mac with Dynamic 7EC Native DSD512 over UPnP/DLNA, 768k R2R NOS Ultra (UPOLS 262k + LNS15/NS9), 10-brand TCP amps, and native iOS app + Web PWA.">
+  <meta name="twitter:title" content="AMR v3.1 &amp; iOS v1.0.4 — Bit-Perfect for Apple Music, SDM-Link v1 / UPnP Native DSD512 &amp; 768k R2R NOS">
+  <meta name="twitter:description" content="Bit-perfect 24/192 Apple Music on Mac with SDM-Link v1 Direct ALSA DMA &amp; UPnP Native DSD512, 768k R2R NOS Ultra (64× C¹ ISP + LNS15/NS9), 10-brand TCP amps, Remote OTA &amp; native iOS v1.0.4 app.">
   <meta name="twitter:image" content="https://amraudio.app/assets/og-cover.png">
 
   <!-- Icons & Manifest -->
@@ -83,12 +83,12 @@
         ],
         "featureList": [
           "Automatic 44.1–192 kHz Bit-Perfect CoreAudio DAC sync with AMRHiResBridge.driver (44.1–384 kHz) & Stereo Master Enforcement",
-          "Gigabit UPnP / DLNA Native DSD64–DSD512 (.dff / .dsf) & 768 kHz HQ NOS WAV streaming to Linux NAA / MPD endpoints",
-          "DSD512 Dynamic 7EC Symplectic Pole-Trajectory (OBG 1.14–1.68) + Multi-Tier Adaptive Radix-4 Trellis (4–32 branches, L=20) & ISI guard",
-          "HQ NOS PCM Ultra for discrete R2R ladders: Sinc-M 262k FP64 UPOLS (-203 dB), Gerzon–Craven LNS15 & NS9, 20-bit R2R (<< 12) & 5-tap ZOH sinc⁻¹",
-          "0.5s non-library 100M+ Apple Music catalog playback with zero clutter & hitless multi-step Hi-Res promotion",
-          "Native iOS/iPadOS App Store client + zero-install :8080 OLED Web PWA for Android, desktop & 4K TVs",
-          "10-brand Hardware TCP Amplifier control (Rotel, Hegel, Denon/Marantz, NAD, Lyngdorf, Yamaha, Onkyo/Pioneer, Anthem, McIntosh, Cambridge) with Auto-Wake & Auto-Standby"
+          "SDM-Link v1 Direct ALSA DMA (:49153 UDP-ISO <15 us jitter, SACK servo, NACK ARQ, True Gapless, SDMH PLL hold) & Gigabit UPnP/DLNA Native DSD64–DSD512 (.dff/.dsf) & 768 kHz WAV",
+          "DSD512 Dynamic 7EC Symplectic Pole-Trajectory (Lee-OBG 1.14–1.58, Markov H2 entropy) + Multi-Tier Adaptive Radix-4 Trellis (4–32 branches, L=20), 256-tap FP64 SACD ASRC & ISI guard",
+          "HQ NOS PCM Ultra for discrete R2R ladders: Sinc-M 262k FP64 UPOLS (-203 dB), 5-tap ZOH sinc⁻¹, Post-Sinc 16x–64x C1 Bartlett True-Peak ISP (-0.01 dBFS), Gerzon–Craven LNS15 & NS9, and strict 20-bit R2R (<< 12)",
+          "Per-DAC Custom Signal Path Topology with Controlled Preamp roles, Linn Kazoo live drag-and-drop queue & Remote Headless OTA Software Updates",
+          "Native iOS/iPadOS App Store client v1.0.4 (120Hz queue, 5–12 ms Lock Screen fast-path, Amp Wake/Warm-Up, OTA) + zero-install :8080 OLED Web PWA",
+          "10-brand Hardware TCP Amplifier lifecycle (Rotel, Hegel, Denon/Marantz, NAD, Lyngdorf, Yamaha, Onkyo/Pioneer, Anthem, McIntosh, Cambridge) with ±1% step, Auto-Wake & Auto-Standby"
         ],
         "offers": {
           "@type": "Offer",
@@ -101,7 +101,7 @@
         "@id": "https://amraudio.app/#ios-client",
         "name": "AMR Client",
         "alternateName": ["AMR Client for iOS & iPadOS"],
-        "softwareVersion": "1.0",
+        "softwareVersion": "1.0.4",
         "applicationCategory": "MusicApplication",
         "operatingSystem": "iOS 26.0 or newer, iPadOS 26.0 or newer",
         "license": "https://opensource.org/licenses/MIT",
@@ -198,7 +198,7 @@
           <div>
             <div class="eyebrow-pill">
               <span class="eyebrow-dot crimson"></span>
-              <span>AMR v3.1.0 “Schumann” for macOS • Free iPhone &amp; iPad App + Built-In Web PWA</span>
+              <span>AMR v3.1.0 “Schumann” for macOS • iOS &amp; iPadOS Client v1.0.4 + Built-In Web PWA</span>
             </div>
 
             <h1 id="hero-heading" class="hero-title">
@@ -207,13 +207,13 @@
             </h1>
 
             <p class="hero-lead">
-              <strong>Your Mac’s music and audio, controlled from anywhere.</strong> Automatic <strong>24-bit / 192 kHz bit-perfect DAC sync</strong> with <code>Stereo Master Enforcement</code>, optional <strong>64-bit Dynamic 7EC Native DSD512</strong> (over Gigabit UPnP/DLNA &amp; USB DSD256 DoP) and <strong>768 kHz R2R NOS Ultra</strong>, 10-brand TCP amp volume &amp; Auto-Wake, plus 0.5s non-library catalog playback.
+              <strong>Your Mac’s music and audio, controlled from anywhere.</strong> Automatic <strong>24-bit / 192 kHz bit-perfect DAC sync</strong> with <code>Stereo Master Enforcement</code>, optional <strong>Dynamic 7EC Native DSD512</strong> (over <code>SDM-Link v1</code> Direct ALSA DMA &amp; Gigabit UPnP/DLNA) and <strong>768 kHz R2R NOS Ultra</strong>, 10-brand TCP amp lifecycle, Remote Headless OTA, plus 0.5s non-library catalog playback.
             </p>
 
             <div class="hero-am-badges" aria-label="Core Highlights">
               <span class="hero-am-badge green">✓ 44.1–192k Bit-Perfect + HiRes Bridge</span>
-              <span class="hero-am-badge">Dynamic 7EC DSD512 (UPnP) &amp; 768k NOS</span>
-              <span class="hero-am-badge"> iOS 26 App + :8080 Web PWA</span>
+              <span class="hero-am-badge">SDM-Link v1 &amp; UPnP Native DSD512 / 768k NOS</span>
+              <span class="hero-am-badge"> iOS v1.0.4 App + :8080 Web PWA</span>
               <span class="hero-am-badge crimson">♪ 0.5s Non-Library Play &amp; Stereo Guard</span>
             </div>
 
@@ -258,7 +258,7 @@
           <aside class="hero-qr-dock" aria-label="Quick Download QR">
             <div class="hero-qr-top">
               <span class="status-pill green">FREE &amp; OPEN SOURCE</span>
-              <span class="mono" style="font-size:11px;color:var(--text-muted);">MAC v3.1.0 • iOS v1.0</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">MAC v3.1.0 • iOS v1.0.4</span>
             </div>
             <div class="hero-qr-tabs" role="tablist" aria-label="Select Download QR">
               <button type="button" class="hero-qr-tab active" role="tab" aria-selected="true" data-hero-qr="appstore"> iPhone &amp; iPad</button>
@@ -279,7 +279,7 @@
         <div class="telemetry-strip" aria-label="Key Capabilities">
           <div class="telemetry-cell">
             <div class="telemetry-val">DSD512 / 768k</div>
-            <div class="telemetry-label">Dynamic 7EC • UPnP Native &amp; R2R</div>
+            <div class="telemetry-label">SDM-Link v1 &amp; UPnP Native DSD</div>
           </div>
           <div class="telemetry-cell">
             <div class="telemetry-val">24 / 192 kHz</div>
@@ -290,8 +290,8 @@
             <div class="telemetry-label">TCP Volume, Auto-Wake &amp; Standby</div>
           </div>
           <div class="telemetry-cell">
-            <div class="telemetry-val">iOS + Web PWA</div>
-            <div class="telemetry-label">App Store, Android &amp; 4K TV</div>
+            <div class="telemetry-val">iOS v1.0.4 + PWA</div>
+            <div class="telemetry-label">120Hz Queue, OTA &amp; 4K TV</div>
           </div>
         </div>
       </div>
@@ -414,21 +414,21 @@
           </article>
 
           <article class="bento-card">
-            <span class="status-pill cyan" style="align-self:flex-start;">UPNP DSD512 &amp; 768K NOS</span>
-            <h3>Dynamic 7EC &amp; R2R Ultra</h3>
-            <p>Stream <code>Native DSD512 (.dff/.dsf)</code> &amp; <code>768 kHz</code> NOS WAV over Gigabit <code>UPnP / DLNA</code> (Linux NAA/MPD) or <code>DSD256 DoP</code> over USB. <a href="#sdm-nos" style="color:var(--amr-cyan);text-decoration:underline;">See engine ↓</a></p>
+            <span class="status-pill cyan" style="align-self:flex-start;">SDM-LINK V1 &amp; UPNP DSD512</span>
+            <h3>Direct ALSA DMA &amp; R2R Ultra</h3>
+            <p>Stream <code>Native DSD512</code> &amp; <code>768 kHz</code> NOS over <strong><code>SDM-Link v1</code> (<code>UDP-ISO :49153</code>, <code>&lt;15 µs</code> jitter, True Gapless &amp; PLL Hold)</strong>, UPnP <code>.dff/.dsf</code>, or USB <code>DoP256</code>. <a href="#sdm-nos" style="color:var(--amr-cyan);text-decoration:underline;">See engine ↓</a></p>
           </article>
 
           <article class="bento-card">
             <span class="status-pill green" style="align-self:flex-start;">10 AMP BRANDS • TCP</span>
             <h3>Amp Volume, Wake &amp; Standby</h3>
-            <p><code>±1%</code> TCP volume, <strong>Auto-Wake</strong> (with relay warm-up countdown) &amp; <strong>Auto-Standby</strong> across <strong>Rotel, Hegel, Denon/Marantz, NAD, Lyngdorf, Yamaha, Onkyo, Anthem, McIntosh &amp; Cambridge</strong>.</p>
+            <p><code>±1%</code> TCP volume, <strong>Auto-Wake</strong> (with live relay warm-up countdown) &amp; <strong>Auto-Standby</strong> across <strong>Rotel, Hegel, Denon/Marantz, NAD, Lyngdorf, Yamaha, Onkyo, Anthem, McIntosh &amp; Cambridge</strong>.</p>
           </article>
 
           <article class="bento-card">
-            <span class="status-pill cyan" style="align-self:flex-start;">LIVE QUEUE &amp; TOPOLOGY</span>
-            <h3>Kazoo Queue &amp; Custom Path</h3>
-            <p>Instant optimistic queue (<code>Play Next</code>, Drag-and-Drop, <code>Stop After Current</code>), interactive Roon-style booklet credits, <code>BluOS 24/192</code>, and custom DDC / Preamp stages in Signal Path.</p>
+            <span class="status-pill cyan" style="align-self:flex-start;">LIVE QUEUE, TOPOLOGY &amp; OTA</span>
+            <h3>120Hz Queue, Per-DAC &amp; OTA</h3>
+            <p>Drag-and-drop live queue, <code>Stop After Current</code>, per-DAC custom Signal Path (with Controlled Preamp roles), interactive booklet credits, and <strong>1-tap Remote Headless Mac OTA updates</strong>.</p>
           </article>
         </div>
       </div>
@@ -458,15 +458,15 @@
           <article class="spotlight-card green-glow">
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                <span class="status-pill green"> APP STORE • iOS 26 &amp; iPADOS 26</span>
-                <span class="mono" style="font-size:11px;color:var(--text-secondary);">Pure Swift 6 • Zero SDKs</span>
+                <span class="status-pill green"> APP STORE v1.0.4 • iOS 26 &amp; iPADOS 26</span>
+                <span class="mono" style="font-size:11px;color:var(--text-secondary);">Swift 6 • 75 Tests</span>
               </div>
               <h3 class="spotlight-title">AMR Client for iPhone &amp; iPad</h3>
               <ul class="app-bullet-list" style="margin-top:12px;">
-                <li>• <strong>Liquid Glass &amp; 2-Column iPad Console:</strong> Pure <code>#000000</code> OLED contrast, HLS Motion Covers, and persistent transport + catalog Split-View on iPad.</li>
-                <li>• <strong>Live Activities, Widgets &amp; Siri:</strong> Real-time sample-rate badges on your Lock Screen &amp; Dynamic Island, plus Home Screen and Control Center controls.</li>
-                <li>• <strong>Physical <code>+/-</code> Amp Volume &amp; Room Mic EQ:</strong> Nudge your hardware stereo amp with iPhone volume buttons and measure room acoustics from your listening chair (MEMS mic or USB-C <code>UMIK-1</code>).</li>
-                <li>• <strong>Offline Demo Mode Included:</strong> Tap <em>Try Interactive Demo</em> right after installing to explore the full 24/192 Signal Path and booklets even away from your Mac.</li>
+                <li>• <strong>Floating Mini-Player, 10 Vector Plaques &amp; iPad Split-View:</strong> Expandable Liquid Glass Now Playing sheet, 5-tab OLED UI, HLS Motion Covers, unified Catalog/Library Artist pages &amp; interactive Roon-style Booklet credits.</li>
+                <li>• <strong>120Hz Drag-and-Drop Queue &amp; Remote Mac OTA:</strong> Live queue reordering in Queue &amp; StandBy TV, <code>Stop After Current</code>, bulk <code>Play Next</code>, and <strong>1-tap Remote AMR Mac Server OTA updates</strong>.</li>
+                <li>• <strong>5–12 ms Lock Screen Fast-Path, Amp Wake &amp; Widgets:</strong> Music.app-grade Lock Screen art &amp; scrubbing, physical <code>+/-</code> amp volume, <code>±1%</code> fine steps, live amp Power/Warm-Up countdown, Control Center widgets &amp; Siri.</li>
+                <li>• <strong>Room Mic Auto-PEQ &amp; <code>SDM-Link v1</code> Telemetry:</strong> Live <code>8192-pt vDSP</code> mic/<code>UMIK-1</code> calibration, per-DAC Signal Path with Controlled Preamp roles, ALSA DMA / <code>ARQ</code> &amp; DSD512 telemetry, plus <strong>Offline Demo Mode</strong>.</li>
               </ul>
             </div>
 
@@ -497,7 +497,7 @@
                 <li>• <strong>Every Device on Your Wi-Fi:</strong> Open <code>http://&lt;your-mac&gt;.local:8080</code> on <strong>Android phones</strong>, <strong>Windows / Linux / macOS desktops</strong>, or older tablets—no accounts, no cloud, 1:1 feature parity.</li>
                 <li>• <strong>Installable Home-Screen PWA:</strong> Pin to Android or desktop for a borderless <code>#000000</code> OLED app with Lock Screen <code>MediaSession</code> transport controls.</li>
                 <li>• <strong>4K Living-Room TV StandBy Mode:</strong> Fullscreen animated covers, 60 fps 32-band logarithmic RTA spectrum, couch-readable TV Queue, and 16-zone reactive <strong>WLED Ambilight</strong>.</li>
-                <li>• <strong>Instant Guest QR &amp; Safety Locks:</strong> Let guests queue music via a camera QR (<code>?invite=token</code>) while locking DAC switching, DSP, and max amplifier volume.</li>
+                <li>• <strong>Instant Guest QR, Per-DAC Path &amp; Remote OTA:</strong> Share camera QR invites (<code>?invite=token</code>) with granular locks, inspect per-DAC custom Signal Paths, reorder queues via Drag-and-Drop, and trigger 1-click headless Mac OTA updates.</li>
               </ul>
             </div>
 
@@ -595,17 +595,17 @@
           </div>
           <h2 id="sdm-nos-heading" class="section-title">External 64-Bit SDM &amp; R2R NOS Mastering.</h2>
           <p class="section-desc">
-            Out of the box, AMR runs <strong>100% Bit-Perfect Passthrough</strong>. When you engage DSP, AMR moves the math onto native <code>FP64 UPOLS</code>, <code>AMX</code>, <code>NEON</code> &amp; <code>AVX2+FMA</code> kernels—driving local USB DACs up to <strong>768 kHz NOS / DSD256 DoP</strong> in <code>Exclusive Hog Mode</code> and Gigabit <strong>UPnP / DLNA Linux NAA</strong> endpoints up to <strong>Native DSD512 (24.58 MHz)</strong> &amp; <strong>768 kHz WAV</strong>, dropping to <code>0.0% GPU / &lt;0.2% CPU</code> on pause.
+            Out of the box, AMR runs <strong>100% Bit-Perfect Passthrough</strong>. When you engage DSP, AMR moves the math onto native <code>FP64 UPOLS</code>, <code>AMX</code>, <code>NEON</code> &amp; <code>AVX2+FMA</code> kernels—driving local USB DACs up to <strong>768 kHz NOS / DSD256 DoP</strong> in <code>Exclusive Hog Mode</code> and Linux endpoints via <strong><code>SDM-Link v1</code> Direct ALSA DMA (<code>:49153</code>)</strong> or <strong>UPnP / DLNA</strong> up to <strong>Native DSD512 (24.58 MHz)</strong> &amp; <strong>768 kHz WAV</strong>, dropping to <code>0.0% GPU / &lt;0.2% CPU</code> on pause.
           </p>
         </div>
 
         <!-- Light, Audiophile-Friendly 2-Card Pairing Guide -->
         <div class="dsp-dac-guide">
           <article class="dsp-guide-card">
-            <span class="status-pill green" style="align-self:flex-start;">1-BIT DSD DACS, I²S DDCS &amp; LINUX NAA (UPNP)</span>
-            <h3>Dynamic 7EC SDM — USB DSD256 DoP &amp; UPnP Native DSD512</h3>
+            <span class="status-pill green" style="align-self:flex-start;">1-BIT DSD DACS, I²S DDCS &amp; SDM-LINK V1 / UPNP NAA</span>
+            <h3>Dynamic 7EC SDM — <code>SDM-Link v1</code> &amp; UPnP Native DSD512</h3>
             <p>
-              Ideal for <strong>Singxer SU-2, Topping, SMSL, Matrix</strong> and Linux <code>MPD / upmpdcli</code> bridges (<strong>NanoPi NEO3, Volumio, MoOde</strong>). Streams bit-exact <strong>Philips <code>.dff</code> &amp; Sony <code>.dsf</code> Native DSD512</strong> using a covariant <strong>Dynamic 7EC</strong> pole-trajectory (<code>OBG 1.14–1.68</code>), 1-bit Shannon Entropy control, and <strong>Adaptive Radix-4 Viterbi Trails</strong> (<code>4–32</code> branches, <code>L=20</code>) with <code>ISI</code> pulse symmetry.
+              Ideal for <strong>Singxer SU-2, Topping, SMSL, Matrix</strong> and Linux endpoints (<strong>NanoPi NEO3, Holo Red, Volumio, MoOde, GentooPlayer</strong>). Streams <strong><code>SDM-Link v1</code> <code>UDP-ISO</code> Direct ALSA DMA</strong> (<code>&lt;15 µs</code> jitter, <code>20 Hz SACK</code> servo, <code>NACK ARQ</code>, True Gapless &amp; <code>"SDMH"</code> PLL hold), UPnP <code>.dff/.dsf</code> Native DSD512, or USB <code>DoP256</code> via 32-pt <strong>Dynamic 7EC</strong> (<code>Lee-OBG 1.14–1.58</code>, Markov <code>H₂ ≈ 0.90</code>), <code>256</code>-tap SACD ASRC &amp; <strong>Adaptive Viterbi Trails</strong> (<code>4–32</code> br, <code>L=20</code>).
             </p>
           </article>
 
@@ -623,7 +623,7 @@
           <div class="sdm-schematic-block">
             <div class="sdm-schematic-head">
               <div>
-                <div class="sdm-schematic-kicker green">01 • DYNAMIC 7EC SIGMA-DELTA ENGINE (USB DSD256 DoP • UPNP NATIVE DSD512)</div>
+                <div class="sdm-schematic-kicker green">01 • DYNAMIC 7EC SIGMA-DELTA ENGINE (SDM-LINK V1 ALSA DMA • UPNP NATIVE DSD512 • USB DoP256)</div>
                 <h3>Dynamic 7EC Pole-Trajectory, Adaptive Viterbi Trails (L=20) &amp; 1-Bit PDM</h3>
               </div>
               <div class="lab-segmented" role="tablist" aria-label="SDM Modulator Mode">
@@ -702,18 +702,18 @@
 
                 <line x1="806" y1="63" x2="838" y2="63" stroke="#30d158" stroke-width="2" marker-end="url(#sdmArrGreen)"/>
 
-                <!-- Node 5: USB DoP256 / UPnP Native DSD512 -->
+                <!-- Node 5: SDM-Link v1 / UPnP Native DSD512 / USB DoP256 -->
                 <rect x="842" y="24" width="124" height="78" rx="11" fill="#0e1611" stroke="rgba(48,209,88,0.5)"/>
-                <text x="904" y="47" text-anchor="middle" fill="#30d158" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">USB / UPnP</text>
-                <text x="904" y="64" text-anchor="middle" fill="#d0d0da" font-family="ui-monospace, monospace" font-size="8.5">DoP256 / Native DSD512</text>
-                <circle id="sdm-lock-led" cx="857" cy="84" r="3.0" fill="#30d158"/>
-                <text x="865" y="87" fill="#9e9ea6" font-family="ui-monospace, monospace" font-size="8.2">.dff/.dsf • 24.58M</text>
+                <text x="904" y="47" text-anchor="middle" fill="#30d158" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700">SDM-Link / UPnP</text>
+                <text x="904" y="64" text-anchor="middle" fill="#d0d0da" font-family="ui-monospace, monospace" font-size="8.3">UDP-ISO • Native DSD512</text>
+                <circle id="sdm-lock-led" cx="855" cy="84" r="3.0" fill="#30d158"/>
+                <text x="863" y="87" fill="#9e9ea6" font-family="ui-monospace, monospace" font-size="8.1">ALSA DMA • DoP256</text>
 
                 <!-- Animated Error Feedback Loop (Delta / z^-1) -->
                 <path id="sdm-fb-line" class="anim-dash-rev" d="M 822 63 L 822 152 L 380 152 L 380 89" fill="none" stroke="#ff9f0a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#sdmArrAmber)"/>
                 <g id="sdm-wire-pulses"></g>
                 <rect x="424" y="135" width="360" height="32" rx="8" fill="#12100c" stroke="rgba(255,159,10,0.45)"/>
-                <text x="604" y="155" text-anchor="middle" fill="#ff9f0a" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700">z⁻¹ Dynamic Pole Feedback (OBG 1.14–1.68 • 45.3 μs Lookahead)</text>
+                <text x="604" y="155" text-anchor="middle" fill="#ff9f0a" font-family="ui-monospace, monospace" font-size="9.3" font-weight="700">z⁻¹ Dynamic Pole Feedback (Lee-OBG 1.14–1.58 • 256-Tap ASRC)</text>
 
                 <!-- Divider -->
                 <line x1="14" y1="194" x2="966" y2="194" stroke="#181820"/>
@@ -797,7 +797,7 @@
                 <!-- Node 3: 5-Tap ZOH sinc^-1 Pre-Compensation (runs in linear FP64 before ISP!) -->
                 <rect id="nos-zoh-box" x="338" y="24" width="114" height="78" rx="11" fill="#0d0d11" stroke="#282832"/>
                 <text x="395" y="48" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12.2" font-weight="700">ZOH sinc⁻¹</text>
-                <text x="395" y="65" text-anchor="middle" fill="#70d7ff" font-family="ui-monospace, monospace" font-size="8.7">5-Tap • +0.01 dB</text>
+                <text x="395" y="65" text-anchor="middle" fill="#70d7ff" font-family="ui-monospace, monospace" font-size="7.9">5-Tap • +0.22 dB @20k</text>
                 <text x="395" y="85" text-anchor="middle" fill="#8e8e98" font-family="ui-monospace, monospace" font-size="8.4">Lin / 0% Pre-Ring</text>
 
                 <line x1="452" y1="63" x2="476" y2="63" stroke="#70d7ff" stroke-width="1.7" marker-end="url(#nosArrCyan)"/>
@@ -819,12 +819,12 @@
 
                 <line x1="812" y1="63" x2="838" y2="63" stroke="#30d158" stroke-width="2" marker-end="url(#nosArrGreen)"/>
 
-                <!-- Node 6: USB Hog / UPnP WAV R2R NOS DAC -->
+                <!-- Node 6: SDM-Link v1 / USB Hog / UPnP WAV R2R NOS DAC -->
                 <rect x="842" y="24" width="124" height="78" rx="11" fill="#0e1611" stroke="rgba(48,209,88,0.5)"/>
-                <text x="904" y="48" text-anchor="middle" fill="#30d158" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">USB / UPnP NOS</text>
-                <text id="nos-dac-rate-lbl" x="904" y="65" text-anchor="middle" fill="#d0d0da" font-family="ui-monospace, monospace" font-size="9.0">705.6 / 768 kHz</text>
-                <circle id="nos-lock-led" cx="860" cy="84" r="3.1" fill="#30d158"/>
-                <text x="869" y="87" fill="#9e9ea6" font-family="ui-monospace, monospace" font-size="8.6">Discrete R2R</text>
+                <text x="904" y="48" text-anchor="middle" fill="#30d158" font-family="-apple-system, sans-serif" font-size="11.4" font-weight="700">SDM-Link / USB</text>
+                <text id="nos-dac-rate-lbl" x="904" y="65" text-anchor="middle" fill="#d0d0da" font-family="ui-monospace, monospace" font-size="8.8">705.6 / 768k S32_LE</text>
+                <circle id="nos-lock-led" cx="858" cy="84" r="3.1" fill="#30d158"/>
+                <text x="867" y="87" fill="#9e9ea6" font-family="ui-monospace, monospace" font-size="8.4">Discrete R2R NOS</text>
 
                 <!-- Animated Gerzon-Craven Feedback Loop (inside Quantizer/Shaper stage) -->
                 <path id="nos-fb-line" class="anim-dash-rev" d="M 796 102 L 796 152 L 674 152 L 674 106" fill="none" stroke="#70d7ff" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#nosArrCyan)"/>
@@ -879,19 +879,19 @@
               <p><code>Sinc-M 262k</code> UPOLS &amp; 5-tap <code>ZOH sinc⁻¹</code> run in unclipped <code>0.0 dB</code> FP64; then a <strong><code>16×–64×</code> <code>C¹</code> Bartlett look-ahead ISP</strong> (<code>-0.01 dBFS</code>, <code>0.67 ms</code>) tames Gibbs peaks with <code>0.00%</code> overshoot.</p>
             </div>
             <div class="sdm-step-card">
-              <div class="sdm-step-num">02 • Dynamic 7EC</div>
+              <div class="sdm-step-num">02 • Dynamic 7EC &amp; ASRC</div>
               <h3>Symplectic Pole-Trajectory</h3>
-              <p>Covariant 7-integrator state-balanced loop dynamically sweeps <code>OBG 1.14–1.68</code> with 1-bit Shannon Entropy control and <code>45.3 μs</code> lookahead at <code>&lt;0.3%</code> overhead.</p>
+              <p>32-pt state-balanced loop sweeps <code>Lee-OBG 1.14–1.58</code> with Markov entropy (<code>H₂ ≈ 0.90</code>) for <code>+4.8 dB</code> low-level SNR, plus a <code>256</code>-tap <code>FP64</code> SACD ASRC (<code>&gt;160 dB</code>).</p>
             </div>
             <div class="sdm-step-card">
               <div class="sdm-step-num">03 • Adaptive Trails</div>
               <h3>Radix-4 (4–32 br, L=20)</h3>
-              <p>Multi-Tier Adaptive Trellis Governor dynamically scales <code>ARM64 NEON</code> &amp; <code>AVX2+FMA</code> search depth (<code>4–32</code> branches, <code>L=20</code>) with zero-distortion <code>ISI</code> symmetry.</p>
+              <p>Multi-Tier Adaptive Trellis Governor dynamically scales <code>ARM64 NEON</code> &amp; <code>AVX2+FMA</code> search depth (<code>4–32</code> branches, <code>L=20</code>) with hysteresis &amp; zero-distortion <code>ISI</code> symmetry.</p>
             </div>
             <div class="sdm-step-card">
-              <div class="sdm-step-num">04 • USB &amp; UPnP NAA</div>
-              <h3>DoP256 &amp; Native DSD512</h3>
-              <p>Drives USB DACs via <code>DoP256</code> / <code>768k 20-bit R2R</code> (<code>AMRHiResBridge</code> 1:1) or streams Gigabit <strong>UPnP Native DSD512 (<code>.dff/.dsf</code>)</strong> &amp; <code>768k WAV</code> to Linux MPD.</p>
+              <div class="sdm-step-num">04 • SDM-Link v1 &amp; UPnP</div>
+              <h3>Direct ALSA DMA &amp; DSD512</h3>
+              <p>Streams <strong><code>SDM-Link v1</code> (<code>UDP-ISO :49153</code>, <code>&lt;15 µs</code>, <code>SACK/ARQ</code>, True Gapless &amp; <code>"SDMH"</code> PLL hold)</strong>, UPnP Native <code>DSD512</code> (<code>.dff/.dsf</code>), or USB <code>DoP256</code> / <code>768k</code>.</p>
             </div>
           </div>
         </div>
@@ -1196,9 +1196,9 @@
         <div class="ecosystem-grid">
           <div class="hw-matrix-grid">
             <article class="hw-card">
-              <span class="status-pill green" style="align-self:flex-start;">USB AUDIO CLASS 2 &amp; I²S</span>
+              <span class="status-pill green" style="align-self:flex-start;">USB AUDIO CLASS 2 &amp; PER-DAC PATH</span>
               <h3>R2R Ladders, DSD DACs &amp; DDCs</h3>
-              <p>3-stage hardware verifier + bundled <code>AMRHiResBridge.driver</code> (<code>44.1–384 kHz</code>) preserve 1:1 <code>192 kHz</code> capture in Hog Mode, strict <code>20-bit R2R</code> (<code>&lt;&lt; 12</code>) &amp; custom DDC/Preamp Signal Path nodes.</p>
+              <p>3-stage hardware verifier + signed <code>AMRHiResBridge.driver</code> (<code>44.1–384 kHz</code>) preserve 1:1 <code>192 kHz</code> capture in Hog Mode, strict <code>20-bit R2R</code> (<code>&lt;&lt; 12</code>) &amp; per-DAC Signal Path Topology (DDC, Preamp, Power Amp, Speakers).</p>
               <div class="hw-tags-wrap">
                 <span class="hw-tag">LAiV Harmony R2R</span>
                 <span class="hw-tag">Singxer SU-2</span>
@@ -1212,7 +1212,7 @@
             <article class="hw-card">
               <span class="status-pill green" style="align-self:flex-start;">10 BRANDS • AUTO-WAKE &amp; STANDBY</span>
               <h3>Direct TCP Integrated Amplifiers</h3>
-              <p><code>±1%</code> TCP volume, <strong>Auto-Wake</strong> (with relay warm-up countdown), <strong>Auto-Standby</strong>, <code>Max Volume Cap</code>, <code>Zero-Jump Guard</code>, and bit-perfect <code>iTunNORM</code> SoundCheck.</p>
+              <p><code>±1%</code> TCP volume, <strong>Auto-Wake</strong> (with live warm-up countdown), <strong>Auto-Standby</strong>, Controlled Preamp Signal Path roles, <code>Zero-Jump Guard</code>, and bit-perfect <code>iTunNORM</code> SoundCheck.</p>
               <div class="hw-tags-wrap">
                 <span class="hw-tag">Rotel</span>
                 <span class="hw-tag">Hegel</span>
@@ -1228,23 +1228,25 @@
             </article>
 
             <article class="hw-card">
-              <span class="status-pill cyan" style="align-self:flex-start;">UPNP NATIVE DSD512 &amp; 768K WAV</span>
-              <h3>Gigabit Linux NAA, UPnP &amp; BluOS</h3>
-              <p>Live HTTP <strong>Philips <code>.dff</code> &amp; Sony <code>.dsf</code> Native <code>DSD64–DSD512</code></strong> + <code>768 kHz</code> HQ NOS WAV (<code>S24_LE/S32_LE</code>) to Linux <code>MPD / upmpdcli</code> bridges, plus <code>24/192</code> BluOS relay.</p>
+              <span class="status-pill cyan" style="align-self:flex-start;">SDM-LINK V1 &amp; UPNP NATIVE DSD512</span>
+              <h3>Direct ALSA DMA, UPnP &amp; BluOS</h3>
+              <p><strong><code>SDM-Link v1</code> (<code>UDP-ISO :49153</code>, <code>&lt;15 µs</code>, <code>SACK/ARQ</code>, True Gapless &amp; <code>"SDMH"</code> PLL hold)</strong> + UPnP <code>.dff/.dsf</code> Native <code>DSD512</code> &amp; <code>768k WAV</code> to Linux NAA/MPD, plus <code>24/192</code> BluOS.</p>
               <div class="hw-tags-wrap">
-                <span class="hw-tag">MPD + upmpdcli</span>
+                <span class="hw-tag">SDM-Link v1 :49153</span>
                 <span class="hw-tag">NanoPi NEO3</span>
+                <span class="hw-tag">Holo Red</span>
+                <span class="hw-tag">MPD + upmpdcli</span>
                 <span class="hw-tag">Volumio / MoOde</span>
-                <span class="hw-tag">Bluesound NODE</span>
-                <span class="hw-tag">Eversolo / WiiM</span>
+                <span class="hw-tag">Bluesound / WiiM</span>
               </div>
             </article>
 
             <article class="hw-card">
-              <span class="status-pill crimson" style="align-self:flex-start;">ICLOUD + SMART HOME</span>
-              <h3>iCloud Sync, Home Assistant &amp; WLED</h3>
-              <p>Two-way iCloud Drive sync for DSP presets &amp; Room EQ; UPnP MediaRenderer (<code>:8090</code>) with GENA port isolation, TTS audio ducking, and <code>60 FPS</code> 16-zone WLED Ambilight.</p>
+              <span class="status-pill crimson" style="align-self:flex-start;">REMOTE OTA • ICLOUD • SMART HOME</span>
+              <h3>Headless OTA, iCloud, HA &amp; WLED</h3>
+              <p>1-tap <strong>Remote Headless OTA</strong> (<code>SHA-256</code> + <code>Developer ID</code> + zero quarantine), two-way iCloud Drive sync, auto log rotation, UPnP MediaRenderer (<code>:8090</code>) TTS ducking &amp; <code>60 FPS</code> WLED.</p>
               <div class="hw-tags-wrap">
+                <span class="hw-tag">Remote Mac OTA</span>
                 <span class="hw-tag">iCloud Drive Sync</span>
                 <span class="hw-tag">WLED :21324 / :4048</span>
                 <span class="hw-tag">UPnP :8090</span>
@@ -1281,7 +1283,7 @@
             <thead>
               <tr>
                 <th scope="col">Capability</th>
-                <th scope="col" class="col-amr">AMR v3.1.0 + iOS</th>
+                <th scope="col" class="col-amr">AMR v3.1.0 + iOS v1.0.4</th>
                 <th scope="col">AirPlay 2</th>
                 <th scope="col">iTunes Remote</th>
                 <th scope="col">Roon</th>
@@ -1303,14 +1305,14 @@
                 <td class="cmp-yes">✓ Local / Qobuz / Tidal</td>
               </tr>
               <tr>
-                <td><strong>Dynamic 7EC Native DSD512 (UPnP) &amp; 768k R2R NOS Ultra</strong></td>
-                <td class="col-amr cmp-yes">✓ UPOLS 262k + LNS15/NS9</td>
+                <td><strong>SDM-Link v1 / UPnP Native DSD512 &amp; 768k R2R NOS Ultra</strong></td>
+                <td class="col-amr cmp-yes">✓ 262k + 64× ISP + LNS15</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-no">✕ None</td>
                 <td class="cmp-yes">✓ Paid Core (HQP Extra)</td>
               </tr>
               <tr>
-                <td><strong>Native iOS &amp; iPadOS App + Zero-Install :8080 Web PWA</strong></td>
+                <td><strong>Native iOS v1.0.4 App (120Hz Queue, OTA) + :8080 Web PWA</strong></td>
                 <td class="col-amr cmp-yes">✓ Free App Store + PWA</td>
                 <td class="cmp-no">✕ System Sheet Only</td>
                 <td class="cmp-partial">Legacy 2010s UI</td>
@@ -1368,7 +1370,7 @@
               </div>
               <h3 style="margin-top:12px;font-size:23px;font-weight:800;">AMR Server v3.1.0 “Schumann”</h3>
               <p style="margin-top:4px;font-size:13.5px;color:var(--text-secondary);">
-                Apple Developer ID signed &amp; notarized Menu Bar server with <code>44.1–192 kHz</code> bit-perfect sync, <strong>Dynamic 7EC Native DSD512 (UPnP) &amp; 768k R2R NOS Ultra</strong>, <code>AMRHiResBridge</code>, 10-brand TCP amp lifecycle, and built-in <code>:8080</code> Web PWA.
+                Apple Developer ID signed &amp; notarized Menu Bar server (555 unit tests) with <strong><code>SDM-Link v1</code> Direct ALSA DMA &amp; UPnP Native DSD512</strong>, <code>768k</code> R2R NOS Ultra + <code>64×</code> C¹ ISP, <code>AMRHiResBridge</code>, 10-brand TCP amp lifecycle &amp; Remote Headless OTA.
               </p>
               <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg" class="btn btn-primary">↓ Download Universal .dmg</a>
@@ -1408,11 +1410,11 @@
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                 <span class="status-pill green">2 • NATIVE IPHONE &amp; IPAD APP</span>
-                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">iOS 26+ &amp; iPadOS 26+ • Swift 6</span>
+                <span class="mono" style="font-size:11.5px;color:var(--text-secondary);">v1.0.4 • iOS 26+ &amp; iPadOS 26+ • Swift 6</span>
               </div>
-              <h3 style="margin-top:12px;font-size:23px;font-weight:800;">AMR Client on the App Store</h3>
+              <h3 style="margin-top:12px;font-size:23px;font-weight:800;">AMR Client v1.0.4 on the App Store</h3>
               <p style="margin-top:4px;font-size:13.5px;color:var(--text-secondary);">
-                Pure OLED &amp; Liquid Glass companion with Lock Screen Live Activities, Control Center widgets, Siri Shortcuts, live mic Room Auto-PEQ, physical <code>+/-</code> amp volume &amp; Offline Demo Mode.
+                Full v3.1 parity: <code>120Hz</code> Drag-and-Drop queue, <code>5–12 ms</code> Lock Screen fast-path, Amp Power/Warm-Up &amp; <code>±1%</code> steps, <code>SDM-Link v1</code> &amp; per-DAC Signal Path, Remote Mac OTA, mic Auto-PEQ &amp; Offline Demo Mode.
               </p>
               <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="https://apps.apple.com/us/app/amr-client/id6841681458" target="_blank" rel="noopener noreferrer" class="btn btn-appstore">
@@ -1525,11 +1527,11 @@
 
           <details class="faq-item">
             <summary>
-              <span>How does AMR stream Native DSD512 &amp; 768 kHz NOS over UPnP / DLNA vs. local USB?</span>
+              <span>How does AMR stream Native DSD512 &amp; 768 kHz NOS over SDM-Link v1 and UPnP / DLNA vs. local USB?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              Over local USB in macOS <code>Exclusive Hog Mode</code>, AMR drives DACs up to <strong>DSD256 DoP (12.29 MHz)</strong> and <strong>768 kHz R2R NOS</strong> (with <code>Sinc-M 262k</code> UPOLS, <code>LNS15 / NS9</code>, strict <code>20-bit R2R</code> &amp; <code>ZOH sinc⁻¹</code>). To go even further to <strong>Native DSD512 (24.58 MHz)</strong>, point AMR at any Gigabit Linux <code>UPnP / DLNA</code> NAA bridge running <code>MPD + upmpdcli</code> (such as a NanoPi NEO3, Volumio, or MoOde)—AMR streams live zero-seek Philips <code>.dff</code> / Sony <code>.dsf</code> or <code>768 kHz</code> WAV directly with Dynamic 7EC and Adaptive Viterbi Trails.
+              Over local USB in macOS <code>Exclusive Hog Mode</code>, AMR drives DACs up to <strong>DSD256 DoP (12.29 MHz)</strong> and <strong>768 kHz R2R NOS</strong> (with <code>Sinc-M 262k</code> UPOLS, <code>ZOH sinc⁻¹</code>, post-Sinc <code>16×–64×</code> <code>C¹</code> Bartlett True-Peak ISP at <code>-0.01 dBFS</code>, <code>LNS15 / NS9</code> &amp; strict <code>20-bit R2R</code>). To unlock <strong>Native DSD512 (24.58 MHz)</strong> with zero DoP overhead, stream to any Linux ALSA endpoint (<em>NanoPi NEO3, Holo Red, Volumio, MoOde, GentooPlayer</em>) either via <strong><code>SDM-Link v1</code> Direct ALSA DMA</strong> (<code>:49153</code> <code>UDP-ISO</code>, <code>&lt;15 µs</code> jitter, <code>20 Hz SACK</code> servo, <code>NACK ARQ</code>, True Gapless &amp; <code>"SDMH"</code> PLL hold) or standard <strong>UPnP / DLNA</strong> (<code>.dff</code>/<code>.dsf</code> &amp; <code>768k</code> WAV).
             </div>
           </details>
 
@@ -1561,7 +1563,7 @@
     <div class="container footer-grid">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="./assets/icon-pwa.svg" alt="AMR" width="26" height="26" style="border-radius:6px;">
-        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — macOS v3.1.0 “Schumann” + iOS &amp; iPadOS v1.0 • Built for Apple Music • MIT Open Source</span>
+        <span class="mono" style="font-size:12px;color:var(--text-secondary);">AMR — macOS v3.1.0 “Schumann” + iOS &amp; iPadOS v1.0.4 • Built for Apple Music • MIT Open Source</span>
       </div>
 
       <nav class="footer-links" aria-label="Footer Links">
@@ -1610,10 +1612,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./js/data.js?v=6" defer></script>
+  <script src="./js/data.js?v=7" defer></script>
   <script src="./js/devices-demo.js" defer></script>
   <script src="./js/experience.js" defer></script>
-  <script src="./js/dsp-animations.js?v=6" defer></script>
+  <script src="./js/dsp-animations.js?v=7" defer></script>
   <script src="./js/charts-lab.js?v=6" defer></script>
   <script src="./js/architecture.js" defer></script>
   <script src="./js/main.js" defer></script>

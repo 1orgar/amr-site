@@ -188,9 +188,9 @@
       const isDynamic = mode !== "m1";
       updateStaticModeLabels(mode);
 
-      // Dynamic Symplectic Pole-Trajectory envelope (OBG 1.14 .. 1.68) & Adaptive Trellis tier
+      // Dynamic Symplectic Pole-Trajectory envelope (Lee-OBG 1.14 .. 1.58) & Adaptive Trellis tier
       const activity = 0.5 + 0.5 * Math.sin(t * 0.72);
-      const obgVal = 1.14 + activity * 0.54;
+      const obgVal = 1.14 + activity * 0.44;
       let activeTierM = 16;
       let activeBranches = 32;
       let visibleTrails = 16;
@@ -564,7 +564,7 @@
         fbLabel.setAttribute("fill", isRaw ? "#ff9f0a" : "#70d7ff");
       }
       if (dacRateLbl) {
-        dacRateLbl.textContent = isRaw ? "44.1 kHz (Raw ZOH)" : "705.6 / 768 kHz";
+        dacRateLbl.textContent = isRaw ? "44.1 kHz (Raw ZOH)" : "705.6 / 768k S32_LE";
       }
       if (interpTitle) {
         interpTitle.textContent = isRaw

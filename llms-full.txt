@@ -1,15 +1,27 @@
-# AMR — Audio & Music Remote v3.0.0 — Complete Technical Architecture & Reference (`llms-full.txt`)
+# AMR — Audio & Music Remote v3.1.0 ("Schumann") + AMR Client v1.0.4 — Complete Technical Architecture & Reference (`llms-full.txt`)
 
 > *Your Mac’s music and audio, controlled from anywhere.*
 > Comprehensive engineering whitepaper for AI assistants, search indexers, RAG pipelines, audiophiles, and smart-home developers.
 > Product Site: https://amraudio.app/
-> iOS & iPadOS App Store (`AMR Client` v1.0): https://apps.apple.com/us/app/amr-client/id6841681458
-> iOS & iPadOS Source Repository (Swift 6): https://github.com/1orgar/amr-client-ios
-> macOS Server Repository: https://github.com/1orgar/amr
+> iOS & iPadOS App Store (`AMR Client` v1.0.4): https://apps.apple.com/us/app/amr-client/id6841681458
+> iOS & iPadOS Source Repository (Swift 6, 75 tests): https://github.com/1orgar/amr-client-ios
+> macOS Server Repository (v3.1.0, 555 tests): https://github.com/1orgar/amr
 > Homebrew Cask: `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr` (https://github.com/1orgar/homebrew-tap)
 > Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg
 > Privacy Policy: https://amraudio.app/privacy
 > License: MIT (100% Free & Open Source, $0)
+
+---
+
+## 0. What's New in AMR Server v3.1.0 ("Schumann") & AMR Client v1.0.4
+
+- **`SDM-Link v1` Direct ALSA DMA Binary Transport (`:49153` `UDP-ISO` / `TCP`, `sdm-ctl v0.6.0`)**: Auto-discovers Linux ALSA endpoints (`SSDP`, UPnP `<X_SDMLINK>`, Bonjour `_sdmlink._tcp.`, manual `sdmlink://IP[:port]`) and streams `1360 B` MTU isochronous UDP with IEEE 802.3 CRC32, `< 15 µs` hybrid pacing, `20 Hz` `SACK` ALSA buffer servo, 256-slot selective `NACK` ARQ, In-Band `"SDMR"` online switching, True Gapless (`AckGapless`), and `"SDMH"` DAC PLL clock-hold across **Native 1-bit `DSD64–DSD512` (`DSD_U32_BE/LE`)**, **`HQ NOS PCM` (`S32_LE` up to `768 kHz`)**, DoP fallback, and Bit-Perfect PCM.
+- **Direct Gigabit `UPnP / DLNA` Native `DSD64–DSD512` (`.dff`/`.dsf`) & `768 kHz` WAV**: Zero-seek Philips DSDIFF 1.5 and Sony DSF v1 live streaming to Linux `mpd / upmpdcli` bridges (NanoPi NEO3, Holo Red, Volumio, MoOde, GentooPlayer).
+- **Covariant `DSD512 Dynamic 7EC`, `256`-Tap `FP64` SACD ASRC & Adaptive Radix-4 Trellis**: 32-pt pre-synthesized trajectory (`Lee-OBG 1.14–1.58`), Markov 1-bit entropy (`H2 ≈ 0.90`), `+4.8 dB` low-level SNR, `4–32` branches (`L=20`) with Multi-Tier Adaptive Trellis Governor.
+- **`HQ NOS PCM Ultra` & Post-Oversampler `16×–64×` `C¹` Bartlett True-Peak ISP Limiter**: Zero-latency `Sinc-M 262k` UPOLS (`-203 dB`) & `AMX 65k` (`-194.4 dB`, `0%` pre-ring), exact 5-tap `ZOH sinc⁻¹` (`+0.22 dB @ 20 kHz`), post-Sinc `NOSTruePeakOversampledLimiter` (`-0.01 dBFS`, `0.67 ms` `C¹` S-curve, `0.00%` overshoot, `100%` bit-linear `gain == 1.0` at `0 dB` headroom), `Gerzon–Craven LNS15` (`-54.5 dB` @ `2–5 kHz`) & tube `NS9`, and strict `20-bit R2R` (`<< 12`) MSB masking.
+- **Signed `AMRHiResBridge.driver` (`44.1–384 kHz`) & `Stereo Master Enforcement`**: Preserves 1:1 `176.4/192 kHz` capture during USB `Hog Mode` and prevents hidden `48 kHz` Dolby Atmos downmixes.
+- **Per-DAC Custom Signal Path Topology, `10`-Brand TCP Amp Lifecycle & Remote Headless OTA**: Per-DAC stages + Controlled Preamp roles; 10 TCP amp brands (Rotel, Denon/Marantz, Hegel, NAD, Lyngdorf, Yamaha YNCA, Onkyo/Pioneer eISCP, Anthem, McIntosh, Cambridge) with `±1%` step, `Auto-Wake` & `Auto-Standby`; 1-tap remote Mac OTA updates (`SHA-256`, `Developer ID`, `spctl`, zero quarantine); `555` macOS tests (`~80%` coverage).
+- **AMR Client v1.0.4 (iOS 26 / iPadOS 26)**: Full v3.1 parity with `120Hz` Drag-and-Drop queue & `Stop After Current`, `5–12 ms` Lock Screen HTTP fast-path, floating mini-player + 10 vector plaques, Amp Power/Warm-Up & `±1%` controls, `SDM-Link v1` ALSA/ARQ & per-DAC Signal Path telemetry, unified Catalog/Library Artist pages, Roon-style interactive Booklet credits, 1-tap Remote Mac OTA installation, and `75` Swift Testing tests (`~91%` coverage).
 
 ---
 
