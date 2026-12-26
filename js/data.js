@@ -451,8 +451,8 @@ window.AMR_DATA = {
       protocol: "_amr._tcp • WS :8080 • AppIntents"
     },
     pwa: {
-      title: "Zero-Install OLED PWA & Per-Device Auth",
-      summary: "Persistent WebSocket remote for iPhone, iPad, Android, Desktop & 4K Smart TVs with triple-stored device UID (Cookie + localStorage + CacheStorage), per-device Lock Screen MediaSession toggles, and camera QR invites.",
+      title: "Zero-Install OLED PWA & iOS-Parity Controls",
+      summary: "Persistent WebSocket remote for iPhone, iPad, Android, Desktop & 4K Smart TVs with 3-tab Signal Path + Blind DSP A/B & PEQ A/B, Audiophile Sleep Timer (with TCP Amp Standby), 4-phase Continuity iPhone Mic Room Auto-PEQ over LAN HTTP, Tandem OLED Burn-In Shield, and QR invites.",
       framework: "Network.framework + WebKit PWA",
       threading: "Async NWListener (:8080)",
       latency: "< 15 ms Optimistic IPC",
@@ -476,7 +476,7 @@ window.AMR_DATA = {
     },
     bridge: {
       title: "MusicBridge, MusicKit JWT & iTunesLibrary",
-      summary: "Hybrid control layer combining AppleEvents/ScriptingBridge, native iTunesLibrary framework catalog reads, Keychain-backed ES256 MusicKit tokens, and proactive MusicAppLifecycleManager hang recovery.",
+      summary: "Hybrid control layer combining AppleEvents/ScriptingBridge, native iTunesLibrary framework catalog reads, Zero-Keychain AES-256-GCM vault & ES256 MusicKit tokens, and proactive MusicAppLifecycleManager hang recovery.",
       framework: "ScriptingBridge • iTunesLibrary • CryptoKit",
       threading: "Non-blocking Actor / Watchdog",
       latency: "Two-tier ~15 ms state poller",
