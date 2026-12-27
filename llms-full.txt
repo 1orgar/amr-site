@@ -1,11 +1,11 @@
-# AMR — Audio & Music Remote v3.1.0 ("Schumann") + AMR Client v1.0.4 — Complete Technical Architecture & Reference (`llms-full.txt`)
+# AMR — Audio & Music Remote v3.1.1 ("Schumann") + AMR Client v1.0.4 — Complete Technical Architecture & Reference (`llms-full.txt`)
 
 > *Your Mac’s music and audio, controlled from anywhere.*
 > Comprehensive engineering whitepaper for AI assistants, search indexers, RAG pipelines, audiophiles, and smart-home developers.
 > Product Site: https://amraudio.app/
 > iOS & iPadOS App Store (`AMR Client` v1.0.4): https://apps.apple.com/us/app/amr-client/id6841681458
 > iOS & iPadOS Source Repository (Swift 6, 75 tests): https://github.com/1orgar/amr-client-ios
-> macOS Server Repository (v3.1.0, 644 tests): https://github.com/1orgar/amr
+> macOS Server Repository (v3.1.1, 645 tests): https://github.com/1orgar/amr
 > Homebrew Cask: `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr` (https://github.com/1orgar/homebrew-tap)
 > Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg
 > Privacy Policy: https://amraudio.app/privacy
@@ -13,14 +13,14 @@
 
 ---
 
-## 0. What's New in AMR Server v3.1.0 ("Schumann") & AMR Client v1.0.4
+## 0. What's New in AMR Server v3.1.1 ("Schumann") & AMR Client v1.0.4
 
 - **`SDM-Link v1` Direct ALSA DMA Binary Transport (`:49153` `UDP-ISO` / `TCP`, `sdm-ctl v0.8.1+`)**: Auto-discovers Linux ALSA endpoints (`SSDP`, UPnP `<X_SDMLINK>`, Bonjour `_sdmlink._tcp.`, manual `sdmlink://IP[:port]`) and streams `1360 B` MTU isochronous UDP (`DSCP EF 0xB8`) from an `mlock`-pinned `8 MiB` lock-free SPSC ring with IEEE 802.3 CRC32, `< 10 µs` Mach RT `mach_wait_until` micro-batch pacing (`0.000 ppm` sub-ns carry), `20 Hz` `SACK` ALSA buffer `PI-PLL` (`600‰`), `1024`-slot selective `NACK` ARQ, `"SDMV"` E2E ALSA DMA `StreamCRC32` verification, In-Band `"SDMR"` online switching, True Gapless (`AckGapless`), and `"SDMH"` DAC PLL clock-hold across **Native 1-bit `DSD64–DSD512` (`DSD_U32_BE/LE`)**, **`HQ NOS PCM` (`S32_LE` up to `768 kHz`)**, DoP fallback, and Bit-Perfect PCM.
 - **Direct Gigabit `UPnP / DLNA` Native `DSD64–DSD512` (`.dff`/`.dsf`) & `768 kHz` WAV**: Zero-seek Philips DSDIFF 1.5 and Sony DSF v1 live streaming to Linux `mpd / upmpdcli` bridges (NanoPi NEO3, Holo Red, Volumio, MoOde, GentooPlayer).
 - **Covariant `DSD512 Dynamic 7EC`, `256`-Tap `FP64` SACD ASRC & Adaptive Radix-4 Trellis**: 32-pt pre-synthesized trajectory (`Lee-OBG 1.14–1.58`), Markov 1-bit entropy (`H2 ≈ 0.90`), `+4.8 dB` low-level SNR, `4–32` branches (`L=20`) with Multi-Tier Adaptive Trellis Governor.
 - **`HQ NOS PCM Ultra` & Post-Oversampler `16×–64×` `C¹` Bartlett True-Peak ISP Limiter**: Zero-latency `Sinc-M 262k` UPOLS (`-203 dB`) & `AMX 65k` (`-194.4 dB`, `0%` pre-ring), exact 5-tap `ZOH sinc⁻¹` (`+0.22 dB @ 20 kHz`), post-Sinc `NOSTruePeakOversampledLimiter` (`-0.01 dBFS`, `0.67 ms` `C¹` S-curve, `0.00%` overshoot, `100%` bit-linear `gain == 1.0` at `0 dB` headroom), `Gerzon–Craven LNS15` (`-54.5 dB` @ `2–5 kHz`) & tube `NS9`, and strict `20-bit R2R` (`<< 12`) MSB masking.
 - **Signed `AMRHiResBridge.driver` (`44.1–384 kHz`), `Stereo Master Enforcement` & 4-Phase Continuity iPhone Mic Room `Auto-PEQ`**: Preserves 1:1 `176.4/192 kHz` capture during USB `Hog Mode`, prevents hidden `48 kHz` Dolby Atmos downmixes, and runs zero-HTTPS LAN HTTP Room Acoustic calibration defaulting to paired Apple Continuity iPhone Microphones (`6.0 s` steady-state `-14 dBFS` Pink Noise, immune to iOS WebSocket background suspension).
-- **Per-DAC Custom Signal Path Topology, iOS-Parity Web PWA UX, `10`-Brand TCP Amp Lifecycle & Remote Headless OTA**: Per-DAC stages + Controlled Preamp roles; 3-tab Signal Path + Blind DSP A/B & Room PEQ A/B, Sleep Timer with TCP Amp Standby, and StandBy Tandem OLED Burn-In Shield; 10 TCP amp brands (Rotel, Denon/Marantz, Hegel, NAD, Lyngdorf, Yamaha YNCA, Onkyo/Pioneer eISCP, Anthem, McIntosh, Cambridge) with `±1%` step, `Auto-Wake` & `Auto-Standby`; 1-tap remote Mac OTA updates (`SHA-256`, `Developer ID`, `spctl`, zero quarantine); `644` macOS tests (`~80%` coverage).
+- **Per-DAC Custom Signal Path Topology, iOS-Parity Web PWA UX, `10`-Brand TCP Amp Lifecycle & Remote Headless OTA**: Per-DAC stages + Controlled Preamp roles; 3-tab Signal Path + Blind DSP A/B & Room PEQ A/B, Sleep Timer with TCP Amp Standby, and StandBy Tandem OLED Burn-In Shield; 10 TCP amp brands (Rotel ASCII v2/v1 dual polling + standby conservation, Denon/Marantz, Hegel, NAD, Lyngdorf, Yamaha YNCA, Onkyo/Pioneer eISCP, Anthem, McIntosh, Cambridge) with `±1%` step, authoritative `optimizeSongVolume` SoundCheck, `Auto-Wake` & `Auto-Standby`; 1-tap remote Mac OTA updates (`SHA-256`, `Developer ID`, `spctl`, zero quarantine); `645` macOS tests (`~80%` coverage).
 - **AMR Client v1.0.4 (iOS 26 / iPadOS 26)**: Full v3.1 parity with `120Hz` Drag-and-Drop queue & `Stop After Current`, `5–12 ms` Lock Screen HTTP fast-path, floating mini-player + 10 vector plaques, Amp Power/Warm-Up & `±1%` controls, `SDM-Link v1` ALSA/ARQ & per-DAC Signal Path telemetry, unified Catalog/Library Artist pages, Roon-style interactive Booklet credits, 1-tap Remote Mac OTA installation, and `75` Swift Testing tests (`~91%` coverage).
 
 ---
@@ -30,7 +30,7 @@
 **AMR — Audio & Music Remote** is a native pure-Swift macOS server (`LSUIElement` menu bar app, Apple Developer ID signed & notarized) and zero-latency Progressive Web App (PWA) remote controller engineered to unlock true audiophile playback from **Apple Music (`Music.app`)**.
 
 Unlike Electron wrappers, AirPlay receivers, or virtual-driver hacks:
-- AMR is compiled directly to native `arm64` and `x86_64` machine code (`644` automated XCTest unit tests, zero third-party runtime dependencies, zero-Keychain `AES-256-GCM` vault, proactive first-launch headless TCC onboarding) using Apple's `CoreAudio`, `AudioToolbox`, `Accelerate (vDSP / AMX)`, `Metal`, `Network.framework`, `ScriptingBridge`, `iTunesLibrary`, `NaturalLanguage`, `Vision`, `PDFKit`, and `CryptoKit`, plus custom `C11` `ARM64 NEON` and `x86_64 AVX2+FMA / SSE4.2` Radix-4 SIMD DSP kernels.
+- AMR is compiled directly to native `arm64` and `x86_64` machine code (`645` automated XCTest unit tests, zero third-party runtime dependencies, zero-Keychain `AES-256-GCM` vault, proactive first-launch headless TCC onboarding) using Apple's `CoreAudio`, `AudioToolbox`, `Accelerate (vDSP / AMX)`, `Metal`, `Network.framework`, `ScriptingBridge`, `iTunesLibrary`, `NaturalLanguage`, `Vision`, `PDFKit`, and `CryptoKit`, plus custom `C11` `ARM64 NEON` and `x86_64 AVX2+FMA / SSE4.2` Radix-4 SIMD DSP kernels.
 - Audio is captured non-intrusively via macOS 14.2+/14.0+ native **CoreAudio Process Tap (`AudioHardwareCreateProcessTap`)** with lock-free C11 Single-Producer Single-Consumer (`CAtomicPrimitives`) ring buffers and zero heap allocations on the real-time `IOProc` thread.
 - Every connected remote device (iPhone, iPad, Android, Desktop browser, 4K Living Room TV) communicates over persistent WebSocket (`ws://<mac-ip>:8080`) with `<15 ms` state synchronization, granular per-device zero-trust authorization (`ClientDeviceManager`), and instant camera QR pairing (`?invite=<token>`).
 
