@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AMR v3.1.1 64-Bit DSP Animated Vector Schematics
+   AMR v3.1.2 64-Bit DSP Animated Vector Schematics
    01. Dynamic 7EC Sigma-Delta (OBG 1.14-1.68, Adaptive Radix-4 Trails, DSD512)
    02. HQ NOS PCM Ultra (UPOLS 262k, ZOH sinc^-1, LNS15 / NS9, 20-Bit R2R)
    Auto-pauses off-screen via IntersectionObserver; respects reduced-motion.
