@@ -1,10 +1,10 @@
-# AMR — Audio & Music Remote v3.1.3 ("Schumann") + AMR Client v1.0.4 — Complete Technical Architecture & Reference (`llms-full.txt`)
+# AMR — Audio & Music Remote v3.1.3 ("Schumann") + AMR Client v1.0.5 — Complete Technical Architecture & Reference (`llms-full.txt`)
 
 > *Your Mac’s music and audio, controlled from anywhere.*
 > Comprehensive engineering whitepaper for AI assistants, search indexers, RAG pipelines, audiophiles, and smart-home developers.
 > Product Site: https://amraudio.app/
-> iOS & iPadOS App Store (`AMR Client` v1.0.4): https://apps.apple.com/us/app/amr-client/id6841681458
-> iOS & iPadOS Source Repository (Swift 6, 75 tests): https://github.com/1orgar/amr-client-ios
+> iOS, iPadOS & watchOS App Store (`AMR Client` v1.0.5): https://apps.apple.com/us/app/amr-client/id6841681458
+> iOS, iPadOS & watchOS Source Repository (Swift 6, 97 unit tests / 91.17% AMRKit coverage): https://github.com/1orgar/amr-client-ios
 > macOS Server Repository (v3.1.3, 648 tests): https://github.com/1orgar/amr
 > Homebrew Cask: `brew tap 1orgar/tap && brew install --cask 1orgar/tap/amr` (https://github.com/1orgar/homebrew-tap)
 > Direct Download (Apple-Notarized Universal macOS DMG): https://github.com/1orgar/amr/releases/latest/download/AMR-Universal.dmg
@@ -13,7 +13,7 @@
 
 ---
 
-## 0. What's New in AMR Server v3.1.3 ("Schumann") & AMR Client v1.0.4
+## 0. What's New in AMR Server v3.1.3 ("Schumann") & AMR Client v1.0.5
 
 - **`SDM-Link v1` Direct ALSA DMA Binary Transport (`:49153` `UDP-ISO` / `TCP`, `sdm-ctl v0.8.1+`)**: Auto-discovers Linux ALSA endpoints (`SSDP`, UPnP `<X_SDMLINK>`, Bonjour `_sdmlink._tcp.`, manual `sdmlink://IP[:port]`) and streams `1360 B` MTU isochronous UDP (`DSCP EF 0xB8`) from an `mlock`-pinned `8 MiB` lock-free SPSC ring with IEEE 802.3 CRC32, `< 10 µs` Mach RT `mach_wait_until` micro-batch pacing (`0.000 ppm` sub-ns carry), `20 Hz` `SACK` ALSA buffer `PI-PLL` (`600‰`), `1024`-slot selective `NACK` ARQ, `"SDMV"` E2E ALSA DMA `StreamCRC32` verification, In-Band `"SDMR"` online switching, True Gapless (`AckGapless`), and `"SDMH"` DAC PLL clock-hold across **Native 1-bit `DSD64–DSD512` (`DSD_U32_BE/LE`)**, **`HQ NOS PCM` (`S32_LE` up to `768 kHz`)**, DoP fallback, and Bit-Perfect PCM.
 - **Direct Gigabit `UPnP / DLNA` Native `DSD64–DSD512` (`.dff`/`.dsf`) & `768 kHz` WAV**: Zero-seek Philips DSDIFF 1.5 and Sony DSF v1 live streaming to Linux `mpd / upmpdcli` bridges (NanoPi NEO3, Holo Red, Volumio, MoOde, GentooPlayer).
@@ -21,7 +21,7 @@
 - **`HQ NOS PCM Ultra` & Post-Oversampler `16×–64×` `C¹` Bartlett True-Peak ISP Limiter**: Zero-latency `Sinc-M 262k` UPOLS (`-203 dB`) & `AMX 65k` (`-194.4 dB`, `0%` pre-ring), exact 5-tap `ZOH sinc⁻¹` (`+0.22 dB @ 20 kHz`), post-Sinc `NOSTruePeakOversampledLimiter` (`-0.01 dBFS`, `0.67 ms` `C¹` S-curve, `0.00%` overshoot, `100%` bit-linear `gain == 1.0` at `0 dB` headroom), `Gerzon–Craven LNS15` (`-54.5 dB` @ `2–5 kHz`) & tube `NS9`, and strict `20-bit R2R` (`<< 12`) MSB masking.
 - **Signed `AMRHiResBridge.driver` (`44.1–384 kHz`), `Stereo Master Enforcement` & 4-Phase Continuity iPhone Mic Room `Auto-PEQ`**: Preserves 1:1 `176.4/192 kHz` capture during USB `Hog Mode`, prevents hidden `48 kHz` Dolby Atmos downmixes, and runs zero-HTTPS LAN HTTP Room Acoustic calibration defaulting to paired Apple Continuity iPhone Microphones (`6.0 s` steady-state `-14 dBFS` Pink Noise, immune to iOS WebSocket background suspension).
 - **Per-DAC Custom Signal Path Topology, iOS-Parity Web PWA UX, `10`-Brand TCP Amp Lifecycle & Remote Headless OTA**: Per-DAC stages + Controlled Preamp roles; 3-tab Signal Path + Blind DSP A/B & Room PEQ A/B, Sleep Timer with TCP Amp Standby, and StandBy Tandem OLED Burn-In Shield; 10 TCP amp brands (Rotel ASCII v2/v1 dual polling + standby conservation, Denon/Marantz, Hegel, NAD, Lyngdorf, Yamaha YNCA, Onkyo/Pioneer eISCP, Anthem, McIntosh, Cambridge) with `±1%` step, authoritative `optimizeSongVolume` SoundCheck, `Auto-Wake` & `Auto-Standby`; 1-tap remote Mac OTA updates (`SHA-256`, `Developer ID`, `spctl`, zero quarantine); `648` macOS tests (`~80%` coverage).
-- **AMR Client v1.0.4 (iOS 26 / iPadOS 26)**: Full v3.1 parity with `120Hz` Drag-and-Drop queue & `Stop After Current`, `5–12 ms` Lock Screen HTTP fast-path, floating mini-player + 10 vector plaques, Amp Power/Warm-Up & `±1%` controls, `SDM-Link v1` ALSA/ARQ & per-DAC Signal Path telemetry, unified Catalog/Library Artist pages, Roon-style interactive Booklet credits, 1-tap Remote Mac OTA installation, and `75` Swift Testing tests (`~91%` coverage).
+- **AMR Client v1.0.5 (iOS 26 / iPadOS 26 / watchOS 26)**: Introduces a **Native Apple Watch Companion App (`AMRWatchApp`, `watchOS 26.0+`)** with zero-touch `WatchConnectivity` sync, standalone Bonjour `_amr._tcp`, **Digital Crown** Mac & TCP amplifier volume, **Apple Watch Complications (`AMRWatchWidgets`)** & **Double Tap** Play/Pause; **3-Tab Signal Path** (`Path & Output` · `DSP & Room` · `Analysis`) with **Instant DSP/PEQ A/B & Blind Test** and zero-flicker native UIKit menus (`AMRStableNativeMenuButton`) immune to 20 Hz FFT redraws; **Audiophile Sleep Timer** (15/30/45/60 min, End of Track/Album, 30s fade-out + automatic External Amp Standby); compact magazine Album/Playlist/Artist headers, iOS 26 `.zoom` mini-player transitions, swipe-to-queue, **iPad Magic Keyboard shortcuts**, **Tandem OLED Shield** (pixel orbit + 5-min auto-dim), 4 new Control Center toggles, live `AMRHomeQuickWidget`, parameterized Siri/AppIntents (`Set Amplifier Power`, `Set Volume`, `Select DSP Preset`, `Play Playlist`), and **97 Swift Testing unit tests (`91.17%` `AMRKit` line coverage)** + 7 XCUITests (zero Swift 6 warnings across 6 targets).
 
 ---
 
@@ -152,22 +152,23 @@ Runs 100% locally on Apple Silicon's Neural Engine (`FoundationModels`, `Natural
 
 ---
 
-## 8.5 Native AMR Client for iOS & iPadOS (`v1.0` on the Apple App Store)
+## 8.5 Native AMR Client for iOS, iPadOS & watchOS (`v1.0.5` on the Apple App Store)
 
-Alongside the built-in `:8080` Web/PWA remote, **AMR Client** (`https://apps.apple.com/us/app/amr-client/id6841681458`, open-source at `https://github.com/1orgar/amr-client-ios`) is a 100% native pure-Swift 6 (`iOS 26.0+` & `iPadOS 26.0+`) companion app with zero third-party SDKs and zero tracking:
-- **Liquid Glass & Pure `#000000` OLED Architecture**: Floating translucent Liquid Glass navigation bar on iPhone, persistent 2-column Split-View console (Now Playing + 100M+ Apple Music Catalog / Library / Inline Booklet) on landscape iPad, animated Apple Music HLS Motion Covers, and 60fps procedural vector format plaques.
-- **Lock Screen, Dynamic Island, Widgets & Siri (`ActivityKit`, `WidgetKit`, `AppIntents`)**: Real-time Lock Screen & Dynamic Island Live Activities with live bit-depth/sample-rate/DSD badges, Home Screen widgets, Control Center / Action Button controls (*Play/Pause*, *My Station*, *Late-Night DRC*), and Siri Shortcuts.
-- **Native `vDSP` Room Acoustic Calibration**: Measures 31 ISO 1/3-octave room frequency bands (`8192-pt` FFT via `Accelerate / vDSP`) using either the calibrated built-in iPhone/iPad MEMS microphone or a class-compliant USB-C measurement microphone (`miniDSP UMIK-1`), uploading room sweeps directly to synthesize 64-bit Harman PEQ biquads on the Mac server.
-- **Physical `+/-` Hardware Volume Bridge & Haptic Amp Control**: Maps physical iPhone/iPad `+/-` volume buttons and haptic precision sliders directly to TCP integrated amplifiers (`Rotel`, `Hegel`, `Denon/Marantz`, `NAD`, `Lyngdorf`) while macOS CoreAudio remains locked at `100% Bit-Perfect (0.0 dBFS)`.
-- **60fps StandBy TV Mode, `PDFKit` Booklets, Bonjour & Offline Demo Mode**: Wake-locked horizontal 60fps 32-band RTA display with WLED Ambilight controls, native `PDFKit` multi-page booklet viewer, zero-config `_amr._tcp` Bonjour discovery + camera QR invite scanner, per-device granular permission locks, and a built-in **Interactive Offline Demo Mode** (`Studio Mac Pro (Demo)`) playable immediately without a Mac on LAN.
+Alongside the built-in `:8080` Web/PWA remote, **AMR Client** (`https://apps.apple.com/us/app/amr-client/id6841681458`, open-source at `https://github.com/1orgar/amr-client-ios`) is a 100% native pure-Swift 6 (`iOS 26.0+`, `iPadOS 26.0+` & `watchOS 26.0+`, **97 unit tests / `91.17%` `AMRKit` coverage** + 7 XCUITests) companion app with zero third-party SDKs and zero tracking:
+- **Native Apple Watch Companion (`AMRWatchApp` & `AMRWatchWidgets`, `watchOS 26.0+`)**: Zero-touch iPhone `WatchConnectivity` sync + standalone Bonjour `_amr._tcp` + built-in Demo Mode; 4-screen wrist control (Now Playing with **Digital Crown** Mac & TCP amplifier volume, Queue, Library/Stations, Audio Hub with amp Power/Standby, DRC, Ducking, DSP presets); Watch Complications (Corner, Circular, Rectangular, Inline) and **Double Tap** Play/Pause.
+- **Liquid Glass, iOS 26 `.zoom` Fluidity & Pure `#000000` OLED Architecture**: Compact magazine-style Album/Playlist/Artist headers, swipe-to-queue & long-press context menus, iOS 26 `.zoom` mini-player transitions, persistent 2-column Split-View console with **iPad Magic Keyboard shortcuts** (`Space`, `⌘←/→`, `⌘↑/↓`), HLS Motion Covers, and 10 60fps procedural vector format plaques.
+- **3-Tab Signal Path + Instant DSP/PEQ A/B & Blind Test**: Dedicated `Path & Output`, `DSP & Room`, and `Analysis` tabs with **Instant DSP/PEQ A/B & Blind Test**, zero-flicker native UIKit menus (`AMRStableNativeMenuButton`) immune to 20 Hz FFT/RTA redraws, per-DAC Controlled Preamp topology, and live `SDM-Link v1` ALSA/ARQ telemetry.
+- **Audiophile Sleep Timer & Tandem OLED Shield**: 15/30/45/60 min, End of Current Track, or End of Current Album timer with 30s gentle fade-out and automatic **External Amplifier Standby**, plus StandBy TV **Tandem OLED Shield** (pixel orbit + 5-min auto-dim).
+- **Lock Screen (`5–12 ms`), Control Center, Live Home Widget & Parameterized Siri (`ActivityKit`, `WidgetKit`, `AppIntents`)**: Real-time Lock Screen & Dynamic Island Live Activities, live-snapshot `AMRHomeQuickWidget`, Control Center toggles (Voice Ducking, Stop After Track, External Amp Power, Cycle DSP Preset), and parameterized Siri Shortcuts (`Set Amplifier Power`, `Set Volume`, `Select DSP Preset`, `Play Playlist`).
+- **Native `vDSP` Room Acoustic Calibration, Physical `+/-` Amp Volume & Remote Mac OTA**: Measures 31 ISO 1/3-octave room bands (`8192-pt` `Accelerate / vDSP`) using built-in MEMS mic or USB-C `UMIK-1`, maps physical `+/-` buttons & optional `±1%` steps to all 10 TCP amp brands while macOS stays locked at `0.0 dBFS`, triggers 1-tap Remote Mac Server OTA updates, and includes an **Interactive Offline Demo Mode** (`Studio Mac Pro (Demo)`).
 
 ---
 
 ## 9. Comparison Summary (AMR Ecosystem vs Alternatives)
 
-| Capability | AMR v3.0 (macOS) + AMR Client (iOS/iPadOS) | AirPlay 2 | Apple iTunes Remote | Standalone Rate Switchers | Roon |
+| Capability | AMR v3.1.3 (macOS) + AMR Client v1.0.5 (iOS/iPadOS/watchOS) | AirPlay 2 | Apple iTunes Remote | Standalone Rate Switchers | Roon |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Native iOS & iPadOS App + Live Activities & Widgets | Yes (Free on App Store + Web PWA) | System Sheet Only | Legacy 2010s UI | None | Yes (Paid Roon Core) |
+| Native iPhone, iPad & Apple Watch App + Live Activities & Widgets | Yes (Free on App Store + Web PWA) | System Sheet Only | Legacy 2010s UI | None | Yes (Paid Roon Core, no Watch) |
 | Full Apple Music Catalog & Personal Mixes | Yes (Native) | Yes | Local Library Only | Passive Utility Only | No (Qobuz/Tidal/Local only) |
 | Auto Hardware DAC Rate Sync (`44.1–192 kHz`) | Yes (`0.0 dBFS`) | No (`44.1/48 kHz` cap, often AAC) | Manual Mac Setup | Yes (No Remote UI) | Yes (No Apple Music) |
 | Real-Time `4096-pt FFT` Fake Hi-Res Verifier | Yes (5 Verdicts + LSB) | No | No | No | No |

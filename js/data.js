@@ -443,11 +443,11 @@ window.AMR_DATA = {
 
   archNodes: {
     ios_client: {
-      title: "AMR Client for iOS & iPadOS (App Store v1.0.4)",
-      summary: "100% pure Swift 6 native client (75 Swift Testing tests) with full v3.1 parity: Liquid Glass floating mini-player, 10 vector plaques, 120Hz Drag-and-Drop queue & Stop After Current, 5–12 ms Lock Screen fast-path, Amp Power/Warm-Up & ±1% volume, SDM-Link v1 & per-DAC Signal Path telemetry, Remote Mac OTA updates, 8192-pt vDSP mic Auto-PEQ, PDFKit booklets & Offline Demo Mode.",
-      framework: "Swift 6 • SwiftUI • ActivityKit • WidgetKit",
+      title: "AMR Client for iOS, iPadOS & watchOS (App Store v1.0.5)",
+      summary: "100% pure Swift 6 native client (97 Swift Testing tests, 91.17% AMRKit coverage) across iPhone, iPad & Apple Watch (watchOS 26+): Digital Crown Mac/amp volume, Watch Complications & Double Tap, 3-Tab Signal Path + Instant DSP/PEQ A/B & Blind Test, Sleep Timer with Amp Auto-Standby, iOS 26 .zoom transitions, iPad Magic Keyboard shortcuts, Tandem OLED Shield, 120Hz queue, 5–12 ms Lock Screen fast-path, Control Center & Home widgets, Siri intents, 8192-pt vDSP mic Auto-PEQ, Remote Mac OTA & Offline Demo Mode.",
+      framework: "Swift 6 • SwiftUI • WatchConnectivity • WidgetKit",
       threading: "Async WebSocket + 5–12ms HTTP Fast-Path",
-      latency: "< 15 ms IPC • 120 Hz OLED",
+      latency: "< 15 ms IPC • 120 Hz OLED + Watch",
       protocol: "_amr._tcp • WS :8080 • AppIntents"
     },
     pwa: {
